@@ -1,0 +1,17 @@
+# Xcode / derived
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcworkspace/xcuserdata/
+.swiftpm/
+Packages/PocketCore/.build/
+
+# XcodeGen üretir; tek kaynak project.yml
+Pocket.xcodeproj/
+
+# macOS
+.DS_Store
+
+# Sistem
+*.log

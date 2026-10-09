@@ -1,0 +1,231 @@
+import SwiftUI
+import PocketCore
+
+/// Profil: maaş günü, gelirler, sabit giderler, bildirimler, sıfırlama.
+struct ProfileView: View {
+    @Environment(AppState.self) private var appState
+    @Environment(AppLock.self) private var appLock
+    @State private var editingIncome: IncomeSource?
+    @State private var isAddingIncome = false
+    @State private var editingExpense: FixedExpense?
+    @State private var isAddingExpense = false
+    @State private var confirmReset = false
+    @State private var notificationsDenied = false
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                if let profile = appState.profile {
+                    overview(profile)
+                    salaryDaySection(profile)
+                    currencySection(profile)
+                    incomesSection(profile)
+                    fixedExpensesSection(profile)
+                    envelopesSection(profile)
+                    categoriesSection
+                    historySection
+                    notificationsSection(profile)
+                    securitySection
+                    dangerSection
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .background(Theme.background)
+            .themedFormRows()
+            .navigationTitle("Profil")
+            .sheet(isPresented: $isAddingIncome) { EditIncomeView(income: nil) }
+            .sheet(item: $editingIncome) { EditIncomeView(income: $0) }
+            .sheet(isPresented: $isAddingExpense) { EditFixedExpenseView(expense: nil) }
+            .sheet(item: $editingExpense) { EditFixedExpenseView(expense: $0) }
+            .confirmationDialog("Tüm veriler silinsin mi?", isPresented: $confirmReset, titleVisibility: .visible) {
+                Button("Hepsini sil", role: .destructive) { Task { await appState.eraseEverything() } }
+            } message: {
+                Text("Harcamalar, giderler, gelirler ve ayarlar gider. Geri alınamaz.")
+            }
+            .alert("Bildirim izni kapalı", isPresented: $notificationsDenied) {
+                Button("Tamam", role: .cancel) {}
+            } message: {
+                Text("Ayarlar > Pocket > Bildirimler'den açabilirsin.")
+            }
+        }
+    }
+
+    // MARK: - Bölümler
+
+    private func overview(_ profile: Profile) -> some View {
+        Section {
+            LabeledContent("Aylık gelir", value: profile.monthlyIncome.formatted(currencyCode: profile.currencyCode))
+            LabeledContent("Sabit giderler", value: profile.fixedExpensesTotal.formatted(currencyCode: profile.currencyCode))
+            LabeledContent("Harcanabilir") {
+                Text(profile.availableForSpending.formatted(currencyCode: profile.currencyCode))
+                    .foregroundStyle(Theme.accentDeep).fontWeight(.semibold)
+            }
+        } header: {
+            // NOT: Form başlıkları yerel kurala göre büyük harfe çevrilir; İngilizce sloganda "İ" çıkmasın diye kapatıyoruz.
+            Text("What's in my Pocket").textCase(nil)
+        }
+    }
+
+    private func salaryDaySection(_ profile: Profile) -> some View {
+        Section("Maaş günü") {
+            // NOT: `Binding(get:set:)` ile AppState'teki değere sahte bir @State gibi bağlanırız;
+            // Picker her değişimde set'i çağırır, biz de async kaydı başlatırız.
+            Picker("Ayın günü", selection: Binding(
+                get: { profile.salaryDay },
+                set: { day in Task { await appState.setSalaryDay(day) } }
+            )) {
+                ForEach(1...31, id: \.self) { Text("\($0)").tag($0) }
+            }
+        }
+    }
+
+    private func currencySection(_ profile: Profile) -> some View {
+        Section {
+            NavigationLink {
+                CurrencySettingsView()
+            } label: {
+                LabeledContent("Para birimi ve kur") {
+                    Text(profile.exchangeRates.isEmpty
+                         ? Currency.symbol(for: profile.currencyCode)
+                         : "\(Currency.symbol(for: profile.currencyCode)) · \(profile.exchangeRates.count) kur \(profile.autoUpdateRates ? String(localized: "otomatik") : String(localized: "elle"))")
+                }
+            }
+        }
+    }
+
+    private func incomesSection(_ profile: Profile) -> some View {
+        Section {
+            ForEach(profile.incomes) { income in
+                Button { editingIncome = income } label: {
+                    LabeledContent(income.name, value: income.amount.formattedWithBase(code: income.currencyCode, converter: profile.converter))
+                        .foregroundStyle(Theme.textPrimary)
+                }
+            }
+            Button { isAddingIncome = true } label: { Label("Gelir ekle", systemImage: "plus") }
+        } header: {
+            Text("Gelirler")
+        }
+    }
+
+    private func fixedExpensesSection(_ profile: Profile) -> some View {
+        Section {
+            ForEach(profile.fixedExpenses) { expense in
+                Button { editingExpense = expense } label: {
+                    LabeledContent {
+                        Text(expense.amount.formattedWithBase(code: expense.currencyCode, converter: profile.converter))
+                    } label: {
+                        Text(expense.name)
+                        Text(expense.recurrence.isMonthly ? "Her ayın \(expense.dueDay). günü" : "Yılda bir")
+                    }
+                    .foregroundStyle(expense.isActive ? Theme.textPrimary : Theme.textSecondary)
+                }
+            }
+            Button { isAddingExpense = true } label: { Label("Sabit gider ekle", systemImage: "plus") }
+        } header: {
+            Text("Sabit giderler")
+        } footer: {
+            if profile.fixedExpenses.isEmpty, !profile.fixedExpensesEstimate.isZero {
+                Text("Şu an ilk açılışta girdiğin kaba toplam kullanılıyor: \(profile.fixedExpensesEstimate.formatted(currencyCode: profile.currencyCode)). Kalem kalem girersen bütçe ona göre hesaplanır.")
+            }
+        }
+    }
+
+    private func envelopesSection(_ profile: Profile) -> some View {
+        Section {
+            NavigationLink {
+                EnvelopeTemplateView()
+            } label: {
+                LabeledContent("Zarf şablonu") {
+                    Text(profile.envelopeTemplate.map(\.name).joined(separator: " · ")).lineLimit(1)
+                }
+            }
+        } header: {
+            Text("Zarflar")
+        } footer: {
+            Text("Harcanabilir tutar her ay bu şablona göre zarflara bölünür. Maaş günü planında o aya özel değiştirebilirsin.")
+        }
+    }
+
+    private var categoriesSection: some View {
+        Section {
+            NavigationLink {
+                CategoriesView()
+            } label: {
+                LabeledContent("Kategoriler") {
+                    Text("\(appState.categories.count)").foregroundStyle(Theme.textSecondary)
+                }
+            }
+        } footer: {
+            Text("Ad, ikon, renk, aylık hedef ve ortak bölüşme burada.")
+        }
+    }
+
+    private var historySection: some View {
+        Section {
+            if let live = appState.liveReport {
+                NavigationLink {
+                    ReportView(report: live, currencyCode: appState.currencyCode, isLive: true)
+                } label: {
+                    Label("Bu ayın raporu", systemImage: "chart.pie.fill")
+                }
+            }
+            NavigationLink {
+                HistoryView()
+            } label: {
+                Label("Geçmiş aylar", systemImage: "clock.arrow.circlepath")
+            }
+        } header: {
+            Text("Raporlar")
+        }
+    }
+
+    private func notificationsSection(_ profile: Profile) -> some View {
+        Section {
+            Toggle("Hatırlatıcılar", isOn: Binding(
+                get: { profile.notificationsEnabled },
+                set: { enabled in
+                    Task {
+                        if enabled, await appState.requestNotificationPermission() == false {
+                            notificationsDenied = true
+                            return
+                        }
+                        await appState.setNotificationsEnabled(enabled)
+                    }
+                }
+            ))
+        } header: {
+            Text("Bildirimler")
+        } footer: {
+            Text("Ödemeden 2 gün önce ve vade günü sabah 09:00. Akşam 21:00'de harcama girmediysen nazik bir hatırlatma. Maaş günü yeni ay özeti.")
+        }
+    }
+
+    private var securitySection: some View {
+        // NOT: `@Bindable` ile @Observable sınıfın property'sine `$` bağlantısı kurulur; Toggle doğrudan yazar.
+        @Bindable var lock = appLock
+        return Section {
+            Toggle("\(appLock.biometryName) ile kilitle", isOn: $lock.isEnabled)
+            NavigationLink {
+                DataExportView()
+            } label: {
+                Label("Yedek ve dışa aktarma", systemImage: "externaldrive")
+            }
+        } header: {
+            Text("Güvenlik ve veri")
+        } footer: {
+            Text("Kilit açıkken uygulama her öne gelişinde kimlik doğrulaması ister.")
+        }
+    }
+
+    private var dangerSection: some View {
+        Section {
+            Button("Tüm verileri sil", role: .destructive) { confirmReset = true }
+        } footer: {
+            Text("Pocket 0.1 · Veriler sadece bu telefonda.")
+        }
+    }
+}
+
+#Preview {
+    ProfileView().environment(PreviewData.populatedState()).environment(PreviewData.lock)
+}
