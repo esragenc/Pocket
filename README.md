@@ -42,7 +42,7 @@ Akış: `dev` → `staging` → `prod`. Doğrudan `prod`'a commit yok.
 
 1. Xcode → Settings → Accounts: kişisel Apple ID ekli olsun.
 2. Projeyi aç; `project.yml` içindeki `DEVELOPMENT_TEAM` (kendi takım kimliğin) iki hedefe de otomatik uygulanır. Signing & Capabilities'de "Automatically manage signing" açık kalsın; Xcode App ID'leri ve App Group'u takımda kendisi kaydeder.
-3. Bundle id'leri gerekirse kendine göre değiştir: `com.pocketapp.pocket` ve `com.pocketapp.pocket.widgets`. App Group kimliği `group.com.pocketapp.pocket` her iki hedefte aynı kalmalı (`project.yml` → `entitlements`).
+3. Bundle id'leri gerekirse kendine göre değiştir: `com.esragenc.pocket` ve `com.esragenc.pocket.widgets`. App Group kimliği `group.com.esragenc.pocket` her iki hedefte aynı kalmalı (`project.yml` → `entitlements`).
 4. iPhone'u bağla, cihazı seç, **Run**. İlk seferde telefonda *Ayarlar > Genel > VPN ve Cihaz Yönetimi* altından geliştirici profiline güven ver.
 
 Not: Ücretsiz "Personal Team" ile cihaza kurulabilir ama **App Groups** desteklenmez; widget'lar uygulamanın verisini göremez. Widget ve TestFlight için ücretli Apple Developer Program gerekir.

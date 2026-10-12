@@ -40,10 +40,10 @@ targets:
       path: Pocket/Pocket.entitlements
       properties:
         com.apple.security.application-groups:
-          - group.com.pocketapp.pocket
+          - group.com.esragenc.pocket
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.pocketapp.pocket
+        PRODUCT_BUNDLE_IDENTIFIER: com.esragenc.pocket
         PRODUCT_NAME: Pocket
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Pocket
@@ -55,7 +55,7 @@ targets:
       path: Pocket/Info.plist
       properties:
         CFBundleURLTypes:
-          - CFBundleURLName: com.pocketapp.pocket
+          - CFBundleURLName: com.esragenc.pocket
             CFBundleURLSchemes: [pocket]
         NSUserActivityTypes: [LogExpenseIntent]
         NSFaceIDUsageDescription: Pocket'ı kilitlemek ve açmak için Face ID kullanılır.
@@ -74,10 +74,10 @@ targets:
       path: Widgets/PocketWidgets.entitlements
       properties:
         com.apple.security.application-groups:
-          - group.com.pocketapp.pocket
+          - group.com.esragenc.pocket
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.pocketapp.pocket.widgets
+        PRODUCT_BUNDLE_IDENTIFIER: com.esragenc.pocket.widgets
         PRODUCT_NAME: PocketWidgets
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Pocket

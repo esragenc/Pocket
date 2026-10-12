@@ -46,7 +46,7 @@ Pocket/
 ## Veri
 
 - Ekranlar veriye asla doğrudan ulaşmaz. Akış: View → AppState → `PocketRepository` (protokol) → somut depo. Protokol fonksiyonları `async throws`, uzak API çağrısı gibi tasarlanır (`expenses(in cycle:)`, `save(_ expense:)`, `plan(for cycle:)`, `report(for cycle:)`). İleride CloudKit ya da Supabase geçişi sadece yeni bir repository sınıfı demek; View ve AppState değişmez.
-- İlk sürüm `LocalJSONRepository`: App Group container'ında (`group.com.pocketapp.pocket`) dosyalar. Widget aynı dosyaları okur.
+- İlk sürüm `LocalJSONRepository`: App Group container'ında (`group.com.esragenc.pocket`) dosyalar. Widget aynı dosyaları okur.
 - Dosya düzeni: `profile.json`, `categories.json`, `debts.json`, `templates.json` küçük ve her zaman bellekte; `months/YYYY-MM.json` döngü başına plan + zarflar + harcamalar + kapanış raporu. Açık ay bellekte, geçmiş aylar istek üzerine okunur.
 - `InMemoryRepository` test ve `#Preview` için; sahte veri `PreviewData` içinden.
 - Yazma atomik: önce geçici dosyaya, sonra `replaceItemAt`.
@@ -103,7 +103,7 @@ Kategori renkleri (açık dolgu + koyu metin çiftleri): mauve #B1777B, blossom 
 - Proje dosyası XcodeGen ile üretilir: `xcodegen generate` (project.yml tek kaynak; .xcodeproj git'e girmez).
 - Çekirdek testleri: `cd Packages/PocketCore && swift test` (simülatör gerekmez).
 - Simülatör derlemesi: `xcodebuild -project Pocket.xcodeproj -scheme Pocket -destination 'platform=iOS Simulator,name=iPhone 16 Pro' -derivedDataPath build CODE_SIGN_IDENTITY="-" build`. Ad-hoc imza (`-`) App Group entitlement'ını gömer; `CODE_SIGNING_ALLOWED=NO` ile widget veri paylaşımı çalışmaz.
-- Kurulum: `xcrun simctl install booted build/Build/Products/Debug-iphonesimulator/Pocket.app && xcrun simctl launch booted com.pocketapp.pocket`.
+- Kurulum: `xcrun simctl install booted build/Build/Products/Debug-iphonesimulator/Pocket.app && xcrun simctl launch booted com.esragenc.pocket`.
 - Asset catalog derleyicisi (actool) Claude'un terminal ortamında çalışmıyor (Xcode'da sorun yok). Claude yerel derlemede `EXCLUDED_SOURCE_FILE_NAMES="*.xcassets"` ekler; uygulama ikonu `Pocket/Resources/Assets.xcassets` içinde durur ve Xcode derlemesine girer.
 - Git: dallar `dev` → `staging` → `prod`. Günlük iş `dev`'de; `staging` TestFlight, `prod` yayın. Uzak: github.com/esragenc/Pocket (özel). Commit mesajları Türkçe, kısa; her commit derlenir halde.
 - Bir özellik bitti demeden önce derle ve simülatörde çalıştırıp bak.
