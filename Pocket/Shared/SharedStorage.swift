@@ -7,7 +7,7 @@ import WidgetKit
 /// NOT: App Group, iki ayrı sürecin (uygulama ve widget uzantısı) aynı klasörü görmesini sağlar.
 /// Kimlik `group.` ile başlar ve her iki hedefin entitlements dosyasında yer alır.
 enum SharedStorage {
-    static let appGroupID = "group.com.esragenc.pocket"
+    static let appGroupID = "group.com.pocketapp.pocket"
 
     static var root: URL {
         LocalJSONRepository.defaultRoot(appGroupID: appGroupID)
