@@ -29,6 +29,8 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Pocket'ı kilitlemek ve açmak için Face ID kullanılır.</string>
 	<key>NSUserActivityTypes</key>
