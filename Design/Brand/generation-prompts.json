@@ -1,0 +1,26 @@
+[
+  {
+    "asset": "symbol-light",
+    "prompt": "Use case: logo-brand. Image 1 is the approved Pocket logo, EDIT TARGET. Extract and faithfully reproduce ONLY its exact pocket + P emblem geometry: asymmetric rounded pocket, rightward open P loop, single coin semicircle above opening. No redesign. Create a standalone production symbol asset, not a presentation board. Only centered symbol, tightly framed with 12% clear margin, transparent background, no words. Colors: emblem #3B4A7A, coin solid filled #F1F6B8 with emblem-colored outline; wordmark #202124, slogan #6E7686. Coin must be filled, not an empty arch. Flat solid vector-like colors, no texture, gradients, shadows, white halo, mockups or additional variants. Maintain approved shape accurately."
+  },
+  {
+    "asset": "logo-light",
+    "prompt": "Use case: logo-brand. Image 1 is the approved Pocket logo, EDIT TARGET. Extract and faithfully reproduce ONLY its exact pocket + P emblem geometry: asymmetric rounded pocket, rightward open P loop, single coin semicircle above opening. No redesign. Create a standalone production logo asset, not a presentation board. Centered vertical brand lockup: symbol above exact wordmark \"Pocket\" in same rounded typography as reference, exact slogan \"What's in my Pocket\" below, generous but compact spacing. Transparent background; no other elements. Colors: emblem #3B4A7A, coin solid filled #F1F6B8 with emblem-colored outline; wordmark #202124, slogan #6E7686. Coin must be filled, not an empty arch. Flat solid vector-like colors, no texture, gradients, shadows, white halo, mockups or additional variants. Maintain approved shape accurately."
+  },
+  {
+    "asset": "icon-light",
+    "prompt": "Use case: logo-brand. Image 1 is the approved Pocket logo, EDIT TARGET. Extract and faithfully reproduce ONLY its exact pocket + P emblem geometry: asymmetric rounded pocket, rightward open P loop, single coin semicircle above opening. No redesign. Create a standalone production icon asset, not a presentation board. Square full-bleed app icon, symbol centered at 65% canvas width; no words, no slogan, no inset tile, no rounded outer corners, no margin outside background. Solid opaque background #DDE6F0. Colors: emblem #3B4A7A, coin solid filled #F1F6B8 with emblem-colored outline; wordmark #202124, slogan #6E7686. Coin must be filled, not an empty arch. Flat solid vector-like colors, no texture, gradients, shadows, white halo, mockups or additional variants. Maintain approved shape accurately."
+  },
+  {
+    "asset": "symbol-dark",
+    "prompt": "Use case: logo-brand. Image 1 is the approved Pocket logo, EDIT TARGET. Extract and faithfully reproduce ONLY its exact pocket + P emblem geometry: asymmetric rounded pocket, rightward open P loop, single coin semicircle above opening. No redesign. Create a standalone production symbol asset, not a presentation board. Only centered symbol, tightly framed with 12% clear margin, transparent background, no words. Colors: emblem #B4BE7A, coin solid filled #C9D49A with emblem-colored outline; wordmark #EFE6D3, slogan #B4A98F. Coin must be filled, not an empty arch. Flat solid vector-like colors, no texture, gradients, shadows, white halo, mockups or additional variants. Maintain approved shape accurately."
+  },
+  {
+    "asset": "logo-dark",
+    "prompt": "Use case: logo-brand. Image 1 is the approved Pocket logo, EDIT TARGET. Extract and faithfully reproduce ONLY its exact pocket + P emblem geometry: asymmetric rounded pocket, rightward open P loop, single coin semicircle above opening. No redesign. Create a standalone production logo asset, not a presentation board. Centered vertical brand lockup: symbol above exact wordmark \"Pocket\" in same rounded typography as reference, exact slogan \"What's in my Pocket\" below, generous but compact spacing. Transparent background; no other elements. Colors: emblem #B4BE7A, coin solid filled #C9D49A with emblem-colored outline; wordmark #EFE6D3, slogan #B4A98F. Coin must be filled, not an empty arch. Flat solid vector-like colors, no texture, gradients, shadows, white halo, mockups or additional variants. Maintain approved shape accurately."
+  },
+  {
+    "asset": "icon-dark",
+    "prompt": "Use case: logo-brand. Image 1 is the approved Pocket logo, EDIT TARGET. Extract and faithfully reproduce ONLY its exact pocket + P emblem geometry: asymmetric rounded pocket, rightward open P loop, single coin semicircle above opening. No redesign. Create a standalone production icon asset, not a presentation board. Square full-bleed app icon, symbol centered at 65% canvas width; no words, no slogan, no inset tile, no rounded outer corners, no margin outside background. Solid opaque background #1A2140. Colors: emblem #B4BE7A, coin solid filled #C9D49A with emblem-colored outline; wordmark #EFE6D3, slogan #B4A98F. Coin must be filled, not an empty arch. Flat solid vector-like colors, no texture, gradients, shadows, white halo, mockups or additional variants. Maintain approved shape accurately."
+  }
+]

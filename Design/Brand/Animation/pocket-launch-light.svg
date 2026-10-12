@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 640" role="img" aria-labelledby="title desc">
+<title id="title">Pocket — Açık açılış animasyonu</title>
+<desc id="desc">Para cebe tamamen girip kaybolur, sonra geri sekerek yarısı dışarıda kalır; cep esneyip toparlanır.</desc>
+<style>
+.coin{animation:drop 1800ms both;transform-origin:170px 251px}
+.pocket{animation:impact 1800ms both;transform-origin:205px 435px}
+.brand{animation:reveal 1800ms both}
+@keyframes drop{
+0%,8%{transform:translateY(-330px) rotate(-22deg)}
+42%{transform:translateY(-125px) rotate(-8deg);animation-timing-function:cubic-bezier(.5,0,1,1)}
+59%,66%{transform:translateY(74px) rotate(4deg);animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+83%{transform:translateY(-7px) rotate(-2deg)}
+93%,100%{transform:translateY(0) rotate(0)}}
+@keyframes impact{
+0%,55%{transform:translateY(0) scale(1)}
+62%{transform:translateY(8px) scale(1.075,.90)}
+73%{transform:translateY(-4px) scale(.97,1.04)}
+85%{transform:translateY(1px) scale(1.012,.99)}
+100%{transform:translateY(0) scale(1)}}
+@keyframes reveal{0%,70%{opacity:0;transform:translateY(9px)}100%{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.coin,.pocket,.brand{animation:none}}
+</style>
+<rect width="400" height="640" fill="#EEF1F6"/>
+<g class="pocket">
+<g class="coin"><circle cx="170" cy="251" r="39" fill="#F1F6B8" stroke="#3B4A7A" stroke-width="14"/><path d="M150 235 Q161 223 175 225" fill="none" stroke="#3B4A7A" stroke-opacity=".18" stroke-width="4" stroke-linecap="round"/></g>
+<!-- The pocket front occludes the lower coin: the coin falls inside, not across the logo. -->
+<path d="M105 251 L288 251 L288 339 L255 339 L255 411 Q255 458 213 438 L131 402 Q105 392 105 362 Z" fill="#EEF1F6"/>
+<path d="M287 326 C341 326 342 251 288 251 L129 251 Q115 250 105 247 L105 365 Q105 391 130 402 L211 439 Q255 461 255 409 L255 298" fill="none" stroke="#3B4A7A" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="brand" fill="#202124" font-family="ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif" text-anchor="middle">
+<text x="200" y="518" font-size="49" font-weight="700" letter-spacing="-2">Pocket</text>
+<text x="200" y="550" font-size="16" font-weight="400" fill="#6E7686">What's in my Pocket</text>
+</g></svg>

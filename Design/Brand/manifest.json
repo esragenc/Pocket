@@ -1,0 +1,38 @@
+[
+  {
+    "file": "symbol-light.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 359183
+  },
+  {
+    "file": "logo-light.png",
+    "width": 1145,
+    "height": 1374,
+    "bytes": 385418
+  },
+  {
+    "file": "icon-light.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1148282
+  },
+  {
+    "file": "icon-dark.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1207086
+  },
+  {
+    "file": "logo-dark.png",
+    "width": 1145,
+    "height": 1374,
+    "bytes": 1266302
+  },
+  {
+    "file": "approved-concept.png",
+    "width": 1145,
+    "height": 1374,
+    "bytes": 1181043
+  }
+]

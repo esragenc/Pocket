@@ -35,6 +35,8 @@ struct RootView: View {
     @Environment(AppState.self) private var appState
     @Environment(AppLock.self) private var appLock
     @Environment(\.scenePhase) private var scenePhase
+    /// Soğuk açılışta bir kez oynayan marka animasyonu; bitince kaybolur.
+    @State private var isLaunching = true
 
     var body: some View {
         content
@@ -43,7 +45,14 @@ struct RootView: View {
                     LockScreenOverlay(lock: appLock).transition(.opacity)
                 }
             }
+            .overlay {
+                if isLaunching {
+                    LaunchAnimationView { isLaunching = false }
+                        .transition(.opacity)
+                }
+            }
             .animation(.snappy, value: appLock.isLocked)
+            .animation(.easeOut(duration: 0.35), value: isLaunching)
     }
 
     private var content: some View {
