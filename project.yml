@@ -59,6 +59,10 @@ targets:
             CFBundleURLSchemes: [pocket]
         NSUserActivityTypes: [LogExpenseIntent]
         NSFaceIDUsageDescription: Pocket'ı kilitlemek ve açmak için Face ID kullanılır.
+        # iPhone'da dikey; Apple doğrulaması iPad uyumluluğu için dört yönü de listelememizi istiyor.
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~iphone: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         ITSAppUsesNonExemptEncryption: false
 
   PocketWidgets:

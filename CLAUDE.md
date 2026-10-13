@@ -104,7 +104,8 @@ Kategori renkleri (açık dolgu + koyu metin çiftleri): mauve #B1777B, blossom 
 - Çekirdek testleri: `cd Packages/PocketCore && swift test` (simülatör gerekmez).
 - Simülatör derlemesi: `xcodebuild -project Pocket.xcodeproj -scheme Pocket -destination 'platform=iOS Simulator,name=iPhone 16 Pro' -derivedDataPath build CODE_SIGN_IDENTITY="-" build`. Ad-hoc imza (`-`) App Group entitlement'ını gömer; `CODE_SIGNING_ALLOWED=NO` ile widget veri paylaşımı çalışmaz.
 - Kurulum: `xcrun simctl install booted build/Build/Products/Debug-iphonesimulator/Pocket.app && xcrun simctl launch booted com.whatsinmypocket.pocket`.
-- Asset catalog derleyicisi (actool) Claude'un terminal ortamında çalışmıyor (Xcode'da sorun yok). Claude yerel derlemede `EXCLUDED_SOURCE_FILE_NAMES="*.xcassets"` ekler; uygulama ikonu `Pocket/Resources/Assets.xcassets` içinde durur ve Xcode derlemesine girer.
+- Ortam: macOS 27 + Xcode 27 (13 Ekim 2026'da güncellendi; Xcode 16.2 bu macOS'ta asset catalog derleyemiyordu). Uygulama ikonu `Pocket/Resources/Assets.xcassets` içinde, açık/koyu sürümlü.
+- TestFlight: `scripts/testflight.sh <ISSUER_ID>` arşivi alır ve App Store Connect'e yükler. API anahtarı `~/.private_keys/AuthKey_*.p8` (Admin rolü; App Manager bulut imzaya yetmiyor). Cihaz ve capability kayıtları için `scripts/asc_api.py`. İlk build 13 Ekim 2026'da yüklendi (1.0, build 1). Her yüklemede `CURRENT_PROJECT_VERSION` artırılır.
 - Git: dallar `dev` → `staging` → `prod`. Günlük iş `dev`'de; `staging` TestFlight, `prod` yayın. Uzak: github.com/esragenc/Pocket (özel). Commit mesajları Türkçe, kısa; her commit derlenir halde.
 - Bir özellik bitti demeden önce derle ve simülatörde çalıştırıp bak.
 - Küçük adımlar. Her adım derlenir halde bırakılır.
