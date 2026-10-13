@@ -11,6 +11,10 @@ public struct Profile: Hashable, Codable, Sendable {
     public var fixedExpenses: [FixedExpense]
     /// Kalem kalem gider girilmediyse kullanılan kaba toplam (ilk açılıştan gelir).
     public var fixedExpensesEstimate: Money
+    /// Kaba toplamın para birimi; nil ise ana birim. Maaş sterlin, giderler lira olabilir.
+    public var fixedExpensesEstimateCurrency: String?
+    /// Toplu birikimle idare planı; maaşı olmayan ya da birikimden de harcayan kullanıcı için.
+    public var savingsFund: SavingsFund?
     /// ISO 4217 kodu, örn. "TRY".
     public var currencyCode: String
     public var notificationsEnabled: Bool
@@ -31,6 +35,8 @@ public struct Profile: Hashable, Codable, Sendable {
         incomes: [IncomeSource],
         fixedExpenses: [FixedExpense] = [],
         fixedExpensesEstimate: Money = .zero,
+        fixedExpensesEstimateCurrency: String? = nil,
+        savingsFund: SavingsFund? = nil,
         currencyCode: String = "TRY",
         notificationsEnabled: Bool = false,
         envelopeTemplate: [Envelope] = Envelope.defaultTemplate,
@@ -45,6 +51,8 @@ public struct Profile: Hashable, Codable, Sendable {
         self.incomes = incomes
         self.fixedExpenses = fixedExpenses
         self.fixedExpensesEstimate = fixedExpensesEstimate
+        self.fixedExpensesEstimateCurrency = fixedExpensesEstimateCurrency
+        self.savingsFund = savingsFund
         self.currencyCode = currencyCode
         self.notificationsEnabled = notificationsEnabled
         self.envelopeTemplate = envelopeTemplate
@@ -57,10 +65,13 @@ public struct Profile: Hashable, Codable, Sendable {
 
     /// Yabancı para birimi kullanılan bir kayıt var mı; yoksa kur çekmeye gerek yok.
     public var usesForeignCurrency: Bool {
-        incomes.contains { $0.currencyCode != nil && $0.currencyCode != currencyCode }
-            || fixedExpenses.contains { $0.currencyCode != nil && $0.currencyCode != currencyCode }
-            || debts.contains { $0.currencyCode != nil && $0.currencyCode != currencyCode }
+        let codes = incomes.map(\.currencyCode) + fixedExpenses.map(\.currencyCode) + debts.map(\.currencyCode)
+            + [fixedExpensesEstimateCurrency, savingsFund?.currencyCode]
+        return codes.contains { $0 != nil && $0 != currencyCode }
     }
+
+    /// Düzenli bir gelir kaynağı var mı; yoksa bütçe tamamen birikimden yürür.
+    public var hasRegularIncome: Bool { !incomes.isEmpty }
 
     public var converter: CurrencyConverter {
         CurrencyConverter(baseCode: currencyCode, rates: exchangeRates)
@@ -75,17 +86,24 @@ public struct Profile: Hashable, Codable, Sendable {
         )
     }
 
-    /// Ana para biriminde aylık gelir; yabancı kaynaklar kurla çevrilir.
+    /// Ana para biriminde aylık gelir: gelir kaynakları + birikimden aylık pay; yabancı olanlar kurla çevrilir.
     public var monthlyIncome: Money {
         let converter = converter
-        return incomes.map { converter.toBase($0.amount, from: $0.currencyCode) }.sum()
+        return incomes.map { converter.toBase($0.amount, from: $0.currencyCode) }.sum() + savingsMonthlyDraw
+    }
+
+    /// Birikim planının bu aya düşen payı, ana birimde. Plan yoksa sıfır.
+    public var savingsMonthlyDraw: Money {
+        guard let savingsFund else { return .zero }
+        return converter.toBase(savingsFund.monthlyDraw, from: savingsFund.currencyCode)
     }
 
     /// Kalem kalem giderler varsa onların aylık karşılığı (ana birimde), yoksa kaba tahmin.
     public var fixedExpensesTotal: Money {
         let active = fixedExpenses.filter(\.isActive)
         let converter = converter
-        return active.isEmpty ? fixedExpensesEstimate : active.map { converter.toBase($0.monthlyEquivalent, from: $0.currencyCode) }.sum()
+        guard !active.isEmpty else { return converter.toBase(fixedExpensesEstimate, from: fixedExpensesEstimateCurrency) }
+        return active.map { converter.toBase($0.monthlyEquivalent, from: $0.currencyCode) }.sum()
     }
 
     /// Bu ay bütçeden düşecek borç ödemeleri (asgari ya da taksit), ana birimde.
@@ -123,7 +141,7 @@ public struct Profile: Hashable, Codable, Sendable {
 // Özel `init(from:)` o biçimi de okur; böylece sürüm atlayınca veri kaybolmaz. Encodable tarafı otomatik kalır.
 extension Profile {
     private enum CodingKeys: String, CodingKey {
-        case schemaVersion, salaryDay, incomes, fixedExpenses, fixedExpensesEstimate, currencyCode, notificationsEnabled, envelopeTemplate, debts, payoffStrategy, exchangeRates, ratesUpdatedAt, autoUpdateRates
+        case schemaVersion, salaryDay, incomes, fixedExpenses, fixedExpensesEstimate, fixedExpensesEstimateCurrency, savingsFund, currencyCode, notificationsEnabled, envelopeTemplate, debts, payoffStrategy, exchangeRates, ratesUpdatedAt, autoUpdateRates
         case legacyMonthlyIncome = "monthlyIncome"
         case legacyFixedTotal = "fixedExpensesTotal"
     }
@@ -140,6 +158,8 @@ extension Profile {
                 incomes: incomes,
                 fixedExpenses: try container.decodeIfPresent([FixedExpense].self, forKey: .fixedExpenses) ?? [],
                 fixedExpensesEstimate: try container.decodeIfPresent(Money.self, forKey: .fixedExpensesEstimate) ?? .zero,
+                fixedExpensesEstimateCurrency: try container.decodeIfPresent(String.self, forKey: .fixedExpensesEstimateCurrency),
+                savingsFund: try container.decodeIfPresent(SavingsFund.self, forKey: .savingsFund),
                 currencyCode: currency,
                 notificationsEnabled: notifications,
                 envelopeTemplate: try container.decodeIfPresent([Envelope].self, forKey: .envelopeTemplate) ?? Envelope.defaultTemplate,
@@ -164,6 +184,8 @@ extension Profile {
         try container.encode(incomes, forKey: .incomes)
         try container.encode(fixedExpenses, forKey: .fixedExpenses)
         try container.encode(fixedExpensesEstimate, forKey: .fixedExpensesEstimate)
+        try container.encodeIfPresent(fixedExpensesEstimateCurrency, forKey: .fixedExpensesEstimateCurrency)
+        try container.encodeIfPresent(savingsFund, forKey: .savingsFund)
         try container.encode(currencyCode, forKey: .currencyCode)
         try container.encode(notificationsEnabled, forKey: .notificationsEnabled)
         try container.encode(envelopeTemplate, forKey: .envelopeTemplate)

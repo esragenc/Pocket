@@ -1,132 +1,132 @@
 {
   "sourceLanguage": "tr",
   "strings": {
-    "What's in my Pocket": {
+    "%@ borcunun faizi aylık %%%@. Birikimi %%5 tampona indirip farkı bu borca vermek daha kârlı.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "What's in my Pocket"
+            "value": "%1$@ charges %2$@%% a month. Dropping savings to a 5%% buffer and paying this debt instead comes out ahead."
           }
         }
       }
     },
-    "Üç soru, sonra hazırsın": {
+    "%@ ile aç": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Three questions, then you're set"
+            "value": "Unlock with %@"
           }
         }
       }
     },
-    "Hepsini sonradan Profil'den değiştirebilirsin.": {
+    "%@ ile kilitle": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can change all of this later in Profile."
+            "value": "Lock with %@"
           }
         }
       }
     },
-    "Maaş günün ayın kaçı?": {
+    "%@ için 2 gün kaldı: %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Which day of the month is payday?"
+            "value": "2 days left for %@: %@"
           }
         }
       }
     },
-    "Maaş günü": {
+    "%@ kartına sadece asgari ödüyorsun; borç ay ay büyür. Mümkünse sabit bir tutar belirle.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Payday"
+            "value": "You're paying only the minimum on %@; the balance grows every month. Set a fixed amount if you can."
           }
         }
       }
     },
-    "Bütçe döngün bu günde başlar, ayın 1'inde değil.": {
+    "%@ · %lld kur %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your budget cycle starts on this day, not the 1st."
+            "value": "%@ · %lld rates %@"
           }
         }
       }
     },
-    "Aylık gelirin": {
+    "%@ · %lld. gün": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Monthly income"
+            "value": "%@ · day %lld"
           }
         }
       }
     },
-    "Sabit giderlerin toplamı": {
+    "%@: %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total fixed expenses"
+            "value": "%@: %@"
           }
         }
       }
     },
-    "Kira, faturalar, abonelikler. Şimdilik tek toplam; sonra kalem kalem gireceğiz.": {
+    "%lld ay": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rent, bills, subscriptions. One total for now; itemised later."
+            "value": "%lld months"
           }
         }
       }
     },
-    "Harcanabilir": {
+    "%lld ay erken biter, %@ daha az faiz.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Available to spend"
+            "value": "Ends %lld months sooner, %@ less interest."
           }
         }
       }
     },
-    "Başla": {
+    "%lld ay yeter · %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start"
+            "value": "Lasts %lld months · until %@"
           }
         }
       }
     },
-    "Veri açılamadı": {
+    "%lld ay · ayda %@%@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't open your data"
+            "value": "%lld months · %@ per month%@"
           }
         }
       }
     },
-    "Bugün kalan": {
+    "%lld ay, %lld harcama · %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Left today"
+            "value": "%lld months, %lld expenses · %@"
           }
         }
       }
@@ -141,306 +141,6 @@
         }
       }
     },
-    "Harcanan": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spent"
-          }
-        }
-      }
-    },
-    "Kalan": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Left"
-          }
-        }
-      }
-    },
-    "Günlük": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Daily"
-          }
-        }
-      }
-    },
-    "Hızlı ekle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quick add"
-          }
-        }
-      }
-    },
-    "Yeni": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "New"
-          }
-        }
-      }
-    },
-    "Şablonu sil": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete template"
-          }
-        }
-      }
-    },
-    "Son harcamalar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recent expenses"
-          }
-        }
-      }
-    },
-    "Henüz harcama yok. Alttaki butona bas, 3 saniye sürer.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No expenses yet. Tap the button below, it takes 3 seconds."
-          }
-        }
-      }
-    },
-    "Sil": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete"
-          }
-        }
-      }
-    },
-    "Diğer": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Other"
-          }
-        }
-      }
-    },
-    "Harcama ekle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add expense"
-          }
-        }
-      }
-    },
-    "Şablon adı, örn. Kahve": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Template name, e.g. Coffee"
-          }
-        }
-      }
-    },
-    "Not (isteğe bağlı)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Note (optional)"
-          }
-        }
-      }
-    },
-    "Şablonu kaydet": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save template"
-          }
-        }
-      }
-    },
-    "Kaydet": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save"
-          }
-        }
-      }
-    },
-    "Hızlı şablon olarak da kaydet": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Also save as a quick template"
-          }
-        }
-      }
-    },
-    "Bugün": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Today"
-          }
-        }
-      }
-    },
-    "Ödemeler": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Payments"
-          }
-        }
-      }
-    },
-    "Profil": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Profile"
-          }
-        }
-      }
-    },
-    "Bu ay ödenecek": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Due this month"
-          }
-        }
-      }
-    },
-    "Ödendi": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paid"
-          }
-        }
-      }
-    },
-    "Henüz sabit gider yok": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No fixed expenses yet"
-          }
-        }
-      }
-    },
-    "Kira, faturalar ve abonelikleri ekle. Vade gününden 2 gün önce ve vade günü hatırlatırım.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add rent, bills and subscriptions. I'll remind you 2 days before and on the due date."
-          }
-        }
-      }
-    },
-    "Sabit gider ekle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add fixed expense"
-          }
-        }
-      }
-    },
-    "Takvim": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schedule"
-          }
-        }
-      }
-    },
-    "Abonelikler": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Subscriptions"
-          }
-        }
-      }
-    },
-    "Yılda": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Per year"
-          }
-        }
-      }
-    },
-    "Ödendi · %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paid · %@"
-          }
-        }
-      }
-    },
-    "Gecikti · %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overdue · %@"
-          }
-        }
-      }
-    },
-    "Bugün son gün": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Due today"
-          }
-        }
-      }
-    },
     "%lld gün kaldı · %@": {
       "localizations": {
         "en": {
@@ -451,52 +151,42 @@
         }
       }
     },
-    "Ad, örn. Kira": {
+    "%lld harcama": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Name, e.g. Rent"
+            "value": "%lld expenses"
           }
         }
       }
     },
-    "Vade": {
+    "%lld taksit · ayda %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Due"
+            "value": "%lld instalments · %@ a month"
           }
         }
       }
     },
-    "Ayın günü": {
+    "1 %@ = %@ %@ · %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Day of month"
+            "value": "1 %@ = %@ %@ · %@"
           }
         }
       }
     },
-    "Yılda bir": {
+    "ABD Doları": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Once a year"
-          }
-        }
-      }
-    },
-    "Ay": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Month"
+            "value": "US Dollar"
           }
         }
       }
@@ -511,12 +201,12 @@
         }
       }
     },
-    "Aktif": {
+    "Abonelikler": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Active"
+            "value": "Subscriptions"
           }
         }
       }
@@ -531,32 +221,632 @@
         }
       }
     },
-    "Sabit gider": {
+    "Abonelikler yılda %@. İptal edilebilecek var mı?": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fixed expense"
+            "value": "Subscriptions cost %@ a year. Anything to cancel?"
           }
         }
       }
     },
-    "Düzenle": {
+    "Ad": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit"
+            "value": "Name"
           }
         }
       }
     },
-    "Vazgeç": {
+    "Ad, ikon, renk, aylık hedef ve ortak bölüşme burada.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cancel"
+            "value": "Name, icon, colour, monthly target and sharing live here."
+          }
+        }
+      }
+    },
+    "Ad, örn. Keyif": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name, e.g. Fun"
+          }
+        }
+      }
+    },
+    "Ad, örn. Kira": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name, e.g. Rent"
+          }
+        }
+      }
+    },
+    "Ad, örn. Maaş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name, e.g. Salary"
+          }
+        }
+      }
+    },
+    "Ad, örn. Market": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name, e.g. Groceries"
+          }
+        }
+      }
+    },
+    "Aktif": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active"
+          }
+        }
+      }
+    },
+    "Ana para birimi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base currency"
+          }
+        }
+      }
+    },
+    "Ana para birimi değişsin mi?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change base currency?"
+          }
+        }
+      }
+    },
+    "Asgari": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minimum"
+          }
+        }
+      }
+    },
+    "Asgari: limit 100.000 TL ve altında dönem borcunun %20'si, üstünde %40'ı (BDDK, Ekim 2026). Kart faizi aylık %3,25–4,25.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minimum: 20% of the statement for limits up to 100,000 TL, 40% above (BDDK, Oct 2026). Card interest 3.25–4.25% monthly."
+          }
+        }
+      }
+    },
+    "Ay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Month"
+          }
+        }
+      }
+    },
+    "Ayarlar > Pocket > Bildirimler'den açabilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable them in Settings > Pocket > Notifications."
+          }
+        }
+      }
+    },
+    "Ayda fazladan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extra per month"
+          }
+        }
+      }
+    },
+    "Ayda ne harcarım": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly spending"
+          }
+        }
+      }
+    },
+    "Aylık": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly"
+          }
+        }
+      }
+    },
+    "Aylık açık": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly shortfall"
+          }
+        }
+      }
+    },
+    "Aylık faiz %": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly interest %"
+          }
+        }
+      }
+    },
+    "Aylık gelir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly income"
+          }
+        }
+      }
+    },
+    "Aylık gelir sadece gelir kaynaklarından hesaplanır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly income will come from income sources only."
+          }
+        }
+      }
+    },
+    "Aylık gelirin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly income"
+          }
+        }
+      }
+    },
+    "Aylık harcanabilir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly spendable"
+          }
+        }
+      }
+    },
+    "Aylık pay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly draw"
+          }
+        }
+      }
+    },
+    "Aylık sabit giderler ve borç ödemeleri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly fixed expenses and debt payments"
+          }
+        }
+      }
+    },
+    "Aylık taksit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly instalment"
+          }
+        }
+      }
+    },
+    "Aylık ödeme": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly payment"
+          }
+        }
+      }
+    },
+    "Ayın günü": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day of month"
+          }
+        }
+      }
+    },
+    "Başla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        }
+      }
+    },
+    "Ben aldım": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I paid"
+          }
+        }
+      }
+    },
+    "Ben aldım olarak işaretle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark as I paid"
+          }
+        }
+      }
+    },
+    "Benim payım %%%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My share %lld%%"
+          }
+        }
+      }
+    },
+    "Bildirim izni kapalı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications are off"
+          }
+        }
+      }
+    },
+    "Bildirimler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications"
+          }
+        }
+      }
+    },
+    "Birikim": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Savings"
+          }
+        }
+      }
+    },
+    "Birikim bu harcamayla bir ayı bile çıkarmıyor.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At this spending the savings don't last a single month."
+          }
+        }
+      }
+    },
+    "Birikim her ay eşit paylara bölünür.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Savings are split into equal monthly shares."
+          }
+        }
+      }
+    },
+    "Birikim planı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Savings plan"
+          }
+        }
+      }
+    },
+    "Birikim planı bitti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Savings plan is over"
+          }
+        }
+      }
+    },
+    "Birikim planı kaldırılsın mı?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove the savings plan?"
+          }
+        }
+      }
+    },
+    "Birikim zarfı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Savings envelope"
+          }
+        }
+      }
+    },
+    "Birikim zarfı harcanmaz; payı 'bugün kalan' hesabından düşer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A savings envelope isn't spent; its share comes off 'left today'."
+          }
+        }
+      }
+    },
+    "Birikim, harcanmaz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Savings, not spent"
+          }
+        }
+      }
+    },
+    "Birikimden %@ kaldı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ left in savings"
+          }
+        }
+      }
+    },
+    "Birikimden pay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draw from savings"
+          }
+        }
+      }
+    },
+    "Birikimin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your savings"
+          }
+        }
+      }
+    },
+    "Birikimin para birimi bütçenin ana birimi olur. Bütçe ayı ayın 1'inde başlar; Profil'den değişir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your savings' currency becomes the budget's base currency. The budget month starts on the 1st; change it in Profile."
+          }
+        }
+      }
+    },
+    "Birikimle idare": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Living on savings"
+          }
+        }
+      }
+    },
+    "Birikimle plan yap": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan with savings"
+          }
+        }
+      }
+    },
+    "Bitiş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ends"
+          }
+        }
+      }
+    },
+    "Borcu düzenle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit debt"
+          }
+        }
+      }
+    },
+    "Borç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Debt"
+          }
+        }
+      }
+    },
+    "Borç ekle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add debt"
+          }
+        }
+      }
+    },
+    "Borç yok": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No debts"
+          }
+        }
+      }
+    },
+    "Borçlar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Debts"
+          }
+        }
+      }
+    },
+    "Borçsuz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Debt-free"
+          }
+        }
+      }
+    },
+    "Bu ay harcama yok.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No expenses this month."
+          }
+        }
+      }
+    },
+    "Bu ay ödenecek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due this month"
+          }
+        }
+      }
+    },
+    "Bu aya özel harcamalar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One-offs this month"
+          }
+        }
+      }
+    },
+    "Bu ayın planı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This month's plan"
+          }
+        }
+      }
+    },
+    "Bu ayın planı hazır değil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This month's plan isn't set"
+          }
+        }
+      }
+    },
+    "Bu ayın raporu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This month's report"
+          }
+        }
+      }
+    },
+    "Bu borç silinsin mi?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this debt?"
           }
         }
       }
@@ -571,12 +861,402 @@
         }
       }
     },
-    "Ad, örn. Maaş": {
+    "Bu kategori silinsin mi?": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Name, e.g. Salary"
+            "value": "Delete this category?"
+          }
+        }
+      }
+    },
+    "Bu kategorideki harcamalar 'Diğer'e taşınır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expenses in this category move to 'Other'."
+          }
+        }
+      }
+    },
+    "Bu kategoriye bu ay en fazla ne kadar? Aşınca uyarır, zarfın içinden pay sayılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much at most this month? Warns when exceeded, counted within its envelope."
+          }
+        }
+      }
+    },
+    "Bu sürede sabit giderler bile karşılanmıyor. Ay sayısını azalt ya da giderleri gözden geçir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This stretch doesn't even cover fixed expenses. Reduce the months or review your expenses."
+          }
+        }
+      }
+    },
+    "Bu sürede sabit giderler bile karşılanmıyor. Ay sayısını azalt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This stretch doesn't even cover fixed expenses. Reduce the months."
+          }
+        }
+      }
+    },
+    "Bu zarf silinsin mi?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this envelope?"
+          }
+        }
+      }
+    },
+    "Bugün": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        }
+      }
+    },
+    "Bugün bir şey harcadın mı?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spent anything today?"
+          }
+        }
+      }
+    },
+    "Bugün kalan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left today"
+          }
+        }
+      }
+    },
+    "Bugün son gün": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due today"
+          }
+        }
+      }
+    },
+    "Bugün son ödeme günü": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due today"
+          }
+        }
+      }
+    },
+    "Bölüşme": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sharing"
+          }
+        }
+      }
+    },
+    "Bölüşme yok": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not shared"
+          }
+        }
+      }
+    },
+    "Bölüşmeyi aç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share again"
+          }
+        }
+      }
+    },
+    "Bütçe bu para biriminde tutulur. Başka para birimindeki hesapları sonra kurla ekleyebilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your budget is kept in this currency. Accounts in other currencies can be added later with an exchange rate."
+          }
+        }
+      }
+    },
+    "Bütçe döngün bu günde başlar, ayın 1'inde değil.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your budget cycle starts on this day, not the 1st."
+          }
+        }
+      }
+    },
+    "Bütçe, zarflar ve raporlar bu para biriminde hesaplanır. Diğer para birimindeki gelir, gider ve borçlar kurla çevrilir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budget, envelopes and reports use this currency. Income, costs and debts in other currencies are converted with your rates."
+          }
+        }
+      }
+    },
+    "CSV hazırla (Excel, Numbers)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prepare CSV (Excel, Numbers)"
+          }
+        }
+      }
+    },
+    "CSV'yi paylaş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share CSV"
+          }
+        }
+      }
+    },
+    "Cihaz şifresi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device passcode"
+          }
+        }
+      }
+    },
+    "Devreden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carried over"
+          }
+        }
+      }
+    },
+    "Değiştir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change"
+          }
+        }
+      }
+    },
+    "Diğer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
+          }
+        }
+      }
+    },
+    "Dosya okunamadı: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read the file: %@"
+          }
+        }
+      }
+    },
+    "Dönem": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Period"
+          }
+        }
+      }
+    },
+    "Dönem borcu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statement balance"
+          }
+        }
+      }
+    },
+    "Düzenle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit"
+          }
+        }
+      }
+    },
+    "Düzenli maaş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regular salary"
+          }
+        }
+      }
+    },
+    "Dışa aktar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export"
+          }
+        }
+      }
+    },
+    "Ek harcamaları gir, zarfları onayla. Bir dakika sürer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add one-off costs, confirm envelopes. Takes a minute."
+          }
+        }
+      }
+    },
+    "Elindeki toplam birikim": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your total savings"
+          }
+        }
+      }
+    },
+    "Elle girilen kurları kaydet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save manual rates"
+          }
+        }
+      }
+    },
+    "En az bir borçta ödeme faizi karşılamıyor; borç hiç bitmez. Ödemeyi artır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At least one payment doesn't cover its interest; that debt never ends. Raise the payment."
+          }
+        }
+      }
+    },
+    "En küçük borç önce biter; hızlı zafer motivasyon verir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smallest debt first; quick wins keep you going."
+          }
+        }
+      }
+    },
+    "En yüksek faizli borç önce; toplam faiz en az olur.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Highest interest first; least total interest."
+          }
+        }
+      }
+    },
+    "En çok": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top"
+          }
+        }
+      }
+    },
+    "En çok harcanan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top categories"
+          }
+        }
+      }
+    },
+    "Euro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Euro"
+          }
+        }
+      }
+    },
+    "Ev arkadaşıyla bölüşülen harcamalar. Bütçeden sadece senin payın düşer; girerken 'ben aldım / o aldı' seçersin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expenses split with a flatmate. Only your share hits the budget; pick 'I paid / they paid' when logging."
+          }
+        }
+      }
+    },
+    "Gecikti · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overdue · %@"
           }
         }
       }
@@ -601,6 +1281,36 @@
         }
       }
     },
+    "Gelir giderleri karşılamıyor. Önce ek harcamaları ve abonelikleri gözden geçir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Income doesn't cover costs. Review one-offs and subscriptions first."
+          }
+        }
+      }
+    },
+    "Gelir türü": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Income type"
+          }
+        }
+      }
+    },
+    "Gelir, sabit giderleri ve borç ödemelerini karşılamıyor. Açık: %@. Kartlara sadece asgari öde, abonelikleri gözden geçir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Income doesn't cover fixed costs and debt payments. Shortfall: %@. Pay only minimums on cards and review subscriptions."
+          }
+        }
+      }
+    },
     "Gelirler": {
       "localizations": {
         "en": {
@@ -611,282 +1321,62 @@
         }
       }
     },
-    "Sabit giderler": {
+    "Geri yükle ve mevcut veriyi sil": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fixed expenses"
+            "value": "Restore and replace current data"
           }
         }
       }
     },
-    "Aylık gelir": {
+    "Geçen aydan %@ az": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Monthly income"
+            "value": "%@ less than last month"
           }
         }
       }
     },
-    "Her ayın %lld. günü": {
+    "Geçen aydan %@ fazla": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Day %lld of every month"
+            "value": "%@ more than last month"
           }
         }
       }
     },
-    "Şu an ilk açılışta girdiğin kaba toplam kullanılıyor: %@. Kalem kalem girersen bütçe ona göre hesaplanır.": {
+    "Geçmiş": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Using the rough total from setup: %@. Add items and the budget follows them."
+            "value": "History"
           }
         }
       }
     },
-    "Hatırlatıcılar": {
+    "Geçmiş aylar": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reminders"
+            "value": "Past months"
           }
         }
       }
     },
-    "Bildirimler": {
+    "Görünüm": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notifications"
-          }
-        }
-      }
-    },
-    "Ödemeden 2 gün önce ve vade günü sabah 09:00. Akşam 21:00'de harcama girmediysen nazik bir hatırlatma. Maaş günü yeni ay özeti.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "2 days before and on the due date at 09:00. A gentle nudge at 21:00 if you haven't logged anything. New-month summary on payday."
-          }
-        }
-      }
-    },
-    "Tüm verileri sil": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete all data"
-          }
-        }
-      }
-    },
-    "Pocket 0.1 · Veriler sadece bu telefonda.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pocket 0.1 · Data lives only on this phone."
-          }
-        }
-      }
-    },
-    "Tüm veriler silinsin mi?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete all data?"
-          }
-        }
-      }
-    },
-    "Hepsini sil": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete everything"
-          }
-        }
-      }
-    },
-    "Harcamalar, giderler, gelirler ve ayarlar gider. Geri alınamaz.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Expenses, fixed costs, incomes and settings will be gone. This cannot be undone."
-          }
-        }
-      }
-    },
-    "Bildirim izni kapalı": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notifications are off"
-          }
-        }
-      }
-    },
-    "Tamam": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
-          }
-        }
-      }
-    },
-    "Ayarlar > Pocket > Bildirimler'den açabilirsin.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enable them in Settings > Pocket > Notifications."
-          }
-        }
-      }
-    },
-    "Yaklaşan ödeme": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Upcoming payment"
-          }
-        }
-      }
-    },
-    "%@ için 2 gün kaldı: %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "2 days left for %@: %@"
-          }
-        }
-      }
-    },
-    "Bugün son ödeme günü": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Due today"
-          }
-        }
-      }
-    },
-    "%@: %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@: %@"
-          }
-        }
-      }
-    },
-    "Bugün bir şey harcadın mı?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spent anything today?"
-          }
-        }
-      }
-    },
-    "Üç saniye sürer. Unutulan harcama bütçeyi şaşırtır.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Takes three seconds. Forgotten expenses throw the budget off."
-          }
-        }
-      }
-    },
-    "Yeni ay başladı": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A new month has started"
-          }
-        }
-      }
-    },
-    "Maaş günün. Gelirini onayla, bu ayın planına bir göz at.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It's payday. Confirm your income and glance at this month's plan."
-          }
-        }
-      }
-    },
-    "Bu ayın planı hazır değil": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This month's plan isn't set"
-          }
-        }
-      }
-    },
-    "Ek harcamaları gir, zarfları onayla. Bir dakika sürer.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add one-off costs, confirm envelopes. Takes a minute."
-          }
-        }
-      }
-    },
-    "Zarflar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Envelopes"
-          }
-        }
-      }
-    },
-    "Dönem": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Period"
-          }
-        }
-      }
-    },
-    "Hafta": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Week"
+            "value": "Look"
           }
         }
       }
@@ -901,12 +1391,1642 @@
         }
       }
     },
-    "kenara ayrıldı": {
+    "Günler": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "set aside"
+            "value": "Days"
+          }
+        }
+      }
+    },
+    "Günlük": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily"
+          }
+        }
+      }
+    },
+    "Güvenlik ve veri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Security & data"
+          }
+        }
+      }
+    },
+    "Hafta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week"
+          }
+        }
+      }
+    },
+    "Harcama": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expenses"
+          }
+        }
+      }
+    },
+    "Harcama ekle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add expense"
+          }
+        }
+      }
+    },
+    "Harcamalar, giderler, gelirler ve ayarlar gider. Geri alınamaz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expenses, fixed costs, incomes and settings will be gone. This cannot be undone."
+          }
+        }
+      }
+    },
+    "Harcanabilir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Available to spend"
+          }
+        }
+      }
+    },
+    "Harcanabilir tutar her ay bu şablona göre zarflara bölünür. Maaş günü planında o aya özel değiştirebilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each month the spendable amount is split by this template. You can adjust it per month in the payday plan."
+          }
+        }
+      }
+    },
+    "Harcanan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spent"
+          }
+        }
+      }
+    },
+    "Hatırlatıcılar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminders"
+          }
+        }
+      }
+    },
+    "Hedef": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target"
+          }
+        }
+      }
+    },
+    "Hedef %@ / ay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target %@ / month"
+          }
+        }
+      }
+    },
+    "Hedef %@, bu ay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target %@, this month"
+          }
+        }
+      }
+    },
+    "Hedef koy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set a target"
+          }
+        }
+      }
+    },
+    "Hedef yok": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No target"
+          }
+        }
+      }
+    },
+    "Hedefler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Targets"
+          }
+        }
+      }
+    },
+    "Henüz geçmiş ay yok": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No past months yet"
+          }
+        }
+      }
+    },
+    "Henüz harcama yok. Alttaki butona bas, 3 saniye sürer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No expenses yet. Tap the button below, it takes 3 seconds."
+          }
+        }
+      }
+    },
+    "Henüz sabit gider yok": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No fixed expenses yet"
+          }
+        }
+      }
+    },
+    "Hepsini sil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete everything"
+          }
+        }
+      }
+    },
+    "Hepsini sonradan Profil'den değiştirebilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can change all of this later in Profile."
+          }
+        }
+      }
+    },
+    "Her ay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every month"
+          }
+        }
+      }
+    },
+    "Her ay maaş yatıyor; bütçe maaş gününden maaş gününe kurulur.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A salary lands every month; the budget runs from payday to payday."
+          }
+        }
+      }
+    },
+    "Her ayın %lld. günü": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day %lld of every month"
+          }
+        }
+      }
+    },
+    "Hesap eşit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All square"
+          }
+        }
+      }
+    },
+    "Hesap kesim": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statement day"
+          }
+        }
+      }
+    },
+    "Hiç ek harcama yapmazsan en fazla %lld ay.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With no extra spending it lasts at most %lld months."
+          }
+        }
+      }
+    },
+    "Hızlı ekle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick add"
+          }
+        }
+      }
+    },
+    "Hızlı şablon olarak da kaydet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also save as a quick template"
+          }
+        }
+      }
+    },
+    "Kalan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left"
+          }
+        }
+      }
+    },
+    "Kalan ay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Months left"
+          }
+        }
+      }
+    },
+    "Kalan birikim": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remaining savings"
+          }
+        }
+      }
+    },
+    "Kalan borç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remaining"
+          }
+        }
+      }
+    },
+    "Kalan taksit sayısı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalments left"
+          }
+        }
+      }
+    },
+    "Kaldır": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        }
+      }
+    },
+    "Kapat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "Kart limiti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Card limit"
+          }
+        }
+      }
+    },
+    "Kartopu · önce küçük": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snowball · smallest first"
+          }
+        }
+      }
+    },
+    "Kategori bağlı değil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No categories linked"
+          }
+        }
+      }
+    },
+    "Kategori ekle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add category"
+          }
+        }
+      }
+    },
+    "Kategoriler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Categories"
+          }
+        }
+      }
+    },
+    "Kategoriyi düzenle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit category"
+          }
+        }
+      }
+    },
+    "Kaydet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "Kaydır: ilk sıradaki borca ek ödeme ne kazandırır?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slide: what does an extra payment on the first debt buy?"
+          }
+        }
+      }
+    },
+    "Kaynak: Avrupa Merkez Bankası (Frankfurter), iş günlerinde günde bir. Henüz çekilmedi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source: European Central Bank (Frankfurter), once per business day. Not fetched yet."
+          }
+        }
+      }
+    },
+    "Kaynak: Avrupa Merkez Bankası (Frankfurter), iş günlerinde günde bir. Son güncelleme %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source: European Central Bank (Frankfurter), once per business day. Last update %@."
+          }
+        }
+      }
+    },
+    "Kaç ay sürsün": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How many months"
+          }
+        }
+      }
+    },
+    "Kilit açıkken uygulama her öne gelişinde kimlik doğrulaması ister.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With the lock on, Pocket asks for authentication every time it comes to the front."
+          }
+        }
+      }
+    },
+    "Kira, faturalar ve abonelikleri ekle. Vade gününden 2 gün önce ve vade günü hatırlatırım.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add rent, bills and subscriptions. I'll remind you 2 days before and on the due date."
+          }
+        }
+      }
+    },
+    "Kira, faturalar, abonelikler, taksitler. Şimdilik tek toplam; sonra kalem kalem gireceğiz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rent, bills, subscriptions, installments. One total for now; we'll itemise later."
+          }
+        }
+      }
+    },
+    "Kira, faturalar, abonelikler. Şimdilik tek toplam; sonra kalem kalem gireceğiz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rent, bills, subscriptions. One total for now; itemised later."
+          }
+        }
+      }
+    },
+    "Kişiye borç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personal debt"
+          }
+        }
+      }
+    },
+    "Kredi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loan"
+          }
+        }
+      }
+    },
+    "Kredi kartı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Credit card"
+          }
+        }
+      }
+    },
+    "Kredi kartı, kredi, taksit ya da kişiye borç ekle. Borçsuz olacağın tarihi ve ek ödemenin kazandırdığını göstereyim.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a credit card, loan, instalment or personal debt. I'll show your debt-free date and what extra payments buy you."
+          }
+        }
+      }
+    },
+    "Kur alınamadı: %@. Eski kurlar kullanılıyor.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't fetch rates: %@. Using the previous rates."
+          }
+        }
+      }
+    },
+    "Kur alınamadı; giderler ana birime açılışta çevrilecek.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't fetch the rate; expenses will be converted at launch."
+          }
+        }
+      }
+    },
+    "Kurlar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exchange rates"
+          }
+        }
+      }
+    },
+    "Kurları kaydet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save rates"
+          }
+        }
+      }
+    },
+    "Kurları otomatik güncelle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update rates automatically"
+          }
+        }
+      }
+    },
+    "Kurları sen güncellersin; bankanın verdiği kuru ya da o günkü piyasa kurunu yaz. Boş bırakılan para birimi çevrilmez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You keep the rates up to date; use your bank's rate or today's market rate. A blank currency isn't converted."
+          }
+        }
+      }
+    },
+    "Kurum, örn. Garanti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lender, e.g. Garanti"
+          }
+        }
+      }
+    },
+    "Liste": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "List"
+          }
+        }
+      }
+    },
+    "Maaş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salary"
+          }
+        }
+      }
+    },
+    "Maaş günü": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payday"
+          }
+        }
+      }
+    },
+    "Maaş günün ayın kaçı?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which day of the month is payday?"
+          }
+        }
+      }
+    },
+    "Maaş günün. Gelirini onayla, bu ayın planına bir göz at.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's payday. Confirm your income and glance at this month's plan."
+          }
+        }
+      }
+    },
+    "Maaş yok, elinde toplu para var; onu aylara bölüp plan yaparız.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No salary, but a lump sum; we'll split it across months and make a plan."
+          }
+        }
+      }
+    },
+    "Maaşın para birimi bütçenin ana birimi olur. Başka birimdeki gelir, gider ve borçları sonra kurla ekleyebilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your salary's currency becomes the budget's base currency. Income, expenses and debts in other currencies can be added later with exchange rates."
+          }
+        }
+      }
+    },
+    "Maaşın yoksa ya da birikimden de harcıyorsan: toplam tutar aylara bölünür, her ay gelir gibi bütçeye girer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you have no salary, or also spend from savings: the total is split across months and enters the budget as income each month."
+          }
+        }
+      }
+    },
+    "Mevcut tutarlar olduğu gibi kalır, sadece birim etiketi değişir. Kurlar sıfırlanır; yeniden gir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Existing amounts stay as they are, only the label changes. Rates are reset; enter them again."
+          }
+        }
+      }
+    },
+    "Mevcut tutarlar olduğu gibi kalır, sadece birim etiketi değişir. Kurlar yeni birime göre yeniden çekilir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Existing amounts stay as they are, only the label changes. Rates are fetched again for the new base."
+          }
+        }
+      }
+    },
+    "Mevcut veri silinir, yedek yazılır. Önce yeni bir yedek almak iyi fikir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current data is replaced by the backup. Take a fresh backup first."
+          }
+        }
+      }
+    },
+    "Not (isteğe bağlı)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note (optional)"
+          }
+        }
+      }
+    },
+    "O aldı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They paid"
+          }
+        }
+      }
+    },
+    "O aldı olarak işaretle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark as they paid"
+          }
+        }
+      }
+    },
+    "O sana %@ borçlu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They owe you %@"
+          }
+        }
+      }
+    },
+    "Olmadı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That didn't work"
+          }
+        }
+      }
+    },
+    "Ortak bakiye": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared balance"
+          }
+        }
+      }
+    },
+    "Ortak kategori": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared category"
+          }
+        }
+      }
+    },
+    "Ortak, payım %%%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared, my share %lld%%"
+          }
+        }
+      }
+    },
+    "Otomatik güncelleme açıkken buradaki değerler bir sonraki çekime kadar geçerli. Bankanın kuru farklıysa kapatıp elle gir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With automatic updates on, these values last until the next fetch. If your bank's rate differs, turn it off and enter it by hand."
+          }
+        }
+      }
+    },
+    "Otomatik kur": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic rates"
+          }
+        }
+      }
+    },
+    "Para birimi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Currency"
+          }
+        }
+      }
+    },
+    "Para birimi ve kur": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Currency & rates"
+          }
+        }
+      }
+    },
+    "Para birimin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your currency"
+          }
+        }
+      }
+    },
+    "Paran nasıl geliyor?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where does your money come from?"
+          }
+        }
+      }
+    },
+    "Pay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share"
+          }
+        }
+      }
+    },
+    "Pay türü": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share type"
+          }
+        }
+      }
+    },
+    "Plan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan"
+          }
+        }
+      }
+    },
+    "Plan türü": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan type"
+          }
+        }
+      }
+    },
+    "Planlı ek harcamalar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planned one-offs"
+          }
+        }
+      }
+    },
+    "Planı kaldır": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove plan"
+          }
+        }
+      }
+    },
+    "Planı onayla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm plan"
+          }
+        }
+      }
+    },
+    "Planı yenile": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renew plan"
+          }
+        }
+      }
+    },
+    "Pocket 0.1 · Veriler sadece bu telefonda.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pocket 0.1 · Data lives only on this phone."
+          }
+        }
+      }
+    },
+    "Pocket kilitli": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pocket is locked"
+          }
+        }
+      }
+    },
+    "Pocket'ı açmak için kimliğini doğrula": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Authenticate to open Pocket"
+          }
+        }
+      }
+    },
+    "Profil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profile"
+          }
+        }
+      }
+    },
+    "Profil'den yeni plan yap ya da gelir ekle.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make a new plan in Profile or add an income."
+          }
+        }
+      }
+    },
+    "Raporlar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reports"
+          }
+        }
+      }
+    },
+    "Sabit gider": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixed expense"
+          }
+        }
+      }
+    },
+    "Sabit gider ekle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add fixed expense"
+          }
+        }
+      }
+    },
+    "Sabit gider ve borç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixed expenses and debt"
+          }
+        }
+      }
+    },
+    "Sabit giderler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixed expenses"
+          }
+        }
+      }
+    },
+    "Sabit giderlerin toplamı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total fixed expenses"
+          }
+        }
+      }
+    },
+    "Sabit tutar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixed amount"
+          }
+        }
+      }
+    },
+    "Sadece asgari: borç her ay büyür.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minimum only: the debt grows every month."
+          }
+        }
+      }
+    },
+    "Sadece bu ay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This month only"
+          }
+        }
+      }
+    },
+    "Sen ona %@ borçlusun": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You owe them %@"
+          }
+        }
+      }
+    },
+    "Sil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "Son harcamalar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent expenses"
+          }
+        }
+      }
+    },
+    "Son ödeme": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due day"
+          }
+        }
+      }
+    },
+    "Sonra": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Later"
+          }
+        }
+      }
+    },
+    "Strateji": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strategy"
+          }
+        }
+      }
+    },
+    "Sıra": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Order"
+          }
+        }
+      }
+    },
+    "Taksit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalment"
+          }
+        }
+      }
+    },
+    "Taksit günü": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalment day"
+          }
+        }
+      }
+    },
+    "Taksitle kaydet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save as instalments"
+          }
+        }
+      }
+    },
+    "Takvim": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schedule"
+          }
+        }
+      }
+    },
+    "Tamam": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Tamamı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full"
+          }
+        }
+      }
+    },
+    "Tamamı benden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All on me"
+          }
+        }
+      }
+    },
+    "Tatil, hediye, doktor gibi. Peşin düşer, zarflara girmez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Holiday, gift, doctor. Taken off the top, not from envelopes."
+          }
+        }
+      }
+    },
+    "Tek çekim": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Single payment"
+          }
+        }
+      }
+    },
+    "Tekrar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repeat"
+          }
+        }
+      }
+    },
+    "Toplam borç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total debt"
+          }
+        }
+      }
+    },
+    "Toplam faiz %@ · %lld ay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total interest %@ · %lld months"
+          }
+        }
+      }
+    },
+    "Tutar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amount"
+          }
+        }
+      }
+    },
+    "Tüm veriler silinsin mi?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete all data?"
+          }
+        }
+      }
+    },
+    "Tüm verileri sil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete all data"
+          }
+        }
+      }
+    },
+    "Tür": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        }
+      }
+    },
+    "Türk Lirası": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turkish Lira"
+          }
+        }
+      }
+    },
+    "Vade": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due"
+          }
+        }
+      }
+    },
+    "Vazgeç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Veri açılamadı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't open your data"
+          }
+        }
+      }
+    },
+    "What's in my Pocket": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's in my Pocket"
+          }
+        }
+      }
+    },
+    "Yaklaşan ödeme": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upcoming payment"
+          }
+        }
+      }
+    },
+    "Yedek dosyası hazırla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prepare backup file"
+          }
+        }
+      }
+    },
+    "Yedek dosyası tüm veriyi içerir: profil, kategoriler, şablonlar, aylar. iCloud Drive'a kaydedersen telefon değişince geri yüklersin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The backup holds everything: profile, categories, templates, months. Save it to iCloud Drive and restore on a new phone."
+          }
+        }
+      }
+    },
+    "Yedek geri yüklensin mi?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore this backup?"
+          }
+        }
+      }
+    },
+    "Yedek ve dışa aktarma": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup & export"
+          }
+        }
+      }
+    },
+    "Yedekten geri yükle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore from backup"
+          }
+        }
+      }
+    },
+    "Yedeği paylaş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share backup"
+          }
+        }
+      }
+    },
+    "Yeni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New"
+          }
+        }
+      }
+    },
+    "Yeni ay başladı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A new month has started"
+          }
+        }
+      }
+    },
+    "Yeni borç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New debt"
+          }
+        }
+      }
+    },
+    "Yeni kategori": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New category"
+          }
+        }
+      }
+    },
+    "Yeni zarf": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New envelope"
+          }
+        }
+      }
+    },
+    "Yüzde": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percent"
+          }
+        }
+      }
+    },
+    "Yüzdeler 100'ü aşıyor; zarflar harcanabilirden fazlasını istiyor.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percentages exceed 100; envelopes ask for more than you have."
+          }
+        }
+      }
+    },
+    "Yüzdeler tam 100.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percentages add up to 100."
+          }
+        }
+      }
+    },
+    "Yüzdeler toplamı %%%lld. 100'ün altı serbest kalır, üstü uyarı verir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percentages total %lld%%. Under 100 stays free, over 100 warns."
+          }
+        }
+      }
+    },
+    "Yılda": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per year"
+          }
+        }
+      }
+    },
+    "Yılda bir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Once a year"
+          }
+        }
+      }
+    },
+    "Zarf ekle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add envelope"
+          }
+        }
+      }
+    },
+    "Zarf şablonu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envelope template"
+          }
+        }
+      }
+    },
+    "Zarflar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envelopes"
+          }
+        }
+      }
+    },
+    "Zarflar · plan ve gerçek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envelopes · plan vs actual"
+          }
+        }
+      }
+    },
+    "Zarflara dağıtılacak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To split into envelopes"
+          }
+        }
+      }
+    },
+    "Zarfı düzenle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit envelope"
+          }
+        }
+      }
+    },
+    "Zorunlu ödemeler dışında ayda ne kadar harcayacağını yaz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter what you'll spend per month beyond the fixed payments."
+          }
+        }
+      }
+    },
+    "borç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "debt"
           }
         }
       }
@@ -941,372 +3061,22 @@
         }
       }
     },
-    "Planı onayla": {
+    "elle": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Confirm plan"
+            "value": "manual"
           }
         }
       }
     },
-    "Bu ayın planı": {
+    "fiş %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This month's plan"
-          }
-        }
-      }
-    },
-    "Sonra": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Later"
-          }
-        }
-      }
-    },
-    "Planlı ek harcamalar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Planned one-offs"
-          }
-        }
-      }
-    },
-    "Zarflara dağıtılacak": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "To split into envelopes"
-          }
-        }
-      }
-    },
-    "Gelir giderleri karşılamıyor. Önce ek harcamaları ve abonelikleri gözden geçir.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Income doesn't cover costs. Review one-offs and subscriptions first."
-          }
-        }
-      }
-    },
-    "Bu aya özel harcamalar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "One-offs this month"
-          }
-        }
-      }
-    },
-    "Tatil, hediye, doktor gibi. Peşin düşer, zarflara girmez.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Holiday, gift, doctor. Taken off the top, not from envelopes."
-          }
-        }
-      }
-    },
-    "Ad": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Name"
-          }
-        }
-      }
-    },
-    "Tutar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Amount"
-          }
-        }
-      }
-    },
-    "Yüzdeler 100'ü aşıyor; zarflar harcanabilirden fazlasını istiyor.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Percentages exceed 100; envelopes ask for more than you have."
-          }
-        }
-      }
-    },
-    "sabit": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "fixed"
-          }
-        }
-      }
-    },
-    "Zarf şablonu": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Envelope template"
-          }
-        }
-      }
-    },
-    "Harcanabilir tutar her ay bu şablona göre zarflara bölünür. Maaş günü planında o aya özel değiştirebilirsin.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Each month the spendable amount is split by this template. You can adjust it per month in the payday plan."
-          }
-        }
-      }
-    },
-    "Zarf ekle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add envelope"
-          }
-        }
-      }
-    },
-    "Yüzdeler tam 100.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Percentages add up to 100."
-          }
-        }
-      }
-    },
-    "Yüzdeler toplamı %%%lld. 100'ün altı serbest kalır, üstü uyarı verir.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Percentages total %lld%%. Under 100 stays free, over 100 warns."
-          }
-        }
-      }
-    },
-    "Birikim, harcanmaz": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Savings, not spent"
-          }
-        }
-      }
-    },
-    "Kategori bağlı değil": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No categories linked"
-          }
-        }
-      }
-    },
-    "Ad, örn. Keyif": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Name, e.g. Fun"
-          }
-        }
-      }
-    },
-    "Birikim zarfı": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Savings envelope"
-          }
-        }
-      }
-    },
-    "Birikim zarfı harcanmaz; payı 'bugün kalan' hesabından düşer.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A savings envelope isn't spent; its share comes off 'left today'."
-          }
-        }
-      }
-    },
-    "Pay": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share"
-          }
-        }
-      }
-    },
-    "Pay türü": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share type"
-          }
-        }
-      }
-    },
-    "Yüzde": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Percent"
-          }
-        }
-      }
-    },
-    "Sabit tutar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fixed amount"
-          }
-        }
-      }
-    },
-    "Kategoriler": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Categories"
-          }
-        }
-      }
-    },
-    "Görünüm": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Look"
-          }
-        }
-      }
-    },
-    "Yeni zarf": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "New envelope"
-          }
-        }
-      }
-    },
-    "Zarfı düzenle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Edit envelope"
-          }
-        }
-      }
-    },
-    "Bu zarf silinsin mi?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete this envelope?"
-          }
-        }
-      }
-    },
-    "Ben aldım": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I paid"
-          }
-        }
-      }
-    },
-    "O aldı": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "They paid"
-          }
-        }
-      }
-    },
-    "Bölüşme yok": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Not shared"
-          }
-        }
-      }
-    },
-    "Tamamı benden": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All on me"
-          }
-        }
-      }
-    },
-    "Benim payım %%%lld": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "My share %lld%%"
-          }
-        }
-      }
-    },
-    "Hedefler": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Targets"
+            "value": "receipt %@"
           }
         }
       }
@@ -1331,512 +3101,32 @@
         }
       }
     },
-    "Ortak bakiye": {
+    "kenara ayrıldı": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shared balance"
+            "value": "set aside"
           }
         }
       }
     },
-    "Hesap eşit": {
+    "otomatik": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "All square"
+            "value": "automatic"
           }
         }
       }
     },
-    "Sen ona %@ borçlusun": {
+    "sabit": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You owe them %@"
-          }
-        }
-      }
-    },
-    "O sana %@ borçlu": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "They owe you %@"
-          }
-        }
-      }
-    },
-    "O aldı olarak işaretle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mark as they paid"
-          }
-        }
-      }
-    },
-    "Ben aldım olarak işaretle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mark as I paid"
-          }
-        }
-      }
-    },
-    "Bölüşmeyi aç": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share again"
-          }
-        }
-      }
-    },
-    "½ ben": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "½ me"
-          }
-        }
-      }
-    },
-    "½ o": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "½ them"
-          }
-        }
-      }
-    },
-    "fiş %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "receipt %@"
-          }
-        }
-      }
-    },
-    "Ad, ikon, renk, aylık hedef ve ortak bölüşme burada.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Name, icon, colour, monthly target and sharing live here."
-          }
-        }
-      }
-    },
-    "Kategori ekle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add category"
-          }
-        }
-      }
-    },
-    "Hedef %@ / ay": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Target %@ / month"
-          }
-        }
-      }
-    },
-    "Hedef %@, bu ay": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Target %@, this month"
-          }
-        }
-      }
-    },
-    "Ortak, payım %%%lld": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shared, my share %lld%%"
-          }
-        }
-      }
-    },
-    "Hedef yok": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No target"
-          }
-        }
-      }
-    },
-    "Ad, örn. Market": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Name, e.g. Groceries"
-          }
-        }
-      }
-    },
-    "Hedef koy": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Set a target"
-          }
-        }
-      }
-    },
-    "Tekrar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Repeat"
-          }
-        }
-      }
-    },
-    "Her ay": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Every month"
-          }
-        }
-      }
-    },
-    "Sadece bu ay": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This month only"
-          }
-        }
-      }
-    },
-    "Hedef": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Target"
-          }
-        }
-      }
-    },
-    "Bu kategoriye bu ay en fazla ne kadar? Aşınca uyarır, zarfın içinden pay sayılır.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "How much at most this month? Warns when exceeded, counted within its envelope."
-          }
-        }
-      }
-    },
-    "Ortak kategori": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shared category"
-          }
-        }
-      }
-    },
-    "Bölüşme": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sharing"
-          }
-        }
-      }
-    },
-    "Ev arkadaşıyla bölüşülen harcamalar. Bütçeden sadece senin payın düşer; girerken 'ben aldım / o aldı' seçersin.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Expenses split with a flatmate. Only your share hits the budget; pick 'I paid / they paid' when logging."
-          }
-        }
-      }
-    },
-    "Bu kategorideki harcamalar 'Diğer'e taşınır.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Expenses in this category move to 'Other'."
-          }
-        }
-      }
-    },
-    "Yeni kategori": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "New category"
-          }
-        }
-      }
-    },
-    "Kategoriyi düzenle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Edit category"
-          }
-        }
-      }
-    },
-    "Bu kategori silinsin mi?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete this category?"
-          }
-        }
-      }
-    },
-    "Borçlar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Debts"
-          }
-        }
-      }
-    },
-    "Borç yok": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No debts"
-          }
-        }
-      }
-    },
-    "Kredi kartı, kredi, taksit ya da kişiye borç ekle. Borçsuz olacağın tarihi ve ek ödemenin kazandırdığını göstereyim.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add a credit card, loan, instalment or personal debt. I'll show your debt-free date and what extra payments buy you."
-          }
-        }
-      }
-    },
-    "Borç ekle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add debt"
-          }
-        }
-      }
-    },
-    "Toplam borç": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Total debt"
-          }
-        }
-      }
-    },
-    "Aylık ödeme": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Monthly payment"
-          }
-        }
-      }
-    },
-    "Borçsuz": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Debt-free"
-          }
-        }
-      }
-    },
-    "En az bir borçta ödeme faizi karşılamıyor; borç hiç bitmez. Ödemeyi artır.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "At least one payment doesn't cover its interest; that debt never ends. Raise the payment."
-          }
-        }
-      }
-    },
-    "Strateji": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Strategy"
-          }
-        }
-      }
-    },
-    "Çığ · önce pahalı": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avalanche · costly first"
-          }
-        }
-      }
-    },
-    "Kartopu · önce küçük": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Snowball · smallest first"
-          }
-        }
-      }
-    },
-    "En küçük borç önce biter; hızlı zafer motivasyon verir.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Smallest debt first; quick wins keep you going."
-          }
-        }
-      }
-    },
-    "En yüksek faizli borç önce; toplam faiz en az olur.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Highest interest first; least total interest."
-          }
-        }
-      }
-    },
-    "Ayda fazladan": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Extra per month"
-          }
-        }
-      }
-    },
-    "Kaydır: ilk sıradaki borca ek ödeme ne kazandırır?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Slide: what does an extra payment on the first debt buy?"
-          }
-        }
-      }
-    },
-    "%lld ay erken biter, %@ daha az faiz.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ends %lld months sooner, %@ less interest."
-          }
-        }
-      }
-    },
-    "Sıra": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Order"
-          }
-        }
-      }
-    },
-    "Kredi kartı": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Credit card"
-          }
-        }
-      }
-    },
-    "Kredi": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Loan"
-          }
-        }
-      }
-    },
-    "Taksit": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Instalment"
-          }
-        }
-      }
-    },
-    "Kişiye borç": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Personal debt"
+            "value": "fixed"
           }
         }
       }
@@ -1861,192 +3151,32 @@
         }
       }
     },
-    "Aylık": {
+    "½ ben": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Monthly"
+            "value": "½ me"
           }
         }
       }
     },
-    "Bitiş": {
+    "½ o": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ends"
+            "value": "½ them"
           }
         }
       }
     },
-    "Toplam faiz %@ · %lld ay": {
+    "Çığ · önce pahalı": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total interest %@ · %lld months"
-          }
-        }
-      }
-    },
-    "Sadece asgari: borç her ay büyür.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Minimum only: the debt grows every month."
-          }
-        }
-      }
-    },
-    "Kurum, örn. Garanti": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lender, e.g. Garanti"
-          }
-        }
-      }
-    },
-    "Tür": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Type"
-          }
-        }
-      }
-    },
-    "Dönem borcu": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Statement balance"
-          }
-        }
-      }
-    },
-    "Kalan borç": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remaining"
-          }
-        }
-      }
-    },
-    "Kart limiti": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Card limit"
-          }
-        }
-      }
-    },
-    "Günler": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Days"
-          }
-        }
-      }
-    },
-    "Hesap kesim": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Statement day"
-          }
-        }
-      }
-    },
-    "Son ödeme": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Due day"
-          }
-        }
-      }
-    },
-    "Taksit günü": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Instalment day"
-          }
-        }
-      }
-    },
-    "Aylık faiz %": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Monthly interest %"
-          }
-        }
-      }
-    },
-    "Ödeme planı": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Payment plan"
-          }
-        }
-      }
-    },
-    "Asgari": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Minimum"
-          }
-        }
-      }
-    },
-    "Tamamı": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Full"
-          }
-        }
-      }
-    },
-    "Aylık taksit": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Monthly instalment"
-          }
-        }
-      }
-    },
-    "Kalan taksit sayısı": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Instalments left"
+            "value": "Avalanche · costly first"
           }
         }
       }
@@ -2061,502 +3191,12 @@
         }
       }
     },
-    "Asgari: limit 100.000 TL ve altında dönem borcunun %20'si, üstünde %40'ı (BDDK, Ekim 2026). Kart faizi aylık %3,25–4,25.": {
+    "Ödeme planı": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Minimum: 20% of the statement for limits up to 100,000 TL, 40% above (BDDK, Oct 2026). Card interest 3.25–4.25% monthly."
-          }
-        }
-      }
-    },
-    "Yeni borç": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "New debt"
-          }
-        }
-      }
-    },
-    "Borcu düzenle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Edit debt"
-          }
-        }
-      }
-    },
-    "Bu borç silinsin mi?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete this debt?"
-          }
-        }
-      }
-    },
-    "borç": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "debt"
-          }
-        }
-      }
-    },
-    "Aylık açık": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Monthly shortfall"
-          }
-        }
-      }
-    },
-    "Tek çekim": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Single payment"
-          }
-        }
-      }
-    },
-    "%lld taksit · ayda %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld instalments · %@ a month"
-          }
-        }
-      }
-    },
-    "Taksitle kaydet": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save as instalments"
-          }
-        }
-      }
-    },
-    "Şu ana kadar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "So far"
-          }
-        }
-      }
-    },
-    "Devreden": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carried over"
-          }
-        }
-      }
-    },
-    "Birikim": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Savings"
-          }
-        }
-      }
-    },
-    "Harcama": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Expenses"
-          }
-        }
-      }
-    },
-    "Geçen aydan %@ az": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ less than last month"
-          }
-        }
-      }
-    },
-    "Geçen aydan %@ fazla": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ more than last month"
-          }
-        }
-      }
-    },
-    "En çok": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Top"
-          }
-        }
-      }
-    },
-    "Zarflar · plan ve gerçek": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Envelopes · plan vs actual"
-          }
-        }
-      }
-    },
-    "En çok harcanan": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Top categories"
-          }
-        }
-      }
-    },
-    "Bu ay harcama yok.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No expenses this month."
-          }
-        }
-      }
-    },
-    "%lld harcama": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld expenses"
-          }
-        }
-      }
-    },
-    "Borç": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Debt"
-          }
-        }
-      }
-    },
-    "Henüz geçmiş ay yok": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No past months yet"
-          }
-        }
-      }
-    },
-    "İlk döngü kapanınca raporu burada görürsün.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "When the first cycle closes, its report shows up here."
-          }
-        }
-      }
-    },
-    "Geçmiş": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "History"
-          }
-        }
-      }
-    },
-    "Bu ayın raporu": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This month's report"
-          }
-        }
-      }
-    },
-    "Geçmiş aylar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Past months"
-          }
-        }
-      }
-    },
-    "Raporlar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reports"
-          }
-        }
-      }
-    },
-    "Kapat": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Close"
-          }
-        }
-      }
-    },
-    "Yedeği paylaş": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share backup"
-          }
-        }
-      }
-    },
-    "Yedek dosyası hazırla": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prepare backup file"
-          }
-        }
-      }
-    },
-    "CSV'yi paylaş": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share CSV"
-          }
-        }
-      }
-    },
-    "CSV hazırla (Excel, Numbers)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prepare CSV (Excel, Numbers)"
-          }
-        }
-      }
-    },
-    "Dışa aktar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Export"
-          }
-        }
-      }
-    },
-    "Yedek dosyası tüm veriyi içerir: profil, kategoriler, şablonlar, aylar. iCloud Drive'a kaydedersen telefon değişince geri yüklersin.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The backup holds everything: profile, categories, templates, months. Save it to iCloud Drive and restore on a new phone."
-          }
-        }
-      }
-    },
-    "Yedekten geri yükle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Restore from backup"
-          }
-        }
-      }
-    },
-    "Mevcut veri silinir, yedek yazılır. Önce yeni bir yedek almak iyi fikir.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Current data is replaced by the backup. Take a fresh backup first."
-          }
-        }
-      }
-    },
-    "Yedek ve dışa aktarma": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Backup & export"
-          }
-        }
-      }
-    },
-    "Yedek geri yüklensin mi?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Restore this backup?"
-          }
-        }
-      }
-    },
-    "Geri yükle ve mevcut veriyi sil": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Restore and replace current data"
-          }
-        }
-      }
-    },
-    "%lld ay, %lld harcama · %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld months, %lld expenses · %@"
-          }
-        }
-      }
-    },
-    "Olmadı": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "That didn't work"
-          }
-        }
-      }
-    },
-    "Dosya okunamadı: %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Couldn't read the file: %@"
-          }
-        }
-      }
-    },
-    "Cihaz şifresi": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Device passcode"
-          }
-        }
-      }
-    },
-    "Pocket'ı açmak için kimliğini doğrula": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Authenticate to open Pocket"
-          }
-        }
-      }
-    },
-    "Pocket kilitli": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pocket is locked"
-          }
-        }
-      }
-    },
-    "%@ ile aç": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unlock with %@"
-          }
-        }
-      }
-    },
-    "%@ ile kilitle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lock with %@"
-          }
-        }
-      }
-    },
-    "Güvenlik ve veri": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Security & data"
-          }
-        }
-      }
-    },
-    "Kilit açıkken uygulama her öne gelişinde kimlik doğrulaması ister.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "With the lock on, Pocket asks for authentication every time it comes to the front."
-          }
-        }
-      }
-    },
-    "Liste": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "List"
+            "value": "Payment plan"
           }
         }
       }
@@ -2571,172 +3211,82 @@
         }
       }
     },
-    "%@ · %lld. gün": {
+    "Ödemeden 2 gün önce ve vade günü sabah 09:00. Akşam 21:00'de harcama girmediysen nazik bir hatırlatma. Maaş günü yeni ay özeti.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ · day %lld"
+            "value": "2 days before and on the due date at 09:00. A gentle nudge at 21:00 if you haven't logged anything. New-month summary on payday."
           }
         }
       }
     },
-    "Gelir, sabit giderleri ve borç ödemelerini karşılamıyor. Açık: %@. Kartlara sadece asgari öde, abonelikleri gözden geçir.": {
+    "Ödemeler": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Income doesn't cover fixed costs and debt payments. Shortfall: %@. Pay only minimums on cards and review subscriptions."
+            "value": "Payments"
           }
         }
       }
     },
-    "Abonelikler yılda %@. İptal edilebilecek var mı?": {
+    "Ödendi": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Subscriptions cost %@ a year. Anything to cancel?"
+            "value": "Paid"
           }
         }
       }
     },
-    "%@ borcunun faizi aylık %%%@. Birikimi %%5 tampona indirip farkı bu borca vermek daha kârlı.": {
+    "Ödendi · %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ charges %2$@%% a month. Dropping savings to a 5%% buffer and paying this debt instead comes out ahead."
+            "value": "Paid · %@"
           }
         }
       }
     },
-    "%@ kartına sadece asgari ödüyorsun; borç ay ay büyür. Mümkünse sabit bir tutar belirle.": {
+    "Önce birikimini gir.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You're paying only the minimum on %@; the balance grows every month. Set a fixed amount if you can."
+            "value": "Enter your savings first."
           }
         }
       }
     },
-    "Para birimin": {
+    "Üç saniye sürer. Unutulan harcama bütçeyi şaşırtır.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your currency"
+            "value": "Takes three seconds. Forgotten expenses throw the budget off."
           }
         }
       }
     },
-    "Bütçe bu para biriminde tutulur. Başka para birimindeki hesapları sonra kurla ekleyebilirsin.": {
+    "Üç soru, sonra hazırsın": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your budget is kept in this currency. Accounts in other currencies can be added later with an exchange rate."
+            "value": "Three questions, then you're set"
           }
         }
       }
     },
-    "Ana para birimi": {
+    "İlk döngü kapanınca raporu burada görürsün.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Base currency"
-          }
-        }
-      }
-    },
-    "Bütçe, zarflar ve raporlar bu para biriminde hesaplanır. Diğer para birimindeki gelir, gider ve borçlar kurla çevrilir.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Budget, envelopes and reports use this currency. Income, costs and debts in other currencies are converted with your rates."
-          }
-        }
-      }
-    },
-    "Kurlar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exchange rates"
-          }
-        }
-      }
-    },
-    "Kurları sen güncellersin; bankanın verdiği kuru ya da o günkü piyasa kurunu yaz. Boş bırakılan para birimi çevrilmez.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You keep the rates up to date; use your bank's rate or today's market rate. A blank currency isn't converted."
-          }
-        }
-      }
-    },
-    "Kurları kaydet": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save rates"
-          }
-        }
-      }
-    },
-    "Para birimi ve kur": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Currency & rates"
-          }
-        }
-      }
-    },
-    "Ana para birimi değişsin mi?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Change base currency?"
-          }
-        }
-      }
-    },
-    "Değiştir": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Change"
-          }
-        }
-      }
-    },
-    "Mevcut tutarlar olduğu gibi kalır, sadece birim etiketi değişir. Kurlar sıfırlanır; yeniden gir.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Existing amounts stay as they are, only the label changes. Rates are reset; enter them again."
-          }
-        }
-      }
-    },
-    "Para birimi": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Currency"
+            "value": "When the first cycle closes, its report shows up here."
           }
         }
       }
@@ -2751,42 +3301,32 @@
         }
       }
     },
-    "Türk Lirası": {
+    "Şablon adı, örn. Kahve": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turkish Lira"
+            "value": "Template name, e.g. Coffee"
           }
         }
       }
     },
-    "Euro": {
+    "Şablonu kaydet": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Euro"
+            "value": "Save template"
           }
         }
       }
     },
-    "ABD Doları": {
+    "Şablonu sil": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "US Dollar"
-          }
-        }
-      }
-    },
-    "Kurları otomatik güncelle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Update rates automatically"
+            "value": "Delete template"
           }
         }
       }
@@ -2801,102 +3341,22 @@
         }
       }
     },
-    "Otomatik kur": {
+    "Şu an ilk açılışta girdiğin kaba toplam kullanılıyor: %@. Kalem kalem girersen bütçe ona göre hesaplanır.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatic rates"
+            "value": "Using the rough total from setup: %@. Add items and the budget follows them."
           }
         }
       }
     },
-    "Kur alınamadı: %@. Eski kurlar kullanılıyor.": {
+    "Şu ana kadar": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't fetch rates: %@. Using the previous rates."
-          }
-        }
-      }
-    },
-    "Kaynak: Avrupa Merkez Bankası (Frankfurter), iş günlerinde günde bir. Son güncelleme %@.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Source: European Central Bank (Frankfurter), once per business day. Last update %@."
-          }
-        }
-      }
-    },
-    "Kaynak: Avrupa Merkez Bankası (Frankfurter), iş günlerinde günde bir. Henüz çekilmedi.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Source: European Central Bank (Frankfurter), once per business day. Not fetched yet."
-          }
-        }
-      }
-    },
-    "Otomatik güncelleme açıkken buradaki değerler bir sonraki çekime kadar geçerli. Bankanın kuru farklıysa kapatıp elle gir.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "With automatic updates on, these values last until the next fetch. If your bank's rate differs, turn it off and enter it by hand."
-          }
-        }
-      }
-    },
-    "Elle girilen kurları kaydet": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save manual rates"
-          }
-        }
-      }
-    },
-    "Mevcut tutarlar olduğu gibi kalır, sadece birim etiketi değişir. Kurlar yeni birime göre yeniden çekilir.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Existing amounts stay as they are, only the label changes. Rates are fetched again for the new base."
-          }
-        }
-      }
-    },
-    "otomatik": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "automatic"
-          }
-        }
-      }
-    },
-    "elle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "manual"
-          }
-        }
-      }
-    },
-    "%@ · %lld kur %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ · %lld rates %@"
+            "value": "So far"
           }
         }
       }

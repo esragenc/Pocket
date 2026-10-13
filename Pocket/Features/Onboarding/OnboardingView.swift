@@ -1,109 +1,298 @@
 import SwiftUI
 import PocketCore
 
-/// İlk açılış: maaş günü, gelir, sabit gider toplamı. Hepsi Profil'den sonradan değişir.
+/// İlk açılış. İki yol: düzenli maaş (maaş günü + aylık gelir) ya da toplu birikim (tutar + kaç ay).
+/// Her tutarın yanında para birimi seçilir; maaşın ya da birikimin birimi bütçenin ana birimi olur.
+/// Hepsi Profil'den sonradan değişir.
 struct OnboardingView: View {
     @Environment(AppState.self) private var appState
 
     // NOT: `@State` view'a ait yerel durum; React'teki useState. Değer değişince sadece bu view
     // yeniden çizilir. Form taslağı burada tutulur, kaydedilince AppState'e gider.
+    @State private var mode: IncomeMode = .salary
     @State private var salaryDay = 1
-    @State private var currencyCode = Currency.defaultCode()
+    @State private var baseCurrency = Currency.defaultCode()
     @State private var incomeText = ""
+    @State private var fundText = ""
     @State private var fixedText = ""
+    /// nil ise sabit giderler ana birimde; "TRY" gibi bir kod seçilirse kurla çevrilir.
+    @State private var fixedCurrency: String?
+    @State private var planMode: PlanMode = .months
+    @State private var months = 6
+    @State private var spendingText = ""
+    @State private var rates: [String: Decimal] = [:]
     @State private var isSaving = false
 
-    private var income: Money? { MoneyParser.parse(incomeText) }
-    private var fixed: Money { MoneyParser.parse(fixedText) ?? .zero }
-    private var canContinue: Bool { (income?.kurus ?? 0) > 0 && !isSaving }
+    // NOT: Ekrana özgü küçük enum'lar view içinde tanımlanır; dışarıdan kimse kullanmaz, isim alanı kirlenmez.
+    private enum IncomeMode: Hashable { case salary, savings }
+    private enum PlanMode: Hashable { case months, spending }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.xl) {
-                VStack(alignment: .leading, spacing: Spacing.s) {
-                    // NOT: `.textCase(.uppercase)` yerel kurala uyar; Türkçe'de "i" → "İ" olur. Slogan İngilizce,
-                    // o yüzden büyük harfi metnin kendisine yazdık.
-                    Text("WHAT'S IN MY POCKET")
-                        .font(Typography.label)
-                        .foregroundStyle(Theme.accentDeep)
-                    Text("Üç soru, sonra hazırsın")
-                        .font(Typography.title)
-                        .foregroundStyle(Theme.textPrimary)
-                    Text("Hepsini sonradan Profil'den değiştirebilirsin.")
-                        .font(Typography.callout)
-                        .foregroundStyle(Theme.textSecondary)
+                heading
+                modeCard
+                if mode == .salary {
+                    salaryDayCard
+                    incomeCard
+                } else {
+                    fundCard
                 }
-
-                Card {
-                    VStack(alignment: .leading, spacing: Spacing.m) {
-                        Text("Para birimin").font(Typography.headline).foregroundStyle(Theme.textPrimary)
-                        CurrencyPicker(selection: $currencyCode)
-                        Text("Bütçe bu para biriminde tutulur. Başka para birimindeki hesapları sonra kurla ekleyebilirsin.")
-                            .font(Typography.caption).foregroundStyle(Theme.textSecondary)
-                    }
-                }
-
-                Card {
-                    VStack(alignment: .leading, spacing: Spacing.m) {
-                        Text("Maaş günün ayın kaçı?").font(Typography.headline).foregroundStyle(Theme.textPrimary)
-                        Picker("Maaş günü", selection: $salaryDay) {
-                            ForEach(1...31, id: \.self) { day in
-                                Text("\(day)").tag(day)
-                            }
-                        }
-                        .pickerStyle(.wheel)
-                        .frame(height: 110)
-                        Text("Bütçe döngün bu günde başlar, ayın 1'inde değil.")
-                            .font(Typography.caption).foregroundStyle(Theme.textSecondary)
-                    }
-                }
-
-                Card {
-                    VStack(alignment: .leading, spacing: Spacing.m) {
-                        Text("Aylık gelirin").font(Typography.headline).foregroundStyle(Theme.textPrimary)
-                        MoneyField(text: $incomeText, placeholder: currencyCode == "TRY" ? "60.000" : "3.000", symbol: Currency.symbol(for: currencyCode))
-                    }
-                }
-
-                Card {
-                    VStack(alignment: .leading, spacing: Spacing.m) {
-                        Text("Sabit giderlerin toplamı").font(Typography.headline).foregroundStyle(Theme.textPrimary)
-                        Text("Kira, faturalar, abonelikler. Şimdilik tek toplam; sonra kalem kalem gireceğiz.")
-                            .font(Typography.caption).foregroundStyle(Theme.textSecondary)
-                        MoneyField(text: $fixedText, placeholder: "0", symbol: Currency.symbol(for: currencyCode))
-                    }
-                }
-
-                if let income {
-                    Card {
-                        HStack {
-                            Text("Harcanabilir").font(Typography.headline).foregroundStyle(Theme.textSecondary)
-                            Spacer()
-                            AmountText(amount: income - fixed, currencyCode: currencyCode, font: Typography.title, color: Theme.accentDeep)
-                        }
-                    }
-                }
-
-                Button {
-                    save()
-                } label: {
-                    Text("Başla")
-                }
-                .buttonStyle(PrimaryButtonStyle())
-                .disabled(!canContinue)
-                .opacity(canContinue ? 1 : 0.5)
+                fixedCard
+                if mode == .savings { planCard }
+                summaryCard
+                startButton
             }
             .padding(Spacing.l)
         }
         .background(Theme.background)
         .scrollDismissesKeyboard(.interactively)
+        // NOT: `.task(id:)` kimlik değişince önceki işi iptal edip yeniden başlatır; React'teki useEffect bağımlılığı gibi.
+        // Kur sadece sabit giderler başka birimdeyse çekilir; aksi halde onboarding internete çıkmaz.
+        .task(id: "\(baseCurrency)-\(fixedCurrency ?? "")") {
+            guard fixedCurrency != nil else { return }
+            rates = await appState.previewRates(base: baseCurrency)
+        }
     }
 
+    // MARK: - Hesaplar
+
+    private var income: Money? { MoneyParser.parse(incomeText) }
+    private var fund: Money? { MoneyParser.parse(fundText) }
+    private var fixed: Money { MoneyParser.parse(fixedText) ?? .zero }
+    private var converter: CurrencyConverter { CurrencyConverter(baseCode: baseCurrency, rates: rates) }
+    private var fixedInBase: Money { converter.toBase(fixed, from: fixedCurrency) }
+    private var isMissingRate: Bool { fixedCurrency != nil && !fixed.isZero && converter.rate(for: fixedCurrency ?? "") == nil }
+
+    /// Birikim modunda seçilen plan: ay sayısından ya da aylık harcamadan.
+    private var runwayPlan: RunwayPlan? {
+        guard let fund else { return nil }
+        switch planMode {
+        case .months:
+            return RunwayPlanner.plan(fund: fund, monthlyCommitments: fixedInBase, months: months)
+        case .spending:
+            guard let spending = MoneyParser.parse(spendingText),
+                  let count = RunwayPlanner.months(fund: fund, monthlyCommitments: fixedInBase, monthlySpending: spending), count > 0
+            else { return nil }
+            return RunwayPlanner.plan(fund: fund, monthlyCommitments: fixedInBase, months: count)
+        }
+    }
+
+    private var spendable: Money? {
+        switch mode {
+        case .salary: income.map { $0 - fixedInBase }
+        case .savings: runwayPlan?.monthlySpendable
+        }
+    }
+
+    private var canContinue: Bool {
+        guard !isSaving else { return false }
+        switch mode {
+        case .salary: return (income?.kurus ?? 0) > 0
+        case .savings: return (fund?.kurus ?? 0) > 0 && runwayPlan != nil
+        }
+    }
+
+    // MARK: - Parçalar
+
+    private var heading: some View {
+        VStack(alignment: .leading, spacing: Spacing.s) {
+            // NOT: `.textCase(.uppercase)` yerel kurala uyar; Türkçe'de "i" → "İ" olur. Slogan İngilizce,
+            // o yüzden büyük harfi metnin kendisine yazdık.
+            Text("WHAT'S IN MY POCKET")
+                .font(Typography.label)
+                .foregroundStyle(Theme.accentDeep)
+            Text("Üç soru, sonra hazırsın")
+                .font(Typography.title)
+                .foregroundStyle(Theme.textPrimary)
+            Text("Hepsini sonradan Profil'den değiştirebilirsin.")
+                .font(Typography.callout)
+                .foregroundStyle(Theme.textSecondary)
+        }
+    }
+
+    private var modeCard: some View {
+        Card {
+            VStack(alignment: .leading, spacing: Spacing.m) {
+                Text("Paran nasıl geliyor?").font(Typography.headline).foregroundStyle(Theme.textPrimary)
+                Picker("Gelir türü", selection: $mode.animation(.snappy)) {
+                    Text("Düzenli maaş").tag(IncomeMode.salary)
+                    Text("Birikimle idare").tag(IncomeMode.savings)
+                }
+                .pickerStyle(.segmented)
+                Text(mode == .salary
+                     ? "Her ay maaş yatıyor; bütçe maaş gününden maaş gününe kurulur."
+                     : "Maaş yok, elinde toplu para var; onu aylara bölüp plan yaparız.")
+                    .font(Typography.caption).foregroundStyle(Theme.textSecondary)
+            }
+        }
+    }
+
+    private var salaryDayCard: some View {
+        Card {
+            VStack(alignment: .leading, spacing: Spacing.m) {
+                Text("Maaş günün ayın kaçı?").font(Typography.headline).foregroundStyle(Theme.textPrimary)
+                Picker("Maaş günü", selection: $salaryDay) {
+                    ForEach(1...31, id: \.self) { day in
+                        Text("\(day)").tag(day)
+                    }
+                }
+                .pickerStyle(.wheel)
+                .frame(height: 110)
+                Text("Bütçe döngün bu günde başlar, ayın 1'inde değil.")
+                    .font(Typography.caption).foregroundStyle(Theme.textSecondary)
+            }
+        }
+    }
+
+    private var incomeCard: some View {
+        Card {
+            VStack(alignment: .leading, spacing: Spacing.m) {
+                Text("Aylık gelirin").font(Typography.headline).foregroundStyle(Theme.textPrimary)
+                CurrencyPicker(selection: $baseCurrency)
+                MoneyField(text: $incomeText, placeholder: baseCurrency == "TRY" ? "60.000" : "3.000", symbol: Currency.symbol(for: baseCurrency))
+                Text("Maaşın para birimi bütçenin ana birimi olur. Başka birimdeki gelir, gider ve borçları sonra kurla ekleyebilirsin.")
+                    .font(Typography.caption).foregroundStyle(Theme.textSecondary)
+            }
+        }
+    }
+
+    private var fundCard: some View {
+        Card {
+            VStack(alignment: .leading, spacing: Spacing.m) {
+                Text("Elindeki toplam birikim").font(Typography.headline).foregroundStyle(Theme.textPrimary)
+                CurrencyPicker(selection: $baseCurrency)
+                MoneyField(text: $fundText, placeholder: baseCurrency == "TRY" ? "300.000" : "12.000", symbol: Currency.symbol(for: baseCurrency))
+                Text("Birikimin para birimi bütçenin ana birimi olur. Bütçe ayı ayın 1'inde başlar; Profil'den değişir.")
+                    .font(Typography.caption).foregroundStyle(Theme.textSecondary)
+            }
+        }
+    }
+
+    private var fixedCard: some View {
+        Card {
+            VStack(alignment: .leading, spacing: Spacing.m) {
+                Text("Aylık sabit giderler ve borç ödemeleri").font(Typography.headline).foregroundStyle(Theme.textPrimary)
+                Text("Kira, faturalar, abonelikler, taksitler. Şimdilik tek toplam; sonra kalem kalem gireceğiz.")
+                    .font(Typography.caption).foregroundStyle(Theme.textSecondary)
+                CurrencyPicker(selection: Binding(
+                    get: { fixedCurrency ?? baseCurrency },
+                    set: { fixedCurrency = $0 == baseCurrency ? nil : $0 }
+                ))
+                MoneyField(text: $fixedText, placeholder: "0", symbol: Currency.symbol(for: fixedCurrency ?? baseCurrency))
+                if let code = fixedCurrency {
+                    Text(isMissingRate
+                         ? "Kur alınamadı; giderler ana birime açılışta çevrilecek."
+                         : "1 \(Currency.symbol(for: baseCurrency)) = \(rateLabel(for: code)) \(Currency.symbol(for: code)) · \(fixedInBase.formatted(currencyCode: baseCurrency))")
+                        .font(Typography.caption).foregroundStyle(isMissingRate ? Theme.danger : Theme.textSecondary)
+                }
+            }
+        }
+    }
+
+    private var planCard: some View {
+        Card {
+            VStack(alignment: .leading, spacing: Spacing.m) {
+                Text("Plan").font(Typography.headline).foregroundStyle(Theme.textPrimary)
+                Picker("Plan türü", selection: $planMode.animation(.snappy)) {
+                    Text("Kaç ay sürsün").tag(PlanMode.months)
+                    Text("Ayda ne harcarım").tag(PlanMode.spending)
+                }
+                .pickerStyle(.segmented)
+                if planMode == .months {
+                    Stepper(value: $months, in: 1...120) {
+                        Text("\(months) ay").font(Typography.title).monospacedDigit().foregroundStyle(Theme.textPrimary)
+                    }
+                } else {
+                    MoneyField(text: $spendingText, placeholder: "0", symbol: Currency.symbol(for: baseCurrency))
+                }
+                Text(planHint).font(Typography.caption).foregroundStyle(runwayPlan?.isFeasible == false ? Theme.danger : Theme.textSecondary)
+            }
+        }
+    }
+
+    private var planHint: String {
+        guard let fund else { return String(localized: "Önce birikimini gir.") }
+        switch planMode {
+        case .months:
+            guard let plan = runwayPlan, plan.isFeasible else {
+                return String(localized: "Bu sürede sabit giderler bile karşılanmıyor. Ay sayısını azalt.")
+            }
+            if let maximum = RunwayPlanner.maximumMonths(fund: fund, monthlyCommitments: fixedInBase) {
+                return String(localized: "Hiç ek harcama yapmazsan en fazla \(maximum) ay.")
+            }
+            return String(localized: "Birikim her ay eşit paylara bölünür.")
+        case .spending:
+            guard MoneyParser.parse(spendingText) != nil else { return String(localized: "Zorunlu ödemeler dışında ayda ne kadar harcayacağını yaz.") }
+            guard let plan = runwayPlan else { return String(localized: "Birikim bu harcamayla bir ayı bile çıkarmıyor.") }
+            return String(localized: "\(plan.months) ay yeter · \(endLabel(afterMonths: plan.months))")
+        }
+    }
+
+    @ViewBuilder
+    private var summaryCard: some View {
+        if let spendable {
+            Card {
+                HStack {
+                    Text("Aylık harcanabilir").font(Typography.headline).foregroundStyle(Theme.textSecondary)
+                    Spacer()
+                    AmountText(amount: spendable, currencyCode: baseCurrency, font: Typography.title, color: spendable.isNegative ? Theme.danger : Theme.accentDeep)
+                }
+            }
+        }
+    }
+
+    private var startButton: some View {
+        Button {
+            save()
+        } label: {
+            Text("Başla")
+        }
+        .buttonStyle(PrimaryButtonStyle())
+        .disabled(!canContinue)
+        .opacity(canContinue ? 1 : 0.5)
+    }
+
+    private func rateLabel(for code: String) -> String {
+        (rates[code] ?? 0).formatted(.number.precision(.fractionLength(0...2)))
+    }
+
+    private func endLabel(afterMonths count: Int) -> String {
+        let end = Calendar.current.date(byAdding: .month, value: count, to: .now) ?? .now
+        return end.formatted(.dateTime.month(.wide).year())
+    }
+
+    // MARK: - Kayıt
+
     private func save() {
-        guard let income else { return }
         isSaving = true
-        var profile = Profile(salaryDay: salaryDay, monthlyIncome: income, fixedExpensesTotal: fixed)
-        profile.currencyCode = currencyCode
+        let profile: Profile
+        switch mode {
+        case .salary:
+            guard let income else { return }
+            profile = Profile(
+                salaryDay: salaryDay,
+                incomes: [IncomeSource(name: String(localized: "Maaş"), amount: income)],
+                fixedExpensesEstimate: fixed,
+                fixedExpensesEstimateCurrency: fixedCurrency,
+                currencyCode: baseCurrency,
+                exchangeRates: rates,
+                ratesUpdatedAt: rates.isEmpty ? nil : .now
+            )
+        case .savings:
+            guard let fund, let plan = runwayPlan else { return }
+            let startCycle = SalaryCycle(salaryDay: 1).cycle(containing: .now)
+            profile = Profile(
+                salaryDay: 1,
+                incomes: [],
+                fixedExpensesEstimate: fixed,
+                fixedExpensesEstimateCurrency: fixedCurrency,
+                savingsFund: SavingsFund(total: fund, startCycleID: startCycle.id, plannedMonths: plan.months),
+                currencyCode: baseCurrency,
+                exchangeRates: rates,
+                ratesUpdatedAt: rates.isEmpty ? nil : .now
+            )
+        }
         // NOT: `Task { }` senkron bir yerden (buton tıklaması) async fonksiyon çağırmanın yolu.
         Task { await appState.completeOnboarding(with: profile) }
     }

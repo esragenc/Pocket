@@ -19,6 +19,7 @@ struct HomeView: View {
                     if appState.needsPlanConfirmation { planPrompt }
                     ring
                     if !appState.advice.isEmpty { adviceCards }
+                    if appState.runway != nil { runwayCard }
                     statsRow
                     templatesRow
                     envelopes
@@ -227,6 +228,35 @@ struct HomeView: View {
             .background(Theme.accentSoft, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
         }
         .buttonStyle(.plain)
+    }
+
+    /// Birikimle idare edenler için: ne kaldı, kaç ay var. Maaşlı kullanıcıda görünmez.
+    @ViewBuilder
+    private var runwayCard: some View {
+        if let runway = appState.runway, let fund = appState.profile?.savingsFund {
+            let code = fund.currencyCode ?? appState.currencyCode
+            Card {
+                HStack(spacing: Spacing.m) {
+                    Image(systemName: "leaf.fill").font(.title3).foregroundStyle(runway.isExhausted ? Theme.danger : Theme.accent)
+                    VStack(alignment: .leading, spacing: Spacing.xs) {
+                        if runway.isExhausted {
+                            Text("Birikim planı bitti").font(Typography.headline).foregroundStyle(Theme.danger)
+                            Text("Profil'den yeni plan yap ya da gelir ekle.").font(Typography.caption).foregroundStyle(Theme.textSecondary)
+                        } else {
+                            Text("Birikimden \(runway.remaining.formatted(currencyCode: code)) kaldı").font(Typography.headline).foregroundStyle(Theme.textPrimary)
+                            Text("\(runway.monthsLeft) ay · ayda \(runway.monthlyDraw.formatted(currencyCode: code))\(runwayEndLabel(runway))")
+                                .font(Typography.caption).foregroundStyle(Theme.textSecondary)
+                        }
+                    }
+                    Spacer()
+                }
+            }
+        }
+    }
+
+    private func runwayEndLabel(_ runway: RunwayStatus) -> String {
+        guard let end = runway.endDate else { return "" }
+        return " · \(end.formatted(.dateTime.month(.wide).year()))"
     }
 
     private var adviceCards: some View {

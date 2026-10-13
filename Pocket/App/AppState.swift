@@ -132,6 +132,17 @@ final class AppState {
     }
 
     var currencyCode: String { profile?.currencyCode ?? Currency.defaultCode() }
+
+    /// Birikim planının bu döngüdeki durumu; plan yoksa nil.
+    var runway: RunwayStatus? {
+        guard let fund = profile?.savingsFund, let cycle else { return nil }
+        return RunwayPlanner.status(of: fund, currentCycleID: cycle.id, currentCycleStart: cycle.start, calendar: calendar)
+    }
+
+    /// Açık döngünün kimliği; yeni birikim planı buradan başlar.
+    var currentCycleID: String {
+        cycle?.id ?? SalaryCycle(salaryDay: profile?.salaryDay ?? 1, calendar: calendar).cycle(containing: .now).id
+    }
     var converter: CurrencyConverter { profile?.converter ?? CurrencyConverter(baseCode: currencyCode) }
 
     // MARK: - Yükleme
@@ -180,6 +191,13 @@ final class AppState {
         } catch {
             ratesError = error.localizedDescription
         }
+    }
+
+    /// İlk açılış için: henüz profil yokken seçilen ana birime göre kurları çeker. Hata olursa boş döner,
+    /// onboarding kurları sonraya bırakır.
+    func previewRates(base: String) async -> [String: Decimal] {
+        let symbols = Currency.supported.filter { $0 != base }
+        return (try? await rateProvider.rates(base: base, symbols: symbols)) ?? [:]
     }
 
     func setAutoUpdateRates(_ enabled: Bool) async {
@@ -257,6 +275,7 @@ final class AppState {
             self.profile = profile
             try await openCurrentCycle(for: profile)
             phase = .ready
+            await refreshExchangeRatesIfStale()
         } catch {
             phase = .failed(error.localizedDescription)
         }
@@ -345,6 +364,11 @@ final class AppState {
 
     func delete(debt: Debt) async {
         await mutateProfile { $0.debts.removeAll { $0.id == debt.id } }
+    }
+
+    /// Birikim planını kurar, yeniler ya da kaldırır (nil).
+    func setSavingsFund(_ fund: SavingsFund?) async {
+        await mutateProfile { $0.savingsFund = fund }
     }
 
     func setPayoffStrategy(_ strategy: PayoffStrategy) async {

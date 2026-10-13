@@ -7,6 +7,7 @@ struct ProfileView: View {
     @Environment(AppLock.self) private var appLock
     @State private var editingIncome: IncomeSource?
     @State private var isAddingIncome = false
+    @State private var isEditingSavingsFund = false
     @State private var editingExpense: FixedExpense?
     @State private var isAddingExpense = false
     @State private var confirmReset = false
@@ -20,6 +21,7 @@ struct ProfileView: View {
                     salaryDaySection(profile)
                     currencySection(profile)
                     incomesSection(profile)
+                    savingsFundSection(profile)
                     fixedExpensesSection(profile)
                     envelopesSection(profile)
                     categoriesSection
@@ -35,6 +37,7 @@ struct ProfileView: View {
             .navigationTitle("Profil")
             .sheet(isPresented: $isAddingIncome) { EditIncomeView(income: nil) }
             .sheet(item: $editingIncome) { EditIncomeView(income: $0) }
+            .sheet(isPresented: $isEditingSavingsFund) { EditSavingsFundView() }
             .sheet(isPresented: $isAddingExpense) { EditFixedExpenseView(expense: nil) }
             .sheet(item: $editingExpense) { EditFixedExpenseView(expense: $0) }
             .confirmationDialog("Tüm veriler silinsin mi?", isPresented: $confirmReset, titleVisibility: .visible) {
@@ -104,6 +107,25 @@ struct ProfileView: View {
             Button { isAddingIncome = true } label: { Label("Gelir ekle", systemImage: "plus") }
         } header: {
             Text("Gelirler")
+        }
+    }
+
+    private func savingsFundSection(_ profile: Profile) -> some View {
+        Section {
+            if let fund = profile.savingsFund, let runway = appState.runway {
+                Button { isEditingSavingsFund = true } label: {
+                    LabeledContent("Kalan birikim", value: runway.remaining.formattedWithBase(code: fund.currencyCode, converter: profile.converter))
+                        .foregroundStyle(Theme.textPrimary)
+                }
+                LabeledContent("Kalan ay", value: "\(runway.monthsLeft) / \(runway.plannedMonths)")
+                LabeledContent("Aylık pay", value: profile.savingsMonthlyDraw.formatted(currencyCode: profile.currencyCode))
+            } else {
+                Button { isEditingSavingsFund = true } label: { Label("Birikimle plan yap", systemImage: "leaf") }
+            }
+        } header: {
+            Text("Birikim")
+        } footer: {
+            Text("Maaşın yoksa ya da birikimden de harcıyorsan: toplam tutar aylara bölünür, her ay gelir gibi bütçeye girer.")
         }
     }
 

@@ -22,6 +22,23 @@ enum PreviewData {
         ]
     )
 
+    /// Maaşsız, birikimle idare eden profil: 12.000 £, 10 ay; giderler lira.
+    static let savingsProfile = Profile(
+        salaryDay: 1,
+        incomes: [],
+        fixedExpensesEstimate: Money(lira: 16_500),
+        fixedExpensesEstimateCurrency: "TRY",
+        savingsFund: SavingsFund(total: Money(lira: 12_000), startCycleID: SalaryCycle(salaryDay: 1).cycle(containing: .now).id, plannedMonths: 10),
+        currencyCode: "GBP",
+        exchangeRates: ["TRY": 55]
+    )
+
+    static func savingsState() -> AppState {
+        let state = AppState(repository: InMemoryRepository(profile: savingsProfile))
+        Task { await state.load() }
+        return state
+    }
+
     static func populatedState() -> AppState {
         let categories = SpendingCategory.defaults
         let now = Date.now
