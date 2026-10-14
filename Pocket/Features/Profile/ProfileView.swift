@@ -119,6 +119,10 @@ struct ProfileView: View {
         }
     }
 
+    private func legacyEstimateItem(_ profile: Profile) -> FixedExpense {
+        FixedExpense(name: String(localized: "Sabit giderler"), amount: profile.fixedExpensesEstimate, dueDay: profile.salaryDay, currencyCode: profile.fixedExpensesEstimateCurrency)
+    }
+
     private func savingsFundSection(_ profile: Profile) -> some View {
         Section {
             if let fund = profile.savingsFund, let runway = appState.runway {
@@ -164,13 +168,24 @@ struct ProfileView: View {
                     .foregroundStyle(expense.isActive ? Theme.textPrimary : Theme.textSecondary)
                 }
             }
+            // NOT: Eski profillerde ilk açılış toplamı ayrı bir "tahmin" alanında. Kalem yoksa onu da satır olarak
+            // gösteririz; düzenleyip kaydedince gerçek kaleme dönüşür ve tahmin silinir.
+            if profile.fixedExpenses.isEmpty, !profile.fixedExpensesEstimate.isZero {
+                Button { editingExpense = legacyEstimateItem(profile) } label: {
+                    LabeledContent {
+                        Text(profile.fixedExpensesEstimate.formattedWithBase(code: profile.fixedExpensesEstimateCurrency, converter: profile.converter))
+                    } label: {
+                        Text("Sabit giderler")
+                        Text("İlk açılışta girilen toplam")
+                    }
+                    .foregroundStyle(Theme.textPrimary)
+                }
+            }
             Button { isAddingExpense = true } label: { Label("Sabit gider ekle", systemImage: "plus") }
         } header: {
             Text("Sabit giderler")
         } footer: {
-            if profile.fixedExpenses.isEmpty, !profile.fixedExpensesEstimate.isZero {
-                Text("Şu an ilk açılışta girdiğin kaba toplam kullanılıyor: \(profile.fixedExpensesEstimate.formatted(currencyCode: profile.currencyCode)). Kalem kalem girersen bütçe ona göre hesaplanır.")
-            }
+            Text("Toplamı tek kalem olarak bırakabilir ya da kira, fatura, abonelik diye bölebilirsin. Bütçe kalemlerin toplamını kullanır.")
         }
     }
 

@@ -3041,6 +3041,16 @@
         }
       }
     },
+    "Toplamı tek kalem olarak bırakabilir ya da kira, fatura, abonelik diye bölebilirsin. Bütçe kalemlerin toplamını kullanır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the total as one item or split it into rent, bills and subscriptions. The budget uses the sum of the items."
+          }
+        }
+      }
+    },
     "Tutar": {
       "localizations": {
         "en": {
@@ -3747,6 +3757,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "First shortfall in %1$@; by %2$@ even the overdraft isn't enough. Lowest point %3$@."
+          }
+        }
+      }
+    },
+    "İlk açılışta girilen toplam": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total entered at first launch"
           }
         }
       }

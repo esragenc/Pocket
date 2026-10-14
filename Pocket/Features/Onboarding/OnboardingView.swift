@@ -264,6 +264,13 @@ struct OnboardingView: View {
 
     // MARK: - Kayıt
 
+    /// İlk açılıştaki tek toplam, gerçek bir sabit gider kalemi olarak kaydedilir; Profil'den düzenlenir, bölünür, silinir.
+    /// NOT: Önceden profilde "kaba tahmin" alanı olarak saklanıyordu; listede görünmediği için düzenlenemiyordu.
+    private var fixedExpenseItems: [FixedExpense] {
+        guard fixed.kurus > 0 else { return [] }
+        return [FixedExpense(name: String(localized: "Sabit giderler"), amount: fixed, dueDay: mode == .salary ? salaryDay : 1, currencyCode: fixedCurrency)]
+    }
+
     private func save() {
         isSaving = true
         let profile: Profile
@@ -273,8 +280,7 @@ struct OnboardingView: View {
             profile = Profile(
                 salaryDay: salaryDay,
                 incomes: [IncomeSource(name: String(localized: "Maaş"), amount: income)],
-                fixedExpensesEstimate: fixed,
-                fixedExpensesEstimateCurrency: fixedCurrency,
+                fixedExpenses: fixedExpenseItems,
                 currencyCode: baseCurrency,
                 exchangeRates: rates,
                 ratesUpdatedAt: rates.isEmpty ? nil : .now
@@ -285,8 +291,7 @@ struct OnboardingView: View {
             profile = Profile(
                 salaryDay: 1,
                 incomes: [],
-                fixedExpensesEstimate: fixed,
-                fixedExpensesEstimateCurrency: fixedCurrency,
+                fixedExpenses: fixedExpenseItems,
                 savingsFund: SavingsFund(total: fund, startCycleID: startCycle.id, plannedMonths: plan.months),
                 currencyCode: baseCurrency,
                 exchangeRates: rates,

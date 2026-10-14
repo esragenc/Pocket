@@ -390,11 +390,20 @@ final class AppState {
             } else {
                 profile.fixedExpenses.append(fixedExpense)
             }
+            // İlk gerçek kalem girilince eski "kaba toplam" görevini tamamlar.
+            profile.fixedExpensesEstimate = .zero
+            profile.fixedExpensesEstimateCurrency = nil
         }
     }
 
     func delete(fixedExpense: FixedExpense) async {
-        await mutateProfile { $0.fixedExpenses.removeAll { $0.id == fixedExpense.id } }
+        await mutateProfile { profile in
+            profile.fixedExpenses.removeAll { $0.id == fixedExpense.id }
+            if profile.fixedExpenses.isEmpty {
+                profile.fixedExpensesEstimate = .zero
+                profile.fixedExpensesEstimateCurrency = nil
+            }
+        }
     }
 
     func upsert(debt: Debt) async {
