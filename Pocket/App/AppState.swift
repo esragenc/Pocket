@@ -128,8 +128,25 @@ final class AppState {
 
     /// Bu döngünün ödeme takvimi, vade sırasıyla.
     var payments: [PaymentDue] {
-        guard let profile, let cycle else { return [] }
-        return PaymentSchedule.payments(for: profile.fixedExpenses, debts: profile.debts, in: cycle, paidIDs: month?.paidFixedExpenseIDs ?? [], calendar: calendar)
+        guard let profile = activeProfile, let cycle else { return [] }
+        return PaymentSchedule.payments(for: profile.unlinkedFixedExpenses, debts: profile.debtsForBudget, in: cycle, paidIDs: month?.paidFixedExpenseIDs ?? [], calendar: calendar)
+    }
+
+    /// Borçlar sekmesi: strateji sırasında bakiyeli borçlar, sonra bakiyesi sıfır kartlar; hepsi karta bağlı giderlerle.
+    var listedDebts: [Debt] {
+        guard let profile = activeProfile else { return [] }
+        let ordered = DebtPlanner.order(profile.debtsForBudget, by: profile.payoffStrategy)
+        let zeroCards = profile.listedDebts.filter { $0.remaining.isZero }
+        return ordered + zeroCards
+    }
+
+    var creditCards: [Debt] {
+        profile?.debts.filter { $0.isActive && $0.kind == .creditCard } ?? []
+    }
+
+    /// Bu döngüde karta işlenen harcamaların toplamı (bütçeye düşen paylarla); ekstreyle karşılaştırmak için.
+    func cardExpensesThisCycle(for debtID: Debt.ID) -> Money {
+        expenses.filter { $0.chargedToDebtID == debtID }.map { $0.budgetAmount(in: categories) }.sum()
     }
 
     var unpaidPayments: [PaymentDue] { payments.filter { !$0.isPaid } }
@@ -532,26 +549,31 @@ final class AppState {
 
     func setPaid(_ payment: PaymentDue, _ isPaid: Bool) async {
         guard var month else { return }
-        if isPaid {
-            month.paidFixedExpenseIDs.insert(payment.id)
-        } else {
-            month.paidFixedExpenseIDs.remove(payment.id)
-        }
-        await persist(month)
-        // NOT: Borç taksidi ödendi işaretlenince kalan borç düşer; geri alınırsa eklenir.
-        if case .debt(let debt) = payment.source {
-            await mutateProfile { profile in
-                guard let index = profile.debts.firstIndex(where: { $0.id == debt.id }) else { return }
-                let amount = payment.amount
-                profile.debts[index].remaining = isPaid
-                    ? max(profile.debts[index].remaining - amount, .zero)
-                    : profile.debts[index].remaining + amount
-                if let count = profile.debts[index].remainingInstallments {
-                    profile.debts[index].remainingInstallments = isPaid ? max(count - 1, 0) : count + 1
-                }
+        switch payment.source {
+        case .fixed:
+            if isPaid { month.paidFixedExpenseIDs.insert(payment.id) } else { month.paidFixedExpenseIDs.remove(payment.id) }
+            await persist(month)
+        case .debt(let budgetDebt):
+            // NOT: Defter (DebtPaymentLedger) ne düşüldüğünü ay dosyasına yazar; geri alma aynı tutarı iade eder.
+            // Borç ve ay birlikte değişir, bu yüzden ikisi de aynı adımda kaydedilir.
+            guard var profile, let index = profile.debts.firstIndex(where: { $0.id == budgetDebt.id }) else { return }
+            if isPaid {
+                DebtPaymentLedger.markPaid(&profile.debts[index], payment: budgetDebt.plannedPayment, charges: budgetDebt.recurringCharges, in: &month)
+            } else {
+                DebtPaymentLedger.markUnpaid(&profile.debts[index], in: &month)
             }
+            await persist(month)
+            await update(profile: profile)
         }
         saveCount += 1
+        await rescheduleNotifications()
+    }
+
+    /// Yeni borçta "bu ayın ödemesini zaten yaptım": takvimde ödendi görünür, borç düşülmez.
+    func markCurrentPaymentAlreadyPaid(for debtID: Debt.ID) async {
+        guard var month else { return }
+        DebtPaymentLedger.markAlreadyPaid(debtID, in: &month)
+        await persist(month)
         await rescheduleNotifications()
     }
 

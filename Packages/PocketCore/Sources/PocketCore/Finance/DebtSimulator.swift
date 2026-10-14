@@ -19,6 +19,9 @@ public enum DebtSimulator {
     private static let maxMonths = 1200
 
     public static func project(_ debt: Debt, extraMonthly: Money = .zero, from start: Date = .now, calendar: Calendar = .current) -> DebtProjection {
+        // NOT: Karta bağlı aylık giderler burada sayılmaz; "borçsuz tarih" devreden bakiyeyi kapatma tarihidir.
+        var debt = debt
+        debt.recurringCharges = .zero
         var balance = Double(debt.remaining.kurus)
         guard balance > 0 else { return .none }
         let rate = debt.monthlyRate

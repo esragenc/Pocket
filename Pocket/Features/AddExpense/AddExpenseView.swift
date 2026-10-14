@@ -26,6 +26,8 @@ struct AddExpenseView: View {
     @State private var isShared = true
     @State private var installments = 1
     @State private var entryCurrency: String = ""
+    /// Kartla ödendiyse kart; varsayılan nakit/hesap. Tek dokunuşla değişir.
+    @State private var chargedToDebtID: Debt.ID?
 
     init(prefill: AddExpensePrefill? = nil) {
         // NOT: @State'e ilk değer `_amountText = State(initialValue:)` ile verilir; dışarıdan
@@ -65,6 +67,10 @@ struct AddExpenseView: View {
             }
 
             categoryPicker
+
+            if !appState.creditCards.isEmpty, !saveAsTemplate {
+                cardChips
+            }
 
             if let category = selectedCategoryID.flatMap(appState.category(for:)), category.sharing != nil, !saveAsTemplate {
                 PayerChip(paidBy: $paidBy, isShared: $isShared, myPercent: category.sharing?.myPercent ?? 50)
@@ -148,6 +154,25 @@ struct AddExpenseView: View {
         .padding(.top, Spacing.m)
     }
 
+    /// Kart seçimi: seçili kart vurgulu, tekrar dokununca nakde döner.
+    private var cardChips: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: Spacing.s) {
+                Image(systemName: "creditcard").font(.caption).foregroundStyle(Theme.textSecondary)
+                ForEach(appState.creditCards) { card in
+                    let isSelected = chargedToDebtID == card.id
+                    Button {
+                        withAnimation(.snappy) { chargedToDebtID = isSelected ? nil : card.id }
+                    } label: {
+                        CategoryChip(title: card.institution, symbol: isSelected ? "checkmark" : nil,
+                                     colors: isSelected ? Theme.colors(for: .oxblood) : Theme.CategoryColors(fill: Theme.surfaceRaised, ink: Theme.textSecondary))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
     private var categoryPicker: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: Spacing.s) {
@@ -189,7 +214,8 @@ struct AddExpenseView: View {
                     paidBy: category?.sharing == nil ? .me : paidBy,
                     isShared: category?.sharing == nil ? nil : (isShared ? nil : false),
                     originalAmount: isForeign ? enteredAmount : nil,
-                    originalCurrency: isForeign ? effectiveCurrency : nil
+                    originalCurrency: isForeign ? effectiveCurrency : nil,
+                    chargedToDebtID: chargedToDebtID
                 ))
             }
             dismiss()

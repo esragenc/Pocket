@@ -5,8 +5,11 @@ public struct MonthData: Hashable, Codable, Sendable {
     public var schemaVersion: Int
     public var cycleID: String
     public var expenses: [Expense]
-    /// Bu döngüde "ödendi" işaretlenen sabit giderler.
+    /// Bu döngüde "ödendi" işaretlenen sabit giderler ve borç ödemeleri.
     public var paidFixedExpenseIDs: Set<FixedExpense.ID>
+    /// Borç "ödendi" denince kalan borçtan ne düşüldü (anahtar: borç id). Geri alınınca aynı tutar geri eklenir;
+    /// böylece asgari tutar küçülse de borç erimez.
+    public var paidDebtDeltas: [String: Money]
     /// Bu döngünün zarf planı. Yoksa profildeki şablon onaysız kullanılır.
     public var plan: SpendingPlan?
     /// Ortak bakiyeden "ödendi" ile kapatılan kısım; kalan bakiye = toplam etki − bu.
@@ -16,11 +19,12 @@ public struct MonthData: Hashable, Codable, Sendable {
     /// Döngü kapanınca üretilen rapor; geçmiş aylar için saklanır.
     public var report: MonthlyReport?
 
-    public init(schemaVersion: Int = 1, cycleID: String, expenses: [Expense] = [], paidFixedExpenseIDs: Set<FixedExpense.ID> = [], plan: SpendingPlan? = nil, settledBalance: Money = .zero, debtAtStart: Money? = nil, report: MonthlyReport? = nil) {
+    public init(schemaVersion: Int = 1, cycleID: String, expenses: [Expense] = [], paidFixedExpenseIDs: Set<FixedExpense.ID> = [], paidDebtDeltas: [String: Money] = [:], plan: SpendingPlan? = nil, settledBalance: Money = .zero, debtAtStart: Money? = nil, report: MonthlyReport? = nil) {
         self.schemaVersion = schemaVersion
         self.cycleID = cycleID
         self.expenses = expenses
         self.paidFixedExpenseIDs = paidFixedExpenseIDs
+        self.paidDebtDeltas = paidDebtDeltas
         self.plan = plan
         self.settledBalance = settledBalance
         self.debtAtStart = debtAtStart
@@ -28,7 +32,7 @@ public struct MonthData: Hashable, Codable, Sendable {
     }
 
     // NOT: Yeni alan eski dosyada yoksa `decodeIfPresent` ile boş kabul edilir; dosya formatı geriye uyumlu kalır.
-    private enum CodingKeys: String, CodingKey { case schemaVersion, cycleID, expenses, paidFixedExpenseIDs, plan, settledBalance, debtAtStart, report }
+    private enum CodingKeys: String, CodingKey { case schemaVersion, cycleID, expenses, paidFixedExpenseIDs, paidDebtDeltas, plan, settledBalance, debtAtStart, report }
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -37,6 +41,7 @@ public struct MonthData: Hashable, Codable, Sendable {
             cycleID: try container.decode(String.self, forKey: .cycleID),
             expenses: try container.decodeIfPresent([Expense].self, forKey: .expenses) ?? [],
             paidFixedExpenseIDs: try container.decodeIfPresent(Set<FixedExpense.ID>.self, forKey: .paidFixedExpenseIDs) ?? [],
+            paidDebtDeltas: try container.decodeIfPresent([String: Money].self, forKey: .paidDebtDeltas) ?? [:],
             plan: try container.decodeIfPresent(SpendingPlan.self, forKey: .plan),
             settledBalance: try container.decodeIfPresent(Money.self, forKey: .settledBalance) ?? .zero,
             debtAtStart: try container.decodeIfPresent(Money.self, forKey: .debtAtStart),

@@ -81,7 +81,7 @@ struct PaymentsView: View {
             Text("Takvim").font(Typography.label).foregroundStyle(Theme.textSecondary).textCase(.uppercase)
             VStack(spacing: 0) {
                 ForEach(appState.payments) { payment in
-                    PaymentRow(payment: payment, currencyCode: appState.currencyCode, converter: appState.converter) { isPaid in
+                    PaymentRow(payment: payment, currencyCode: appState.currencyCode, converter: appState.converter, detail: paymentDetail(payment)) { isPaid in
                         Task { await appState.setPaid(payment, isPaid) }
                     }
                     .contentShape(Rectangle())
@@ -99,6 +99,13 @@ struct PaymentsView: View {
             .background(Theme.surface)
             .clipShape(RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
         }
+    }
+
+    /// Kart ödemesinin altına "Netflix, Spotify dahil" gibi not.
+    private func paymentDetail(_ payment: PaymentDue) -> String? {
+        guard case .debt(let debt) = payment.source, let profile = appState.profile else { return nil }
+        let names = profile.fixedExpenses(chargedTo: debt.id).map(\.name)
+        return names.isEmpty ? nil : String(localized: "\(names.joined(separator: ", ")) dahil")
     }
 
     private var subscriptionsCard: some View {
@@ -125,6 +132,7 @@ struct PaymentRow: View {
     var payment: PaymentDue
     var currencyCode: String
     var converter: CurrencyConverter? = nil
+    var detail: String? = nil
     var onToggle: (Bool) -> Void
 
     var body: some View {
@@ -149,6 +157,9 @@ struct PaymentRow: View {
                     }
                 }
                 Text(statusText(status)).font(Typography.caption).foregroundStyle(statusColor(status))
+                if let detail {
+                    Text(detail).font(Typography.caption).foregroundStyle(Theme.textSecondary)
+                }
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {

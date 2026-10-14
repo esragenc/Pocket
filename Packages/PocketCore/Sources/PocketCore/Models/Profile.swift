@@ -147,17 +147,44 @@ public struct Profile: Hashable, Codable, Sendable {
     }
 
     /// Kalem kalem giderler varsa onların aylık karşılığı (ana birimde), yoksa kaba tahmin.
+    /// Karta bağlı giderler burada sayılmaz; kart ödemesinin içinde düşerler.
     public var fixedExpensesTotal: Money {
         let active = fixedExpenses.filter(\.isActive)
         let converter = converter
         guard !active.isEmpty else { return converter.toBase(fixedExpensesEstimate, from: fixedExpensesEstimateCurrency) }
-        return active.map { converter.toBase($0.monthlyEquivalent, from: $0.currencyCode) }.sum()
+        return active.filter { $0.chargedToDebtID == nil }.map { converter.toBase($0.monthlyEquivalent, from: $0.currencyCode) }.sum()
+    }
+
+    /// Hesaptan ödenen sabit giderler; ödeme takviminde tek tek görünenler.
+    public var unlinkedFixedExpenses: [FixedExpense] {
+        fixedExpenses.filter { $0.chargedToDebtID == nil }
+    }
+
+    /// Bir karta bağlı aktif sabit giderler.
+    public func fixedExpenses(chargedTo debtID: Debt.ID) -> [FixedExpense] {
+        fixedExpenses.filter { $0.isActive && $0.chargedToDebtID == debtID }
+    }
+
+    /// Karta bağlı giderlerin aylık toplamı, kartın kendi para biriminde.
+    public func recurringCharges(for debt: Debt) -> Money {
+        let converter = converter
+        let inBase = fixedExpenses(chargedTo: debt.id).map { converter.toBase($0.monthlyEquivalent, from: $0.currencyCode) }.sum()
+        return converter.fromBase(inBase, to: debt.currencyCode ?? currencyCode)
+    }
+
+    /// Borçlar, karta bağlı giderler işlenmiş halde. Ödeme, takvim ve projeksiyon bunu kullanır.
+    public var debtsForBudget: [Debt] {
+        debts.map { debt in
+            var copy = debt
+            copy.recurringCharges = debt.kind == .creditCard ? recurringCharges(for: debt) : .zero
+            return copy
+        }
     }
 
     /// Bu ay bütçeden düşecek borç ödemeleri (asgari ya da taksit), ana birimde.
     public var debtPaymentsTotal: Money {
         let converter = converter
-        return debts.filter(\.isActive).map { converter.toBase($0.plannedPayment, from: $0.currencyCode) }.sum()
+        return debtsForBudget.filter(\.isActive).map { converter.toBase($0.plannedPayment, from: $0.currencyCode) }.sum()
     }
 
     /// Sabit giderler ve borç ödemeleri çıkınca harcanabilir tutar. Negatifse "kırmızı mod".
@@ -167,6 +194,12 @@ public struct Profile: Hashable, Codable, Sendable {
 
     public var activeDebts: [Debt] {
         debts.filter { $0.isActive && !$0.remaining.isZero }
+    }
+
+    /// Borçlar sekmesinde listelenecekler: bakiyesi olanlar + bakiyesi sıfır olsa da kredi kartları
+    /// (karta bağlı gider ve harcama taşıyabilirler).
+    public var listedDebts: [Debt] {
+        debtsForBudget.filter { $0.isActive && (!$0.remaining.isZero || $0.kind == .creditCard) }
     }
 
     public var subscriptions: [FixedExpense] {

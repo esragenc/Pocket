@@ -22,8 +22,11 @@ public struct Expense: Identifiable, Hashable, Codable, Sendable {
     /// Yabancı parayla girildiyse fişteki tutar ve birimi; `amount` ana birime çevrilmiş halidir.
     public var originalAmount: Money?
     public var originalCurrency: String?
+    /// Kredi kartıyla ödendiyse kartın kimliği. Bütçeye yine harcandığı ay düşer; kart ekstresiyle
+    /// karşılaştırmak için kartın altında toplanır.
+    public var chargedToDebtID: Debt.ID?
 
-    public init(id: UUID = UUID(), amount: Money, categoryID: SpendingCategory.ID, date: Date = .now, note: String? = nil, paidBy: Payer = .me, isShared: Bool? = nil, originalAmount: Money? = nil, originalCurrency: String? = nil) {
+    public init(id: UUID = UUID(), amount: Money, categoryID: SpendingCategory.ID, date: Date = .now, note: String? = nil, paidBy: Payer = .me, isShared: Bool? = nil, originalAmount: Money? = nil, originalCurrency: String? = nil, chargedToDebtID: Debt.ID? = nil) {
         self.id = id
         self.amount = amount
         self.categoryID = categoryID
@@ -33,9 +36,10 @@ public struct Expense: Identifiable, Hashable, Codable, Sendable {
         self.isShared = isShared
         self.originalAmount = originalAmount
         self.originalCurrency = originalCurrency
+        self.chargedToDebtID = chargedToDebtID
     }
 
-    private enum CodingKeys: String, CodingKey { case id, amount, categoryID, date, note, paidBy, isShared, originalAmount, originalCurrency }
+    private enum CodingKeys: String, CodingKey { case id, amount, categoryID, date, note, paidBy, isShared, originalAmount, originalCurrency, chargedToDebtID }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -48,7 +52,8 @@ public struct Expense: Identifiable, Hashable, Codable, Sendable {
             paidBy: try c.decodeIfPresent(Payer.self, forKey: .paidBy) ?? .me,
             isShared: try c.decodeIfPresent(Bool.self, forKey: .isShared),
             originalAmount: try c.decodeIfPresent(Money.self, forKey: .originalAmount),
-            originalCurrency: try c.decodeIfPresent(String.self, forKey: .originalCurrency)
+            originalCurrency: try c.decodeIfPresent(String.self, forKey: .originalCurrency),
+            chargedToDebtID: try c.decodeIfPresent(Debt.ID.self, forKey: .chargedToDebtID)
         )
     }
 

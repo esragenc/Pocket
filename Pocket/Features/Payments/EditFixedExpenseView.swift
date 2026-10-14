@@ -19,12 +19,14 @@ struct EditFixedExpenseView: View {
     @State private var isActive: Bool
     @State private var currencyCode: String
     @State private var period: ActivePeriod
+    @State private var chargedToDebtID: Debt.ID?
     @State private var confirmDelete = false
 
     init(expense: FixedExpense?) {
         existing = expense
         _currencyCode = State(initialValue: expense?.currencyCode ?? "")
         _period = State(initialValue: expense?.period ?? .open)
+        _chargedToDebtID = State(initialValue: expense?.chargedToDebtID)
         _name = State(initialValue: expense?.name ?? "")
         _amountText = State(initialValue: expense.map { $0.amount.formattedPlain() } ?? "")
         _dueDay = State(initialValue: expense?.dueDay ?? 1)
@@ -51,6 +53,19 @@ struct EditFixedExpenseView: View {
                     MoneyField(text: $amountText, placeholder: "0", symbol: Currency.symbol(for: effectiveCurrency))
                         .listRowInsets(EdgeInsets(top: Spacing.s, leading: Spacing.m, bottom: Spacing.s, trailing: Spacing.m))
                     CurrencyPicker(selection: Binding(get: { effectiveCurrency }, set: { currencyCode = $0 == appState.currencyCode ? "" : $0 }))
+                }
+                if !appState.creditCards.isEmpty {
+                    Section {
+                        // NOT: Seçim `Debt.ID?`; "Hesaptan" nil. Picker'da nil için `tag(Debt.ID?.none)` şart.
+                        Picker("Nereden ödenir", selection: $chargedToDebtID) {
+                            Text("Hesaptan").tag(Debt.ID?.none)
+                            ForEach(appState.creditCards) { card in
+                                Text(card.institution).tag(Debt.ID?.some(card.id))
+                            }
+                        }
+                    } footer: {
+                        Text("Karttan çekilen gider bütçeden ayrıca düşmez; kartın dönem borcuna eklenir ve kart ödemesiyle birlikte çıkar.")
+                    }
                 }
                 Section("Vade") {
                     Picker("Ayın günü", selection: $dueDay) {
@@ -113,7 +128,8 @@ struct EditFixedExpenseView: View {
             isSubscription: isSubscription,
             isActive: isActive,
             currencyCode: currencyCode.isEmpty ? nil : currencyCode,
-            period: period
+            period: period,
+            chargedToDebtID: chargedToDebtID
         )
         Task { await appState.upsert(fixedExpense: expense); dismiss() }
     }

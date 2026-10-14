@@ -105,8 +105,11 @@ public struct FixedExpense: Identifiable, Hashable, Codable, Sendable {
     public var currencyCode: String?
     /// Hangi aylarda ödeniyor; "okul Şubat'a kadar".
     public var period: ActivePeriod
+    /// Bu gider bir kredi kartından çekiliyorsa kartın kimliği. O zaman bütçeden ayrıca düşmez;
+    /// kartın dönem borcuna eklenir ve kart ödemesiyle birlikte ödenir.
+    public var chargedToDebtID: Debt.ID?
 
-    public init(id: UUID = UUID(), name: String, amount: Money, dueDay: Int, recurrence: Recurrence = .monthly, isSubscription: Bool = false, isActive: Bool = true, currencyCode: String? = nil, period: ActivePeriod = .open) {
+    public init(id: UUID = UUID(), name: String, amount: Money, dueDay: Int, recurrence: Recurrence = .monthly, isSubscription: Bool = false, isActive: Bool = true, currencyCode: String? = nil, period: ActivePeriod = .open, chargedToDebtID: Debt.ID? = nil) {
         self.id = id
         self.name = name
         self.amount = amount
@@ -116,9 +119,10 @@ public struct FixedExpense: Identifiable, Hashable, Codable, Sendable {
         self.isActive = isActive
         self.currencyCode = currencyCode
         self.period = period
+        self.chargedToDebtID = chargedToDebtID
     }
 
-    private enum CodingKeys: String, CodingKey { case id, name, amount, dueDay, recurrence, isSubscription, isActive, currencyCode, period }
+    private enum CodingKeys: String, CodingKey { case id, name, amount, dueDay, recurrence, isSubscription, isActive, currencyCode, period, chargedToDebtID }
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -131,7 +135,8 @@ public struct FixedExpense: Identifiable, Hashable, Codable, Sendable {
             isSubscription: try container.decodeIfPresent(Bool.self, forKey: .isSubscription) ?? false,
             isActive: try container.decodeIfPresent(Bool.self, forKey: .isActive) ?? true,
             currencyCode: try container.decodeIfPresent(String.self, forKey: .currencyCode),
-            period: try container.decodeIfPresent(ActivePeriod.self, forKey: .period) ?? .open
+            period: try container.decodeIfPresent(ActivePeriod.self, forKey: .period) ?? .open,
+            chargedToDebtID: try container.decodeIfPresent(Debt.ID.self, forKey: .chargedToDebtID)
         )
     }
 

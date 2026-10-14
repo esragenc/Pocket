@@ -11,6 +11,16 @@
         }
       }
     },
+    "%@ dahil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "includes %@"
+          }
+        }
+      }
+    },
     "%@ ile aç": {
       "localizations": {
         "en": {
@@ -57,6 +67,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "You're paying only the minimum on %@; the balance grows every month. Set a fixed amount if you can."
+          }
+        }
+      }
+    },
+    "%@ kartından": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "from %@ card"
           }
         }
       }
@@ -1001,6 +1021,16 @@
         }
       }
     },
+    "Bu ay kartla harcanan %@; bütçeden düştü, ekstrede göreceksin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ spent on the card this month; already in the budget, you'll see it on the statement."
+          }
+        }
+      }
+    },
     "Bu ay ödenecek": {
       "localizations": {
         "en": {
@@ -1047,6 +1077,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "This month's report"
+          }
+        }
+      }
+    },
+    "Bu ayın ödemesi yapıldı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This month's payment is done"
           }
         }
       }
@@ -1291,6 +1331,16 @@
         }
       }
     },
+    "Devreden borç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carried balance"
+          }
+        }
+      }
+    },
     "Değiştir": {
       "localizations": {
         "en": {
@@ -1387,6 +1437,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add one-off costs, confirm envelopes. Takes a minute."
+          }
+        }
+      }
+    },
+    "Ekstreden bu ay ödemeyeceğin ya da taksitli kısım. Karta bağlı sabit giderler ve uygulamaya girdiğin kart harcamaları bütçeden zaten düşüyor; onları buraya ekleme.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The part of the statement you won't pay this month, or installments. Fixed expenses charged to the card and card purchases you log here are already in the budget; don't add them."
           }
         }
       }
@@ -1617,6 +1677,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Past months"
+          }
+        }
+      }
+    },
+    "Girdiğin kalan borç ödeme sonrası tutarsa aç; takvimde ödendi görünür, borç tekrar düşmez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on if the balance you entered is already after this month's payment; the calendar shows it paid and nothing is deducted again."
           }
         }
       }
@@ -1931,6 +2001,16 @@
         }
       }
     },
+    "Hesaptan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bank account"
+          }
+        }
+      }
+    },
     "Hiç ek harcama yapmazsan en fazla %lld ay.": {
       "localizations": {
         "en": {
@@ -2047,6 +2127,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Snowball · smallest first"
+          }
+        }
+      }
+    },
+    "Karttan çekilen gider bütçeden ayrıca düşmez; kartın dönem borcuna eklenir ve kart ödemesiyle birlikte çıkar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An expense charged to a card isn't deducted separately; it joins the card's statement and leaves with the card payment."
+          }
+        }
+      }
+    },
+    "Karttan çekilen giderler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Charged to this card"
+          }
+        }
+      }
+    },
+    "Karttan çekilen: %@ · ayda %@ · dönem borcu %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Charged to card: %1$@ · %2$@ per month · statement %3$@"
           }
         }
       }
@@ -2437,6 +2547,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Until when"
+          }
+        }
+      }
+    },
+    "Nereden ödenir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paid from"
           }
         }
       }

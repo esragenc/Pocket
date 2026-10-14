@@ -21,6 +21,8 @@ struct EditDebtView: View {
     @State private var confirmDelete = false
     /// Faiz alanına en son bizim yazdığımız değer; kullanıcı değiştirmediyse para birimiyle birlikte güncellenir.
     @State private var autoRateText: String?
+    /// Yeni kayıt: bu ayın ödemesi zaten yapıldıysa takvimde ödendi görünür, girilen borç düşülmez.
+    @State private var alreadyPaidThisMonth = false
 
     private enum PayoffChoice: Hashable { case minimum, fixed, full }
 
@@ -49,6 +51,10 @@ struct EditDebtView: View {
     }
 
     private var remaining: Money? { MoneyParser.parse(remainingText) }
+    private var linkedExpenses: [FixedExpense] {
+        guard let existing, let profile = appState.profile else { return [] }
+        return profile.fixedExpenses(chargedTo: existing.id)
+    }
     private var effectiveCurrency: String { currencyCode.isEmpty ? appState.currencyCode : currencyCode }
     private var rate: Decimal { Decimal(string: rateText.replacingOccurrences(of: ",", with: "."), locale: Locale(identifier: "en_US_POSIX")) ?? 0 }
     private var canSave: Bool {
@@ -69,11 +75,15 @@ struct EditDebtView: View {
                         Text("Kişiye borç").tag(Debt.Kind.personal)
                     }
                 }
-                Section(kind == .creditCard ? "Dönem borcu" : "Kalan borç") {
+                Section {
                     CurrencyPicker(selection: Binding(get: { effectiveCurrency }, set: { currencyCode = $0 == appState.currencyCode ? "" : $0 }))
                     MoneyField(text: $remainingText, placeholder: "0", symbol: Currency.symbol(for: effectiveCurrency))
                         .listRowInsets(EdgeInsets(top: Spacing.s, leading: Spacing.m, bottom: Spacing.s, trailing: Spacing.m))
                     if kind == .creditCard {
+                        if !linkedExpenses.isEmpty {
+                            LabeledContent("Karttan çekilen giderler", value: linkedExpenses.map(\.name).joined(separator: ", "))
+                                .font(Typography.caption)
+                        }
                         LabeledContent("Kart limiti") {
                             TextField("60.000", text: $limitText).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
                                 .onChange(of: limitText) { _, value in
@@ -81,6 +91,12 @@ struct EditDebtView: View {
                                     if formatted != value { limitText = formatted }
                                 }
                         }
+                    }
+                } header: {
+                    Text(kind == .creditCard ? "Devreden borç" : "Kalan borç")
+                } footer: {
+                    if kind == .creditCard {
+                        Text("Ekstreden bu ay ödemeyeceğin ya da taksitli kısım. Karta bağlı sabit giderler ve uygulamaya girdiğin kart harcamaları bütçeden zaten düşüyor; onları buraya ekleme.")
                     }
                 }
                 Section("Günler") {
@@ -122,7 +138,13 @@ struct EditDebtView: View {
                         Text("Aylık faiz: borç bir ay beklediğinde yüzde kaç büyüyor. Yıllık (APR) biliyorsan 12'ye böl.")
                     }
                 }
-                if existing != nil {
+                if existing == nil {
+                    Section {
+                        Toggle("Bu ayın ödemesi yapıldı", isOn: $alreadyPaidThisMonth)
+                    } footer: {
+                        Text("Girdiğin kalan borç ödeme sonrası tutarsa aç; takvimde ödendi görünür, borç tekrar düşmez.")
+                    }
+                } else {
                     Section { Button("Sil", role: .destructive) { confirmDelete = true } }
                 }
             }
@@ -181,7 +203,11 @@ struct EditDebtView: View {
             isActive: existing?.isActive ?? true,
             currencyCode: currencyCode.isEmpty ? nil : currencyCode
         )
-        Task { await appState.upsert(debt: debt); dismiss() }
+        Task {
+            await appState.upsert(debt: debt)
+            if existing == nil, alreadyPaidThisMonth { await appState.markCurrentPaymentAlreadyPaid(for: debt.id) }
+            dismiss()
+        }
     }
 }
 

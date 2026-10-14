@@ -88,7 +88,7 @@ public enum PaymentSchedule {
                 return PaymentDue(expense: expense, dueDate: dueDate, isPaid: paidIDs.contains(expense.id))
             }
         let debtPayments = debts
-            .filter { $0.isActive && !$0.remaining.isZero }
+            .filter { $0.isActive && !$0.statementBalance.isZero }
             .compactMap { debt -> PaymentDue? in
                 guard let dueDate = dueDate(day: debt.dueDay, onlyMonth: nil, in: cycle, calendar: calendar) else { return nil }
                 return PaymentDue(debt: debt, dueDate: dueDate, isPaid: paidIDs.contains(debt.id))

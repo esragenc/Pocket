@@ -35,6 +35,9 @@ public struct Debt: Identifiable, Hashable, Codable, Sendable {
     public var note: String?
     /// nil ise ana para birimi. Türk kartı için "TRY".
     public var currencyCode: String?
+    /// Karta bağlı sabit giderlerin aylık toplamı (Netflix, Spotify). Dosyaya yazılmaz; `Profile.debtsForBudget`
+    /// her hesapta doldurur. Dönem borcu = devreden bakiye + bu.
+    public var recurringCharges: Money = .zero
 
     public init(
         id: UUID = UUID(),
@@ -71,10 +74,13 @@ public struct Debt: Identifiable, Hashable, Codable, Sendable {
     /// BDDK (Ekim 2026): limit 100.000 TL ve altında dönem borcunun %20'si, üstünde %40'ı.
     public static let minimumPaymentLimitThreshold = Money(lira: 100_000)
 
+    /// Bu ay ekstrede görünecek toplam: devreden bakiye + karta bağlı giderler.
+    public var statementBalance: Money { remaining + recurringCharges }
+
     public var minimumPayment: Money {
         guard kind == .creditCard else { return monthlyPayment }
         let percent = (limit ?? .zero) <= Self.minimumPaymentLimitThreshold ? 20 : 40
-        return min(remaining.percent(percent), remaining)
+        return min(statementBalance.percent(percent), statementBalance)
     }
 
     /// Bu ay bütçeden düşecek ödeme.
@@ -83,12 +89,56 @@ public struct Debt: Identifiable, Hashable, Codable, Sendable {
         case .creditCard:
             switch cardPayoff {
             case .minimum: return minimumPayment
-            case .fixed(let amount): return min(max(amount, minimumPayment), remaining)
-            case .full: return remaining
+            case .fixed(let amount): return min(max(amount, minimumPayment), statementBalance)
+            case .full: return statementBalance
             }
         case .loan, .installment, .personal:
             return min(monthlyPayment, remaining)
         }
+    }
+
+    // NOT: `recurringCharges` her hesapta yeniden türetilir; dosyaya yazılırsa bayatlar. Bu yüzden Codable elle:
+    // anahtar listesinde yok, okurken sıfır kalır.
+    private enum CodingKeys: String, CodingKey {
+        case id, institution, kind, remaining, limit, statementDay, dueDay, monthlyRatePercent, monthlyPayment, remainingInstallments, cardPayoff, isActive, note, currencyCode
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            id: try c.decode(UUID.self, forKey: .id),
+            institution: try c.decode(String.self, forKey: .institution),
+            kind: try c.decode(Kind.self, forKey: .kind),
+            remaining: try c.decode(Money.self, forKey: .remaining),
+            limit: try c.decodeIfPresent(Money.self, forKey: .limit),
+            statementDay: try c.decodeIfPresent(Int.self, forKey: .statementDay),
+            dueDay: try c.decode(Int.self, forKey: .dueDay),
+            monthlyRatePercent: try c.decodeIfPresent(Decimal.self, forKey: .monthlyRatePercent) ?? 0,
+            monthlyPayment: try c.decodeIfPresent(Money.self, forKey: .monthlyPayment) ?? .zero,
+            remainingInstallments: try c.decodeIfPresent(Int.self, forKey: .remainingInstallments),
+            cardPayoff: try c.decodeIfPresent(CardPayoff.self, forKey: .cardPayoff) ?? .minimum,
+            isActive: try c.decodeIfPresent(Bool.self, forKey: .isActive) ?? true,
+            note: try c.decodeIfPresent(String.self, forKey: .note),
+            currencyCode: try c.decodeIfPresent(String.self, forKey: .currencyCode)
+        )
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(id, forKey: .id)
+        try c.encode(institution, forKey: .institution)
+        try c.encode(kind, forKey: .kind)
+        try c.encode(remaining, forKey: .remaining)
+        try c.encodeIfPresent(limit, forKey: .limit)
+        try c.encodeIfPresent(statementDay, forKey: .statementDay)
+        try c.encode(dueDay, forKey: .dueDay)
+        try c.encode(monthlyRatePercent, forKey: .monthlyRatePercent)
+        try c.encode(monthlyPayment, forKey: .monthlyPayment)
+        try c.encodeIfPresent(remainingInstallments, forKey: .remainingInstallments)
+        try c.encode(cardPayoff, forKey: .cardPayoff)
+        try c.encode(isActive, forKey: .isActive)
+        try c.encodeIfPresent(note, forKey: .note)
+        try c.encodeIfPresent(currencyCode, forKey: .currencyCode)
     }
 
     /// Aylık faiz oranı 0...1 arası.

@@ -84,7 +84,7 @@ public enum ReportBuilder {
                 )
             }
 
-        let payments = PaymentSchedule.payments(for: profile.fixedExpenses, debts: profile.debts, in: cycle, paidIDs: month.paidFixedExpenseIDs, calendar: calendar)
+        let payments = PaymentSchedule.payments(for: profile.unlinkedFixedExpenses, debts: profile.debtsForBudget, in: cycle, paidIDs: month.paidFixedExpenseIDs, calendar: calendar)
 
         return MonthlyReport(
             cycleID: cycle.id,

@@ -62,7 +62,10 @@ public enum CashProjector {
             let income = active.monthlyIncomeFromSources
             let fixed = active.fixedExpenses.filter(\.isActive).isEmpty
                 ? active.fixedExpensesTotal
-                : active.fixedExpenses.filter(\.isActive).map { converter.toBase($0.cashAmount(inCycleStartingMonth: month), from: $0.currencyCode) }.sum()
+                : active.unlinkedFixedExpenses.filter(\.isActive).map { converter.toBase($0.cashAmount(inCycleStartingMonth: month), from: $0.currencyCode) }.sum()
+            for index in debts.indices where debts[index].kind == .creditCard {
+                debts[index].recurringCharges = active.recurringCharges(for: debts[index])
+            }
             let payments = stepDebts(&debts, converter: converter)
             let projected = ProjectedMonth(
                 cycleID: current.id,
@@ -101,13 +104,14 @@ public enum CashProjector {
     /// Her borcu bir ay yürütür: faiz işler, planlı ödeme düşer. Toplam ödemeyi ana birimde döner.
     private static func stepDebts(_ debts: inout [Debt], converter: CurrencyConverter) -> Money {
         var total = Money.zero
-        for index in debts.indices where !debts[index].remaining.isZero {
+        for index in debts.indices where !debts[index].statementBalance.isZero {
             var debt = debts[index]
             let interest = Double(debt.remaining.kurus) * debt.monthlyRate
-            let due = Money(kurus: debt.remaining.kurus + Int(interest.rounded()))
-            debt.remaining = due
+            // Faiz devreden bakiyeye işler; karta bağlı giderler o ay ekstreye eklenir, ödeme ikisini birden karşılar.
+            let due = Money(kurus: debt.remaining.kurus + Int(interest.rounded())) + debt.recurringCharges
+            debt.remaining = Money(kurus: debt.remaining.kurus + Int(interest.rounded()))
             let payment = min(debt.plannedPayment, due)
-            debt.remaining = due - payment
+            debt.remaining = max(due - payment, .zero)
             if let left = debt.remainingInstallments { debt.remainingInstallments = max(left - 1, 0) }
             debts[index] = debt
             total += converter.toBase(payment, from: debt.currencyCode)

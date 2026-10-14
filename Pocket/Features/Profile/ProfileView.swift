@@ -164,6 +164,9 @@ struct ProfileView: View {
                         if let caption = PeriodLabel.periodText(expense.period, appState: appState) {
                             Text(caption).font(Typography.caption).foregroundStyle(Theme.textSecondary)
                         }
+                        if let card = expense.chargedToDebtID.flatMap({ id in profile.debts.first { $0.id == id } }) {
+                            Text("\(card.institution) kartından").font(Typography.caption).foregroundStyle(Theme.textSecondary)
+                        }
                     }
                     .foregroundStyle(expense.isActive ? Theme.textPrimary : Theme.textSecondary)
                 }

@@ -8,7 +8,7 @@ struct DebtsView: View {
     @State private var isAdding = false
     @State private var extraPayment: Double = 0
 
-    private var debts: [Debt] { appState.orderedDebts }
+    private var debts: [Debt] { appState.listedDebts }
     private var currency: String { appState.currencyCode }
 
     var body: some View {
@@ -121,8 +121,15 @@ struct DebtsView: View {
         VStack(alignment: .leading, spacing: Spacing.s) {
             Text("Sıra").font(Typography.label).foregroundStyle(Theme.textSecondary).textCase(.uppercase)
             ForEach(Array(debts.enumerated()), id: \.element.id) { index, debt in
-                DebtCard(debt: debt, rank: index + 1, currencyCode: debt.currencyCode ?? currency, baseEquivalent: debt.currencyCode == nil ? nil : appState.converter.toBase(debt.remaining, from: debt.currencyCode))
-                    .onTapGesture { editing = debt }
+                DebtCard(
+                    debt: debt,
+                    rank: index + 1,
+                    currencyCode: debt.currencyCode ?? currency,
+                    baseEquivalent: debt.currencyCode == nil ? nil : appState.converter.toBase(debt.remaining, from: debt.currencyCode),
+                    linkedExpenses: appState.profile?.fixedExpenses(chargedTo: debt.id) ?? [],
+                    cardExpensesThisCycle: debt.kind == .creditCard ? appState.cardExpensesThisCycle(for: debt.id) : .zero
+                )
+                .onTapGesture { editing = debt }
             }
         }
     }
@@ -134,6 +141,8 @@ struct DebtCard: View {
     var rank: Int
     var currencyCode: String
     var baseEquivalent: Money? = nil
+    var linkedExpenses: [FixedExpense] = []
+    var cardExpensesThisCycle: Money = .zero
 
     private var projection: DebtProjection { DebtSimulator.project(debt) }
     @Environment(AppState.self) private var appState
@@ -192,7 +201,15 @@ struct DebtCard: View {
                 Text("Toplam faiz \(projection.totalInterest.formatted(currencyCode: currencyCode)) · \(projection.months) ay")
                     .font(Typography.caption).foregroundStyle(Theme.textSecondary)
             }
-            if debt.kind == .creditCard, debt.cardPayoff == .minimum {
+            if !linkedExpenses.isEmpty {
+                Text("Karttan çekilen: \(linkedExpenses.map(\.name).joined(separator: ", ")) · ayda \(debt.recurringCharges.formatted(currencyCode: currencyCode)) · dönem borcu \(debt.statementBalance.formatted(currencyCode: currencyCode))")
+                    .font(Typography.caption).foregroundStyle(Theme.textSecondary)
+            }
+            if !cardExpensesThisCycle.isZero {
+                Text("Bu ay kartla harcanan \(cardExpensesThisCycle.formatted(currencyCode: appStateBase)); bütçeden düştü, ekstrede göreceksin.")
+                    .font(Typography.caption).foregroundStyle(Theme.textSecondary)
+            }
+            if debt.kind == .creditCard, debt.cardPayoff == .minimum, !debt.remaining.isZero {
                 Text("Sadece asgari: borç her ay büyür.").font(Typography.caption).foregroundStyle(Theme.warning)
             }
         }
