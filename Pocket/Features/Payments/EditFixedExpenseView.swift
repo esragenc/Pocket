@@ -18,11 +18,13 @@ struct EditFixedExpenseView: View {
     @State private var isSubscription: Bool
     @State private var isActive: Bool
     @State private var currencyCode: String
+    @State private var period: ActivePeriod
     @State private var confirmDelete = false
 
     init(expense: FixedExpense?) {
         existing = expense
         _currencyCode = State(initialValue: expense?.currencyCode ?? "")
+        _period = State(initialValue: expense?.period ?? .open)
         _name = State(initialValue: expense?.name ?? "")
         _amountText = State(initialValue: expense.map { $0.amount.formattedPlain() } ?? "")
         _dueDay = State(initialValue: expense?.dueDay ?? 1)
@@ -64,6 +66,13 @@ struct EditFixedExpenseView: View {
                     }
                 }
                 Section {
+                    PeriodPickerRows(period: $period)
+                } header: {
+                    Text("Ne zamana kadar")
+                } footer: {
+                    Text("Süreli giderler (okul taksidi, geçici kira) bitiş ayından sonra bütçeden düşer; projeksiyon bunu ay ay gösterir.")
+                }
+                Section {
                     Toggle("Abonelik", isOn: $isSubscription)
                     Toggle("Aktif", isOn: $isActive)
                 } footer: {
@@ -103,7 +112,8 @@ struct EditFixedExpenseView: View {
             recurrence: isYearly ? .yearly(month: yearlyMonth) : .monthly,
             isSubscription: isSubscription,
             isActive: isActive,
-            currencyCode: currencyCode.isEmpty ? nil : currencyCode
+            currencyCode: currencyCode.isEmpty ? nil : currencyCode,
+            period: period
         )
         Task { await appState.upsert(fixedExpense: expense); dismiss() }
     }
@@ -118,12 +128,16 @@ struct EditIncomeView: View {
     @State private var name: String
     @State private var amountText: String
     @State private var currencyCode: String
+    @State private var kind: IncomeSource.Kind
+    @State private var period: ActivePeriod
 
     init(income: IncomeSource?) {
         existing = income
         _name = State(initialValue: income?.name ?? "")
         _amountText = State(initialValue: income.map { $0.amount.formattedPlain() } ?? "")
         _currencyCode = State(initialValue: income?.currencyCode ?? "")
+        _kind = State(initialValue: income?.kind ?? .salary)
+        _period = State(initialValue: income?.period ?? .open)
     }
 
     private var amount: Money? { MoneyParser.parse(amountText) }
@@ -134,10 +148,22 @@ struct EditIncomeView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Ad, örn. Maaş", text: $name)
+                    Picker("Tür", selection: $kind) {
+                        Text("Maaş").tag(IncomeSource.Kind.salary)
+                        Text("Ek gelir").tag(IncomeSource.Kind.extra)
+                    }
+                    .pickerStyle(.segmented)
+                    TextField(kind == .salary ? "Ad, örn. Maaş" : "Ad, örn. Burs", text: $name)
                     MoneyField(text: $amountText, placeholder: "0", symbol: Currency.symbol(for: effectiveCurrency))
                         .listRowInsets(EdgeInsets(top: Spacing.s, leading: Spacing.m, bottom: Spacing.s, trailing: Spacing.m))
                     CurrencyPicker(selection: Binding(get: { effectiveCurrency }, set: { currencyCode = $0 == appState.currencyCode ? "" : $0 }))
+                }
+                Section {
+                    PeriodPickerRows(period: $period)
+                } header: {
+                    Text("Hangi aylarda")
+                } footer: {
+                    Text("Maaş Kasım'da başlıyorsa başlangıcı seç; bonus gibi tek seferlik gelirde başlangıç ve bitiş aynı ay olsun.")
                 }
                 if let existing {
                     Section {
@@ -157,7 +183,7 @@ struct EditIncomeView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Kaydet") {
                         guard let amount else { return }
-                        let income = IncomeSource(id: existing?.id ?? UUID(), name: name.trimmingCharacters(in: .whitespaces), amount: amount, currencyCode: currencyCode.isEmpty ? nil : currencyCode)
+                        let income = IncomeSource(id: existing?.id ?? UUID(), name: name.trimmingCharacters(in: .whitespaces), amount: amount, currencyCode: currencyCode.isEmpty ? nil : currencyCode, kind: kind, period: period)
                         Task { await appState.upsert(income: income); dismiss() }
                     }
                     .disabled(!canSave)

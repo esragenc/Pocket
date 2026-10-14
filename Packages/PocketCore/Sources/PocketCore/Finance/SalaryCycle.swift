@@ -62,6 +62,11 @@ public struct SalaryCycle: Sendable {
         return Cycle(id: Self.identifier(for: start, calendar: calendar), start: start, end: end)
     }
 
+    /// Bir sonraki döngü; projeksiyon ay ay ilerlerken kullanır.
+    public func nextCycle(after cycle: Cycle) -> Cycle {
+        self.cycle(containing: cycle.end)
+    }
+
     /// Bir önceki döngü; raporlar ve kıyas için.
     public func previousCycle(before cycle: Cycle) -> Cycle {
         let dayBefore = calendar.date(byAdding: .day, value: -1, to: cycle.start) ?? cycle.start

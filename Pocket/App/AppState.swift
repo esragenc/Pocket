@@ -45,8 +45,15 @@ final class AppState {
 
     // MARK: - Türetilmiş değerler
 
+    /// Bu döngüde geçerli gelir ve giderlerle sınırlı profil. Bütçe hesabı yapan her yer bunu kullanır;
+    /// `profile` ise düzenleme ekranları için tam liste.
+    var activeProfile: Profile? {
+        guard let profile, let cycle else { return profile }
+        return profile.active(in: cycle.id)
+    }
+
     var summary: BudgetSummary? {
-        guard let profile, let cycle else { return nil }
+        guard let profile = activeProfile, let cycle else { return nil }
         return BudgetEngine.summary(profile: profile, plan: plan, expenses: expenses, categories: categories, cycle: cycle, today: .now, calendar: calendar)
     }
 
@@ -64,7 +71,7 @@ final class AppState {
     }
 
     var envelopeStatuses: [EnvelopeStatus] {
-        guard let profile, let plan, let cycle else { return [] }
+        guard let profile = activeProfile, let plan, let cycle else { return [] }
         let afterExtras = profile.availableForSpending - plan.extrasTotal
         return EnvelopeAllocator.statuses(
             plan: plan,
@@ -115,7 +122,7 @@ final class AppState {
     }
 
     var advice: [BudgetAdvice] {
-        guard let profile else { return [] }
+        guard let profile = activeProfile else { return [] }
         return BudgetEngine.advice(profile: profile, plan: plan)
     }
 
@@ -138,6 +145,46 @@ final class AppState {
         guard let fund = profile?.savingsFund, let cycle else { return nil }
         return RunwayPlanner.status(of: fund, currentCycleID: cycle.id, currentCycleStart: cycle.start, calendar: calendar)
     }
+
+    // MARK: - İleriye bakış
+
+    /// Projeksiyonun başlangıç nakdi: birikim planının kalanı, ana birimde. Plan yoksa sıfır.
+    var startingCash: Money {
+        guard let fund = profile?.savingsFund, let runway else { return .zero }
+        return converter.toBase(runway.remaining, from: fund.currencyCode)
+    }
+
+    /// Projeksiyon için varsayılan aylık harcama: bu ayın harcanabiliri (taban dahil), eksiyse sıfır.
+    var defaultProjectionSpending: Money {
+        max(summary?.available ?? .zero, .zero)
+    }
+
+    func projection(startingCash: Money, monthlySpending: Money, months: Int) -> CashProjection? {
+        guard let profile, let cycle else { return nil }
+        return CashProjector.project(profile: profile, startingCash: startingCash, monthlySpending: monthlySpending, from: cycle, months: months, calendar: calendar)
+    }
+
+    func maximumSpending(startingCash: Money, floor: Money, months: Int) -> Money? {
+        guard let profile, let cycle else { return nil }
+        return CashProjector.maximumMonthlySpending(profile: profile, startingCash: startingCash, floor: floor, from: cycle, months: months, calendar: calendar)
+    }
+
+    /// Bugünden itibaren `count` döngü; dönem seçicilerde ay listesi olarak kullanılır.
+    func upcomingCycles(_ count: Int) -> [Cycle] {
+        let salary = SalaryCycle(salaryDay: profile?.salaryDay ?? 1, calendar: calendar)
+        var cycles = [cycle ?? salary.cycle(containing: .now)]
+        while cycles.count < count, let last = cycles.last { cycles.append(salary.nextCycle(after: last)) }
+        return cycles
+    }
+
+    /// "2027-02" → o döngünün başlangıç tarihi; etiket üretmek için.
+    func cycleStart(for cycleID: String) -> Date? {
+        guard let anchor = Self.anchorDate(for: cycleID, calendar: calendar) else { return nil }
+        return SalaryCycle(salaryDay: profile?.salaryDay ?? 1, calendar: calendar).cycle(containing: anchor).start
+    }
+
+    func setOverdraftLimit(_ amount: Money) async { await mutateProfile { $0.overdraftLimit = amount } }
+    func setMinimumMonthlySpending(_ amount: Money) async { await mutateProfile { $0.minimumMonthlySpending = amount } }
 
     /// Açık döngünün kimliği; yeni birikim planı buradan başlar.
     var currentCycleID: String {

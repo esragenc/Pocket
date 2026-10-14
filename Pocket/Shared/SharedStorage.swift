@@ -75,7 +75,7 @@ struct WidgetSnapshot: Sendable {
         let cycle = SalaryCycle(salaryDay: profile.salaryDay, calendar: calendar).cycle(containing: .now)
         let month = (try? await repository.loadMonth(cycleID: cycle.id)) ?? MonthData(cycleID: cycle.id)
         let plan = month.plan ?? SpendingPlan(envelopes: profile.envelopeTemplate)
-        let summary = BudgetEngine.summary(profile: profile, plan: plan, expenses: month.expenses, categories: categories, cycle: cycle, today: .now, calendar: calendar)
+        let summary = BudgetEngine.summary(profile: profile.active(in: cycle.id), plan: plan, expenses: month.expenses, categories: categories, cycle: cycle, today: .now, calendar: calendar)
         return WidgetSnapshot(
             todayAllowance: summary.todayAllowance.roundedToLira,
             spentFraction: summary.spentFraction,

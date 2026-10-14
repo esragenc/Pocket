@@ -58,6 +58,8 @@ public enum ReportBuilder {
         calendar: Calendar = .current,
         now: Date = .now
     ) -> MonthlyReport {
+        // NOT: Rapor o döngüde geçerli gelir ve giderlerle hesaplanır; süreli kayıtlar ("okul Şubat'a kadar") doğru aya düşer.
+        let profile = profile.active(in: cycle.id)
         let plan = month.plan ?? SpendingPlan(envelopes: profile.envelopeTemplate)
         let afterExtras = profile.availableForSpending - plan.extrasTotal
         let available = BudgetEngine.spendable(profile: profile, plan: plan)

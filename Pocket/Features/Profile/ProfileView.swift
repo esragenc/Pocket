@@ -22,6 +22,7 @@ struct ProfileView: View {
                     currencySection(profile)
                     incomesSection(profile)
                     savingsFundSection(profile)
+                    outlookSection
                     fixedExpensesSection(profile)
                     envelopesSection(profile)
                     categoriesSection
@@ -56,7 +57,8 @@ struct ProfileView: View {
     // MARK: - Bölümler
 
     private func overview(_ profile: Profile) -> some View {
-        Section {
+        let profile = appState.activeProfile ?? profile
+        return Section {
             LabeledContent("Aylık gelir", value: profile.monthlyIncome.formatted(currencyCode: profile.currencyCode))
             LabeledContent("Sabit giderler", value: profile.fixedExpensesTotal.formatted(currencyCode: profile.currencyCode))
             LabeledContent("Harcanabilir") {
@@ -100,8 +102,15 @@ struct ProfileView: View {
         Section {
             ForEach(profile.incomes) { income in
                 Button { editingIncome = income } label: {
-                    LabeledContent(income.name, value: income.amount.formattedWithBase(code: income.currencyCode, converter: profile.converter))
-                        .foregroundStyle(Theme.textPrimary)
+                    LabeledContent {
+                        Text(income.amount.formattedWithBase(code: income.currencyCode, converter: profile.converter))
+                    } label: {
+                        Text(income.name)
+                        if let caption = PeriodLabel.caption(kind: income.kind, period: income.period, appState: appState) {
+                            Text(caption).font(Typography.caption).foregroundStyle(Theme.textSecondary)
+                        }
+                    }
+                    .foregroundStyle(Theme.textPrimary)
                 }
             }
             Button { isAddingIncome = true } label: { Label("Gelir ekle", systemImage: "plus") }
@@ -129,6 +138,16 @@ struct ProfileView: View {
         }
     }
 
+    private var outlookSection: some View {
+        Section {
+            NavigationLink { ProjectionView() } label: {
+                Label("İleriye bakış: 12 ay", systemImage: "chart.line.uptrend.xyaxis")
+            }
+        } footer: {
+            Text("Ay ay nakit: hangi ay eksiye düşersin, ne zaman toparlarsın, hedef için ayda en fazla ne harcayabilirsin.")
+        }
+    }
+
     private func fixedExpensesSection(_ profile: Profile) -> some View {
         Section {
             ForEach(profile.fixedExpenses) { expense in
@@ -138,6 +157,9 @@ struct ProfileView: View {
                     } label: {
                         Text(expense.name)
                         Text(expense.recurrence.isMonthly ? "Her ayın \(expense.dueDay). günü" : "Yılda bir")
+                        if let caption = PeriodLabel.periodText(expense.period, appState: appState) {
+                            Text(caption).font(Typography.caption).foregroundStyle(Theme.textSecondary)
+                        }
                     }
                     .foregroundStyle(expense.isActive ? Theme.textPrimary : Theme.textSecondary)
                 }

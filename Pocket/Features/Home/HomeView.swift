@@ -9,6 +9,7 @@ struct HomeView: View {
     @State private var addRequest: AddExpensePrefill?
     @State private var isPlanning = false
     @State private var isShowingReport = false
+    @State private var isShowingProjection = false
     @State private var envelopePeriod: EnvelopePeriod = .month
 
     var body: some View {
@@ -19,7 +20,7 @@ struct HomeView: View {
                     if appState.needsPlanConfirmation { planPrompt }
                     ring
                     if !appState.advice.isEmpty { adviceCards }
-                    if appState.runway != nil { runwayCard }
+                    outlookCard
                     statsRow
                     templatesRow
                     envelopes
@@ -49,6 +50,11 @@ struct HomeView: View {
         }
         .sheet(isPresented: $isPlanning) {
             PlanView()
+        }
+        .sheet(isPresented: $isShowingProjection) {
+            NavigationStack {
+                ProjectionView().toolbar { ToolbarItem(placement: .confirmationAction) { Button("Kapat") { isShowingProjection = false } } }
+            }
         }
         .sheet(isPresented: $isShowingReport) {
             if let live = appState.liveReport {
@@ -110,6 +116,11 @@ struct HomeView: View {
                 )
                 if let summary = appState.summary {
                     Text("\(summary.daysRemaining) gün kaldı").font(Typography.caption).foregroundStyle(Theme.textSecondary)
+                    // NOT: Taban devredeyse açığı saklamıyoruz; kişi zaten harcayacak, ne kadar borçlandığını bilsin.
+                    if !summary.borrowing.isZero {
+                        Text("bu ay \(summary.borrowing.roundedToLira.formatted(currencyCode: appState.currencyCode)) açık")
+                            .font(Typography.caption).foregroundStyle(Theme.warning)
+                    }
                 }
             }
             .padding(.horizontal, Spacing.xl)
@@ -230,33 +241,47 @@ struct HomeView: View {
         .buttonStyle(.plain)
     }
 
-    /// Birikimle idare edenler için: ne kaldı, kaç ay var. Maaşlı kullanıcıda görünmez.
-    @ViewBuilder
-    private var runwayCard: some View {
-        if let runway = appState.runway, let fund = appState.profile?.savingsFund {
-            let code = fund.currencyCode ?? appState.currencyCode
+    /// İleriye bakış kartı: birikim varsa kalan + ay, herkes için 12 aylık nakit sonucu. Dokununca projeksiyon açılır.
+    private var outlookCard: some View {
+        let runway = appState.runway
+        let fund = appState.profile?.savingsFund
+        let projection = appState.projection(startingCash: appState.startingCash, monthlySpending: appState.defaultProjectionSpending, months: 12)
+        let isTrouble = runway?.isExhausted == true || projection?.firstNegative != nil
+        return Button { isShowingProjection = true } label: {
             Card {
                 HStack(spacing: Spacing.m) {
-                    Image(systemName: "leaf.fill").font(.title3).foregroundStyle(runway.isExhausted ? Theme.danger : Theme.accent)
+                    Image(systemName: fund == nil ? "chart.line.uptrend.xyaxis" : "leaf.fill").font(.title3).foregroundStyle(isTrouble ? Theme.warning : Theme.accent)
                     VStack(alignment: .leading, spacing: Spacing.xs) {
-                        if runway.isExhausted {
-                            Text("Birikim planı bitti").font(Typography.headline).foregroundStyle(Theme.danger)
-                            Text("Profil'den yeni plan yap ya da gelir ekle.").font(Typography.caption).foregroundStyle(Theme.textSecondary)
-                        } else {
-                            Text("Birikimden \(runway.remaining.formatted(currencyCode: code)) kaldı").font(Typography.headline).foregroundStyle(Theme.textPrimary)
-                            Text("\(runway.monthsLeft) ay · ayda \(runway.monthlyDraw.formatted(currencyCode: code))\(runwayEndLabel(runway))")
-                                .font(Typography.caption).foregroundStyle(Theme.textSecondary)
-                        }
+                        Text(outlookTitle(runway: runway, fund: fund)).font(Typography.headline).foregroundStyle(Theme.textPrimary)
+                        Text(outlookSubtitle(runway: runway, fund: fund, projection: projection)).font(Typography.caption).foregroundStyle(Theme.textSecondary)
                     }
                     Spacer()
+                    Image(systemName: "chevron.right").font(.caption).foregroundStyle(Theme.textSecondary)
                 }
             }
         }
+        .buttonStyle(.plain)
     }
 
-    private func runwayEndLabel(_ runway: RunwayStatus) -> String {
-        guard let end = runway.endDate else { return "" }
-        return " · \(end.formatted(.dateTime.month(.wide).year()))"
+    private func outlookTitle(runway: RunwayStatus?, fund: SavingsFund?) -> String {
+        guard let runway, let fund else { return String(localized: "12 aylık görünüm") }
+        if runway.isExhausted { return String(localized: "Birikim planı bitti") }
+        return String(localized: "Birikimden \(runway.remaining.formatted(currencyCode: fund.currencyCode ?? appState.currencyCode)) kaldı")
+    }
+
+    private func outlookSubtitle(runway: RunwayStatus?, fund: SavingsFund?, projection: CashProjection?) -> String {
+        var parts: [String] = []
+        if let runway, let fund, !runway.isExhausted {
+            parts.append(String(localized: "\(runway.monthsLeft) ay · ayda \(runway.monthlyDraw.formatted(currencyCode: fund.currencyCode ?? appState.currencyCode))"))
+        }
+        if let projection, let last = projection.months.last {
+            if let negative = projection.firstNegative {
+                parts.append(String(localized: "ilk açık \(negative.start.formatted(.dateTime.month(.wide)))"))
+            } else {
+                parts.append(String(localized: "\(last.start.formatted(.dateTime.month(.abbreviated).year())) sonunda \(projection.closingCash.roundedToLira.formatted(currencyCode: appState.currencyCode))"))
+            }
+        }
+        return parts.joined(separator: " · ")
     }
 
     private var adviceCards: some View {

@@ -9,6 +9,9 @@ public struct BudgetSummary: Hashable, Sendable {
     public var spent: Money
     public var spentToday: Money
     public var daysRemaining: Int
+    /// Harcanabilir asgari tabanın altında kalınca aradaki fark: bu ay birikimden ya da artı hesaptan
+    /// karşılanacak tutar. Sıfırsa borçlanma yok.
+    public var borrowing: Money
 
     public var remaining: Money { available - spent }
 
@@ -69,12 +72,17 @@ public enum BudgetEngine {
             .filter { calendar.isDate($0.date, inSameDayAs: today) }
             .map { $0.budgetAmount(in: categories) }
             .sum()
+        // NOT: Taban varsa bütçe sıfıra inmez; kişi zaten harcayacak, uygulama bunu saklamak yerine açığı söyler.
+        let raw = spendable(profile: profile, plan: plan)
+        let floor = profile.minimumMonthlySpending
+        let available = floor.kurus > 0 ? max(raw, floor) : raw
         return BudgetSummary(
             cycle: cycle,
-            available: spendable(profile: profile, plan: plan),
+            available: available,
             spent: spent,
             spentToday: spentToday,
-            daysRemaining: cycle.daysRemaining(from: today, calendar: calendar)
+            daysRemaining: cycle.daysRemaining(from: today, calendar: calendar),
+            borrowing: max(available - raw, .zero)
         )
     }
 

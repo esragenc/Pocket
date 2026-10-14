@@ -28,6 +28,11 @@ public struct Profile: Hashable, Codable, Sendable {
     public var ratesUpdatedAt: Date?
     /// Kurlar otomatik güncellensin mi (varsayılan evet).
     public var autoUpdateRates: Bool
+    /// Artı hesap (kredili mevduat) limiti; projeksiyonda eksiye bu kadar inmek "sarı", aşmak "kırmızı".
+    public var overdraftLimit: Money
+    /// Zor aylarda bile yapılacak asgari harcama (market, ulaşım). Harcanabilir bunun altına düşerse
+    /// bütçe bu tabanı kullanır ve aradaki fark "borçlanma" olarak gösterilir. Sıfır ise taban yok.
+    public var minimumMonthlySpending: Money
 
     public init(
         schemaVersion: Int = 2,
@@ -44,7 +49,9 @@ public struct Profile: Hashable, Codable, Sendable {
         payoffStrategy: PayoffStrategy = .avalanche,
         exchangeRates: [String: Decimal] = [:],
         ratesUpdatedAt: Date? = nil,
-        autoUpdateRates: Bool = true
+        autoUpdateRates: Bool = true,
+        overdraftLimit: Money = .zero,
+        minimumMonthlySpending: Money = .zero
     ) {
         self.schemaVersion = schemaVersion
         self.salaryDay = min(max(salaryDay, 1), 31)
@@ -61,6 +68,20 @@ public struct Profile: Hashable, Codable, Sendable {
         self.exchangeRates = exchangeRates
         self.ratesUpdatedAt = ratesUpdatedAt
         self.autoUpdateRates = autoUpdateRates
+        self.overdraftLimit = overdraftLimit
+        self.minimumMonthlySpending = minimumMonthlySpending
+    }
+
+    /// Bu döngüde geçerli gelir ve giderlerle sınırlı kopya. Ekranlar ve bütçe motoru bu kopya üzerinden
+    /// çalışır; böylece "okul Şubat'a kadar" gibi süreli kayıtlar doğru ayda düşer.
+    ///
+    /// NOT: Profile bir struct; kopyalayıp filtrelemek ucuz ve orijinali değiştirmez.
+    /// Tüm hesap property'leri değişmeden kalır, sadece girdi daralır.
+    public func active(in cycleID: String) -> Profile {
+        var copy = self
+        copy.incomes = incomes.filter { $0.period.contains(cycleID) }
+        copy.fixedExpenses = fixedExpenses.filter { $0.period.contains(cycleID) }
+        return copy
     }
 
     /// Yabancı para birimi kullanılan bir kayıt var mı; yoksa kur çekmeye gerek yok.
@@ -88,8 +109,13 @@ public struct Profile: Hashable, Codable, Sendable {
 
     /// Ana para biriminde aylık gelir: gelir kaynakları + birikimden aylık pay; yabancı olanlar kurla çevrilir.
     public var monthlyIncome: Money {
+        monthlyIncomeFromSources + savingsMonthlyDraw
+    }
+
+    /// Sadece gelir kaynakları (maaş + ek), birikim payı hariç; nakit projeksiyonu bunu kullanır.
+    public var monthlyIncomeFromSources: Money {
         let converter = converter
-        return incomes.map { converter.toBase($0.amount, from: $0.currencyCode) }.sum() + savingsMonthlyDraw
+        return incomes.map { converter.toBase($0.amount, from: $0.currencyCode) }.sum()
     }
 
     /// Birikim planının bu aya düşen payı, ana birimde. Plan yoksa sıfır.
@@ -141,7 +167,7 @@ public struct Profile: Hashable, Codable, Sendable {
 // Özel `init(from:)` o biçimi de okur; böylece sürüm atlayınca veri kaybolmaz. Encodable tarafı otomatik kalır.
 extension Profile {
     private enum CodingKeys: String, CodingKey {
-        case schemaVersion, salaryDay, incomes, fixedExpenses, fixedExpensesEstimate, fixedExpensesEstimateCurrency, savingsFund, currencyCode, notificationsEnabled, envelopeTemplate, debts, payoffStrategy, exchangeRates, ratesUpdatedAt, autoUpdateRates
+        case schemaVersion, salaryDay, incomes, fixedExpenses, fixedExpensesEstimate, fixedExpensesEstimateCurrency, savingsFund, currencyCode, notificationsEnabled, envelopeTemplate, debts, payoffStrategy, exchangeRates, ratesUpdatedAt, autoUpdateRates, overdraftLimit, minimumMonthlySpending
         case legacyMonthlyIncome = "monthlyIncome"
         case legacyFixedTotal = "fixedExpensesTotal"
     }
@@ -167,7 +193,9 @@ extension Profile {
                 payoffStrategy: try container.decodeIfPresent(PayoffStrategy.self, forKey: .payoffStrategy) ?? .avalanche,
                 exchangeRates: try container.decodeIfPresent([String: Decimal].self, forKey: .exchangeRates) ?? [:],
                 ratesUpdatedAt: try container.decodeIfPresent(Date.self, forKey: .ratesUpdatedAt),
-                autoUpdateRates: try container.decodeIfPresent(Bool.self, forKey: .autoUpdateRates) ?? true
+                autoUpdateRates: try container.decodeIfPresent(Bool.self, forKey: .autoUpdateRates) ?? true,
+                overdraftLimit: try container.decodeIfPresent(Money.self, forKey: .overdraftLimit) ?? .zero,
+                minimumMonthlySpending: try container.decodeIfPresent(Money.self, forKey: .minimumMonthlySpending) ?? .zero
             )
         } else {
             let income = try container.decodeIfPresent(Money.self, forKey: .legacyMonthlyIncome) ?? .zero
@@ -194,5 +222,7 @@ extension Profile {
         try container.encode(exchangeRates, forKey: .exchangeRates)
         try container.encodeIfPresent(ratesUpdatedAt, forKey: .ratesUpdatedAt)
         try container.encode(autoUpdateRates, forKey: .autoUpdateRates)
+        try container.encode(overdraftLimit, forKey: .overdraftLimit)
+        try container.encode(minimumMonthlySpending, forKey: .minimumMonthlySpending)
     }
 }

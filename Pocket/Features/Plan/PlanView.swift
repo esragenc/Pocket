@@ -12,7 +12,7 @@ struct PlanView: View {
     @State private var newExtraName = ""
     @State private var newExtraAmount = ""
 
-    private var profile: Profile? { appState.profile }
+    private var profile: Profile? { appState.activeProfile }
     private var currency: String { appState.currencyCode }
 
     private var afterFixed: Money { profile?.availableForSpending ?? .zero }

@@ -31,6 +31,16 @@
         }
       }
     },
+    "%@ itibarıyla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From %@"
+          }
+        }
+      }
+    },
     "%@ için 2 gün kaldı: %@": {
       "localizations": {
         "en": {
@@ -51,6 +61,36 @@
         }
       }
     },
+    "%@ sonuna kadar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Until end of %@"
+          }
+        }
+      }
+    },
+    "%@ sonunda": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By end of %@"
+          }
+        }
+      }
+    },
+    "%@ sonunda %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        }
+      }
+    },
     "%@ · %lld kur %@": {
       "localizations": {
         "en": {
@@ -67,6 +107,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ · day %lld"
+          }
+        }
+      }
+    },
+    "%@ – %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ – %@"
           }
         }
       }
@@ -107,6 +157,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lasts %lld months · until %@"
+          }
+        }
+      }
+    },
+    "%lld ay · ayda %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld months · %@ per month"
           }
         }
       }
@@ -181,6 +241,46 @@
         }
       }
     },
+    "12 ay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12 months"
+          }
+        }
+      }
+    },
+    "12 aylık görünüm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12-month outlook"
+          }
+        }
+      }
+    },
+    "24 ay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 months"
+          }
+        }
+      }
+    },
+    "6 ay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6 months"
+          }
+        }
+      }
+    },
     "ABD Doları": {
       "localizations": {
         "en": {
@@ -247,6 +347,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Name, icon, colour, monthly target and sharing live here."
+          }
+        }
+      }
+    },
+    "Ad, örn. Burs": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name, e.g. Grant"
           }
         }
       }
@@ -321,12 +431,52 @@
         }
       }
     },
+    "Artı hesap limiti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overdraft limit"
+          }
+        }
+      }
+    },
+    "Artı hesap sınırında kal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stay within the overdraft"
+          }
+        }
+      }
+    },
     "Asgari": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Minimum"
+          }
+        }
+      }
+    },
+    "Asgari aylık harcama": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minimum monthly spending"
+          }
+        }
+      }
+    },
+    "Asgari harcama: zor aylarda bile yapacağın market ve ulaşım gibi harcamalar. Harcanabilir bunun altına düşerse ana ekran bu tabanı kullanır ve açığı açıkça gösterir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minimum spending: groceries, transport and the like, even in hard months. If spendable falls below it, the home screen uses this floor and shows the gap openly."
           }
         }
       }
@@ -347,6 +497,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Month"
+          }
+        }
+      }
+    },
+    "Ay ay nakit: hangi ay eksiye düşersin, ne zaman toparlarsın, hedef için ayda en fazla ne harcayabilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cash month by month: when you go negative, when you recover, and the most you can spend per month to hit a goal."
+          }
+        }
+      }
+    },
+    "Ay sonu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Month end"
           }
         }
       }
@@ -441,6 +611,16 @@
         }
       }
     },
+    "Aylık harcama": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly spending"
+          }
+        }
+      }
+    },
     "Aylık harcanabilir": {
       "localizations": {
         "en": {
@@ -507,6 +687,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start"
+          }
+        }
+      }
+    },
+    "Başlangıç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        }
+      }
+    },
+    "Baştan beri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From the start"
           }
         }
       }
@@ -971,6 +1171,16 @@
         }
       }
     },
+    "Bugünkü kurla ve her ay aynı harcama varsayımıyla tahmin. Gerçek rakamlar ay sonu raporunda.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An estimate at today's rate, assuming the same spending every month. Real figures are in the month-end report."
+          }
+        }
+      }
+    },
     "Bölüşme": {
       "localizations": {
         "en": {
@@ -1147,6 +1357,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Export"
+          }
+        }
+      }
+    },
+    "Ek gelir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extra income"
           }
         }
       }
@@ -1411,6 +1631,16 @@
         }
       }
     },
+    "Güvenlik ağı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safety net"
+          }
+        }
+      }
+    },
     "Güvenlik ve veri": {
       "localizations": {
         "en": {
@@ -1427,6 +1657,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Week"
+          }
+        }
+      }
+    },
+    "Hangi aylarda": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which months"
           }
         }
       }
@@ -2041,6 +2281,16 @@
         }
       }
     },
+    "Maaş Kasım'da başlıyorsa başlangıcı seç; bonus gibi tek seferlik gelirde başlangıç ve bitiş aynı ay olsun.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If the salary starts in November pick the start; for a one-off like a bonus set start and end to the same month."
+          }
+        }
+      }
+    },
     "Maaş günü": {
       "localizations": {
         "en": {
@@ -2127,6 +2377,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Current data is replaced by the backup. Take a fresh backup first."
+          }
+        }
+      }
+    },
+    "Nakit hiç eksiye düşmesin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Never go negative"
+          }
+        }
+      }
+    },
+    "Nakit hiç eksiye düşmüyor.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cash never goes negative."
+          }
+        }
+      }
+    },
+    "Ne zamana kadar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Until when"
           }
         }
       }
@@ -2451,6 +2731,16 @@
         }
       }
     },
+    "Sabit giderler ve borç ödemeleri dışındaki her şey: market, ulaşım, keyif.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything beyond fixed expenses and debt payments: groceries, transport, fun."
+          }
+        }
+      }
+    },
     "Sabit giderlerin toplamı": {
       "localizations": {
         "en": {
@@ -2467,6 +2757,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fixed amount"
+          }
+        }
+      }
+    },
+    "Sadece %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only %@"
           }
         }
       }
@@ -2547,6 +2847,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Strategy"
+          }
+        }
+      }
+    },
+    "Süreli giderler (okul taksidi, geçici kira) bitiş ayından sonra bütçeden düşer; projeksiyon bunu ay ay gösterir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time-limited expenses (tuition, temporary rent) drop out of the budget after their last month; the outlook shows this month by month."
+          }
+        }
+      }
+    },
+    "Süresiz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open-ended"
+          }
+        }
+      }
+    },
+    "Sıfır harcamayla bile açık var. Bu dönemde asgari harcamanla yaşa, açığı birikim ya da artı hesap karşılasın; tablo ne zaman toparlayacağını gösterir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Even with zero spending there's a shortfall. Live on your minimum for now and let savings or the overdraft cover the gap; the table shows when you recover."
           }
         }
       }
@@ -2731,12 +3061,32 @@
         }
       }
     },
+    "Ufuk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Horizon"
+          }
+        }
+      }
+    },
     "Vade": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Due"
+          }
+        }
+      }
+    },
+    "Varsayımlar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assumptions"
           }
         }
       }
@@ -3011,6 +3361,16 @@
         }
       }
     },
+    "Zorunlu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Committed"
+          }
+        }
+      }
+    },
     "Zorunlu ödemeler dışında ayda ne kadar harcayacağını yaz.": {
       "localizations": {
         "en": {
@@ -3021,12 +3381,32 @@
         }
       }
     },
+    "ayda en fazla %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "at most %@ per month"
+          }
+        }
+      }
+    },
     "borç": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "debt"
+          }
+        }
+      }
+    },
+    "bu ay %@ açık": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ short this month"
           }
         }
       }
@@ -3087,6 +3467,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "over target"
+          }
+        }
+      }
+    },
+    "ilk açık %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "first shortfall %@"
           }
         }
       }
@@ -3281,6 +3671,56 @@
         }
       }
     },
+    "İleriye bakış": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outlook"
+          }
+        }
+      }
+    },
+    "İleriye bakış: 12 ay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outlook: 12 months"
+          }
+        }
+      }
+    },
+    "İlk açık %@, en dip %@. %@'da tekrar artıya çıkıyorsun.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First shortfall in %1$@, lowest point %2$@. You're back in the black in %3$@."
+          }
+        }
+      }
+    },
+    "İlk açık %@, en dip %@. Bu ufukta toparlanma yok.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First shortfall in %1$@, lowest point %2$@. No recovery within this horizon."
+          }
+        }
+      }
+    },
+    "İlk açık %@; %@'da artı hesap da yetmiyor. En dip %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First shortfall in %1$@; by %2$@ even the overdraft isn't enough. Lowest point %3$@."
+          }
+        }
+      }
+    },
     "İlk döngü kapanınca raporu burada görürsün.": {
       "localizations": {
         "en": {
@@ -3357,6 +3797,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "So far"
+          }
+        }
+      }
+    },
+    "Şu anki nakit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cash on hand"
           }
         }
       }
