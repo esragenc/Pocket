@@ -134,7 +134,7 @@ struct AddExpenseView: View {
     private var amountDisplay: some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
             Text("−").font(Typography.amountEntry).foregroundStyle(Theme.textSecondary)
-            Text(amountText.isEmpty ? "0" : amountText)
+            Text(amountText.isEmpty ? "0" : MoneyInputFormatter.format(amountText))
                 .font(Typography.amountEntry)
                 .monospacedDigit()
                 .foregroundStyle(amountText.isEmpty ? Theme.textSecondary : Theme.textPrimary)

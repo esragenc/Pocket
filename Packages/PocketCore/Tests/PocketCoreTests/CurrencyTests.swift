@@ -60,4 +60,43 @@ final class CurrencyTests: XCTestCase {
         XCTAssertEqual(Currency.defaultCode(for: Locale(identifier: "tr_TR")), "TRY")
         XCTAssertEqual(Currency.defaultCode(for: Locale(identifier: "ja_JP")), "TRY", "Desteklenmeyen bölgede TRY")
     }
+
+    func testChangingBaseCurrencyKeepsEachRecordInItsOwnCurrency() {
+        var profile = Profile(salaryDay: 1, incomes: [IncomeSource(name: "Maaş", amount: Money(lira: 3_000))], currencyCode: "GBP", exchangeRates: ["TRY": 50])
+        profile.fixedExpenses = [FixedExpense(name: "Kira", amount: Money(lira: 25_000), dueDay: 1, currencyCode: "TRY")]
+        profile.debts = [Debt(institution: "Kart", kind: .creditCard, remaining: Money(lira: 2_000), dueDay: 24)]
+        profile.savingsFund = SavingsFund(total: Money(lira: 9_000), startCycleID: "2026-10", plannedMonths: 6)
+        let rebased = profile.changingBaseCurrency(to: "TRY")
+        XCTAssertEqual(rebased.currencyCode, "TRY")
+        XCTAssertEqual(rebased.incomes[0].currencyCode, "GBP", "Sterlin maaş sterlin kalır")
+        XCTAssertNil(rebased.fixedExpenses[0].currencyCode, "Zaten TL olan kira yeni ana birimde: nil'e sadeleşir")
+        XCTAssertEqual(rebased.debts[0].currencyCode, "GBP")
+        XCTAssertEqual(rebased.savingsFund?.currencyCode, "GBP")
+        XCTAssertTrue(rebased.exchangeRates.isEmpty)
+        XCTAssertTrue(rebased.usesForeignCurrency)
+    }
+
+    func testParserFollowsLocaleSeparators() {
+        let turkish = Locale(identifier: "tr_TR")
+        let british = Locale(identifier: "en_GB")
+        XCTAssertEqual(MoneyParser.parse("12.000,50", locale: turkish), Money(kurus: 1_200_050))
+        XCTAssertEqual(MoneyParser.parse("12,000.50", locale: british), Money(kurus: 1_200_050))
+        XCTAssertEqual(MoneyParser.parse("80.5", locale: british), Money(kurus: 8_050), "İngiliz klavyesinde nokta ondalıktır")
+        XCTAssertEqual(MoneyParser.parse("80,5", locale: british), Money(kurus: 8_050), "Virgül her dilde ondalık kabul edilir")
+        XCTAssertEqual(MoneyParser.parse("80,5", locale: turkish), Money(kurus: 8_050))
+    }
+
+    func testInputFormatterGroupsThousandsWhileTyping() {
+        let turkish = Locale(identifier: "tr_TR")
+        let british = Locale(identifier: "en_GB")
+        XCTAssertEqual(MoneyInputFormatter.format("12000", locale: turkish), "12.000")
+        XCTAssertEqual(MoneyInputFormatter.format("1200000", locale: turkish), "1.200.000")
+        XCTAssertEqual(MoneyInputFormatter.format("12000,", locale: turkish), "12.000,", "Yazılmakta olan virgül korunur")
+        XCTAssertEqual(MoneyInputFormatter.format("12000,5", locale: turkish), "12.000,5")
+        XCTAssertEqual(MoneyInputFormatter.format("12.000,50", locale: turkish), "12.000,50", "Biçimlenmiş metin tekrar biçimlenince değişmez")
+        XCTAssertEqual(MoneyInputFormatter.format("12000.5", locale: british), "12,000.5")
+        XCTAssertEqual(MoneyInputFormatter.format("", locale: turkish), "")
+        XCTAssertEqual(MoneyInputFormatter.format("0", locale: turkish), "0")
+        XCTAssertEqual(MoneyParser.parse(MoneyInputFormatter.format("987654", locale: turkish), locale: turkish), Money(lira: 987_654))
+    }
 }

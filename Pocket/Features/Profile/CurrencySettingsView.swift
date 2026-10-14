@@ -91,7 +91,7 @@ struct CurrencySettingsView: View {
                 confirmBaseChange = nil
             }
         } message: {
-            Text("Mevcut tutarlar olduğu gibi kalır, sadece birim etiketi değişir. Kurlar yeni birime göre yeniden çekilir.")
+            Text("Gelir, gider, borç ve birikim kayıtları kendi para biriminde kalır; yeni ana birime kurla çevrilir. Bu ayın harcamaları ise eski birimde girildi, yeni birime etiketlenir.")
         }
     }
 

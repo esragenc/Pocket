@@ -72,6 +72,28 @@ public struct Profile: Hashable, Codable, Sendable {
         self.minimumMonthlySpending = minimumMonthlySpending
     }
 
+    /// Ana para birimini değiştirir; her kayıt kendi biriminde kalır. nil ("ana birimdeki") kayıtlar önce eski
+    /// birime sabitlenir, sonra yeni ana birime eşit olanlar yine nil'e sadeleşir. Kurlar sıfırlanır, yeniden çekilir.
+    ///
+    /// NOT: nil = "ana birim" kısayolu ucuzdur ama ana birim değişince anlamı kayar; bu fonksiyon o kaymayı önler.
+    public func changingBaseCurrency(to newCode: String) -> Profile {
+        var copy = self
+        let oldCode = currencyCode
+        func pinned(_ code: String?) -> String? {
+            let resolved = code ?? oldCode
+            return resolved == newCode ? nil : resolved
+        }
+        copy.incomes = incomes.map { var item = $0; item.currencyCode = pinned(item.currencyCode); return item }
+        copy.fixedExpenses = fixedExpenses.map { var item = $0; item.currencyCode = pinned(item.currencyCode); return item }
+        copy.debts = debts.map { var item = $0; item.currencyCode = pinned(item.currencyCode); return item }
+        copy.fixedExpensesEstimateCurrency = fixedExpensesEstimate.isZero ? nil : pinned(fixedExpensesEstimateCurrency)
+        if var fund = savingsFund { fund.currencyCode = pinned(fund.currencyCode); copy.savingsFund = fund }
+        copy.currencyCode = newCode
+        copy.exchangeRates = [:]
+        copy.ratesUpdatedAt = nil
+        return copy
+    }
+
     /// Bu döngüde geçerli gelir ve giderlerle sınırlı kopya. Ekranlar ve bütçe motoru bu kopya üzerinden
     /// çalışır; böylece "okul Şubat'a kadar" gibi süreli kayıtlar doğru ayda düşer.
     ///

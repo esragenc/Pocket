@@ -318,6 +318,12 @@ struct MoneyField: View {
         }
         .padding(Spacing.m)
         .background(Theme.surfaceRaised, in: RoundedRectangle(cornerRadius: Radius.key, style: .continuous))
+        // NOT: Her tuşta metin yeniden biçimlenir ("12000" → "12.000"). Biçimli metin tekrar biçimlenince
+        // değişmediği için onChange ikinci kez tetiklenmez; döngü yok. İmleç sona gider, sayı girişinde sorun değil.
+        .onChange(of: text) { _, newValue in
+            let formatted = MoneyInputFormatter.format(newValue)
+            if formatted != newValue { text = formatted }
+        }
     }
 }
 

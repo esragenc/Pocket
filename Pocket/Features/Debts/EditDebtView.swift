@@ -19,6 +19,8 @@ struct EditDebtView: View {
     @State private var payoffChoice: PayoffChoice
     @State private var currencyCode: String
     @State private var confirmDelete = false
+    /// Faiz alanına en son bizim yazdığımız değer; kullanıcı değiştirmediyse para birimiyle birlikte güncellenir.
+    @State private var autoRateText: String?
 
     private enum PayoffChoice: Hashable { case minimum, fixed, full }
 
@@ -30,7 +32,7 @@ struct EditDebtView: View {
         _limitText = State(initialValue: debt?.limit.map { $0.formattedPlain() } ?? "")
         _statementDay = State(initialValue: debt?.statementDay ?? 14)
         _dueDay = State(initialValue: debt?.dueDay ?? 24)
-        _rateText = State(initialValue: debt.map { "\($0.monthlyRatePercent)" } ?? "3,75")
+        _rateText = State(initialValue: debt.map { Self.rateString($0.monthlyRatePercent) } ?? "")
         _installmentsText = State(initialValue: debt?.remainingInstallments.map(String.init) ?? "")
         _currencyCode = State(initialValue: debt?.currencyCode ?? "")
         switch debt?.cardPayoff {
@@ -74,6 +76,10 @@ struct EditDebtView: View {
                     if kind == .creditCard {
                         LabeledContent("Kart limiti") {
                             TextField("60.000", text: $limitText).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
+                                .onChange(of: limitText) { _, value in
+                                    let formatted = MoneyInputFormatter.format(value)
+                                    if formatted != value { limitText = formatted }
+                                }
                         }
                     }
                 }
@@ -111,7 +117,9 @@ struct EditDebtView: View {
                     Text("Ödeme")
                 } footer: {
                     if kind == .creditCard {
-                        Text("Asgari: limit 100.000 TL ve altında dönem borcunun %20'si, üstünde %40'ı (BDDK, Ekim 2026). Kart faizi aylık %3,25–4,25.")
+                        Text("Faiz, kartın para birimine göre ülke standardıyla geldi (₺ aylık %3,75; £ %2,1 ≈ %24,9 yıllık). Ekstrende farklı yazıyorsa değiştir. Asgari: limit 100.000 TL ve altında dönem borcunun %20'si, üstünde %40'ı (BDDK, Ekim 2026).")
+                    } else {
+                        Text("Aylık faiz: borç bir ay beklediğinde yüzde kaç büyüyor. Yıllık (APR) biliyorsan 12'ye böl.")
                     }
                 }
                 if existing != nil {
@@ -127,6 +135,8 @@ struct EditDebtView: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Vazgeç") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) { Button("Kaydet") { save() }.disabled(!canSave) }
             }
+            .onAppear(perform: applyDefaultRate)
+            .onChange(of: effectiveCurrency) { _, _ in applyDefaultRate() }
             .confirmationDialog("Bu borç silinsin mi?", isPresented: $confirmDelete, titleVisibility: .visible) {
                 Button("Sil", role: .destructive) {
                     guard let existing else { return }
@@ -134,6 +144,18 @@ struct EditDebtView: View {
                 }
             }
         }
+    }
+
+    private static func rateString(_ rate: Decimal) -> String {
+        rate.formatted(.number.precision(.fractionLength(0...2)))
+    }
+
+    /// Yeni kayıtta faiz boşsa ya da hâlâ bizim yazdığımız değerse, seçili para biriminin standardını yazar.
+    private func applyDefaultRate() {
+        guard existing == nil, rateText.isEmpty || rateText == autoRateText else { return }
+        let suggested = Self.rateString(Currency.defaultCardMonthlyRatePercent(for: effectiveCurrency))
+        rateText = suggested
+        autoRateText = suggested
     }
 
     private func save() {

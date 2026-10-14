@@ -353,12 +353,10 @@ final class AppState {
 
     func setSalaryDay(_ day: Int) async { await mutateProfile { $0.salaryDay = day } }
 
-    /// Ana para birimi değişir; kurlar yeni birime göre hemen yeniden çekilir.
+    /// Ana para birimi değişir; her kayıt kendi biriminde kalır, kurlar yeni birime göre hemen yeniden çekilir.
     func setBaseCurrency(_ code: String) async {
         await mutateProfile { profile in
-            profile.currencyCode = code
-            profile.exchangeRates = [:]
-            profile.ratesUpdatedAt = nil
+            profile = profile.changingBaseCurrency(to: code)
         }
         await refreshExchangeRates()
     }

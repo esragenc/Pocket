@@ -18,6 +18,19 @@ public enum Currency {
         }
     }
 
+    /// Kredi kartı için ülke standardı aylık faiz (yüzde). Kullanıcı bankadan öğrenemezse bu kullanılır.
+    /// TRY: TCMB azami kart faizi, Ekim 2026 (aylık %3,75). GBP: tipik temsili APR %24,9 → aylık ≈ %2,1.
+    /// EUR: ortalama kart faizi ≈ %19 yıllık → %1,6. USD: ortalama APR ≈ %24 → %2,0. Kaba ama sıfırdan iyi.
+    public static func defaultCardMonthlyRatePercent(for code: String) -> Decimal {
+        switch code {
+        case "TRY": 3.75
+        case "GBP": 2.1
+        case "EUR": 1.6
+        case "USD": 2.0
+        default: 2.0
+        }
+    }
+
     /// Cihazın bölgesine göre makul varsayılan: İngiltere'de GBP, Türkiye'de TRY.
     public static func defaultCode(for locale: Locale = .current) -> String {
         let code = locale.currency?.identifier ?? "TRY"

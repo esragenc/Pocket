@@ -581,6 +581,16 @@
         }
       }
     },
+    "Aylık faiz: borç bir ay beklediğinde yüzde kaç büyüyor. Yıllık (APR) biliyorsan 12'ye böl.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly rate: how much the debt grows in one month. If you know the annual rate (APR), divide by 12."
+          }
+        }
+      }
+    },
     "Aylık gelir": {
       "localizations": {
         "en": {
@@ -1471,6 +1481,16 @@
         }
       }
     },
+    "Faiz, kartın para birimine göre ülke standardıyla geldi (₺ aylık %3,75; £ %2,1 ≈ %24,9 yıllık). Ekstrende farklı yazıyorsa değiştir. Asgari: limit 100.000 TL ve altında dönem borcunun %20'si, üstünde %40'ı (BDDK, Ekim 2026).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The rate defaults to the standard for the card's currency (₺ 3.75% monthly; £ 2.1% ≈ 24.9% APR). Change it if your statement says otherwise. Minimum: 20% of the statement balance for limits up to 100,000 TL, 40% above (BDDK, Oct 2026)."
+          }
+        }
+      }
+    },
     "Gecikti · %@": {
       "localizations": {
         "en": {
@@ -1517,6 +1537,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Income type"
+          }
+        }
+      }
+    },
+    "Gelir, gider, borç ve birikim kayıtları kendi para biriminde kalır; yeni ana birime kurla çevrilir. Bu ayın harcamaları ise eski birimde girildi, yeni birime etiketlenir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Income, expense, debt and savings records keep their own currency and are converted to the new base at the exchange rate. This month's expenses were entered in the old base and will be relabelled in the new one."
           }
         }
       }
