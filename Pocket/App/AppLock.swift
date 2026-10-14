@@ -17,6 +17,10 @@ final class AppLock {
     }
     private(set) var isLocked: Bool
     private(set) var lastError: String?
+    /// Uygulamanın arka plana gittiği an; öne gelince ne kadar kaldığına bakılır.
+    private var backgroundedAt: Date?
+    /// Bu süreden kısa arka plan geçişleri (sistem izni, Face ID penceresi, paylaşım sayfası) kilitlemez.
+    private let gracePeriod: TimeInterval = 5
 
     init() {
         let enabled = UserDefaults.standard.bool(forKey: Self.key)
@@ -34,8 +38,20 @@ final class AppLock {
         }
     }
 
-    func lockIfNeeded() {
-        if isEnabled { isLocked = true }
+    /// Arka plana geçişi not eder; kilit kararı öne gelince verilir.
+    ///
+    /// NOT: Önceden her `.background` anında kilitleniyordu. iOS bazı sistem pencerelerinde (izin, biyometri,
+    /// paylaşım) sahneyi kısa süre arka plana alıp geri getiriyor; bu da kaydettikten hemen sonra Face ID
+    /// istemesine yol açıyordu. Şimdi sadece gerçekten uzak kalınca kilitlenir.
+    func didEnterBackground() {
+        guard isEnabled else { return }
+        if backgroundedAt == nil { backgroundedAt = .now }
+    }
+
+    func didBecomeActive() {
+        defer { backgroundedAt = nil }
+        guard isEnabled, let backgroundedAt else { return }
+        if Date.now.timeIntervalSince(backgroundedAt) >= gracePeriod { isLocked = true }
     }
 
     func unlock() async {

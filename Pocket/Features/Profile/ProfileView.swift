@@ -272,7 +272,7 @@ struct ProfileView: View {
         } header: {
             Text("Güvenlik ve veri")
         } footer: {
-            Text("Kilit açıkken uygulama her öne gelişinde kimlik doğrulaması ister.")
+            Text("Kilit açıkken uygulama arka planda birkaç saniyeden uzun kalıp öne gelince kimlik doğrulaması ister.")
         }
     }
 

@@ -78,8 +78,9 @@ struct RootView: View {
             appState.requestAddExpense(AddExpensePrefill(amount: link.amount, categoryID: link.categoryID))
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background { appLock.lockIfNeeded() }
+            if phase == .background { appLock.didEnterBackground() }
             guard phase == .active else { return }
+            appLock.didBecomeActive()
             Task {
                 await appState.reloadFromDisk()
                 await appState.refreshExchangeRatesIfStale()
