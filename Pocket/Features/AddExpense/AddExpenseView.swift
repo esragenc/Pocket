@@ -22,6 +22,8 @@ struct AddExpenseView: View {
     @State private var note = ""
     @State private var saveAsTemplate: Bool
     @State private var showsNote = false
+    /// Şablon ve taksit seçenekleri; nadir kullanılır, "⋯" ile açılır.
+    @State private var showsMore: Bool
     @State private var paidBy: Expense.Payer = .me
     @State private var isShared = true
     @State private var installments = 1
@@ -35,6 +37,7 @@ struct AddExpenseView: View {
         _amountText = State(initialValue: prefill?.amount.map { $0.formattedPlain() } ?? "")
         _selectedCategoryID = State(initialValue: prefill?.categoryID)
         _saveAsTemplate = State(initialValue: prefill?.saveAsTemplate ?? false)
+        _showsMore = State(initialValue: prefill?.saveAsTemplate ?? false)
     }
 
     /// Girilen tutar, girildiği para biriminde.
@@ -106,16 +109,30 @@ struct AddExpenseView: View {
                 .buttonStyle(PrimaryButtonStyle())
                 .disabled(!canSave)
                 .opacity(canSave ? 1 : 0.5)
+
+                Button {
+                    withAnimation(.snappy) { showsMore.toggle() }
+                } label: {
+                    Image(systemName: "ellipsis")
+                        .frame(width: 56, height: 56)
+                        .background(Theme.surfaceRaised, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
+                        .foregroundStyle(showsMore ? Theme.accentDeep : Theme.textSecondary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("Diğer seçenekler"))
             }
 
-            HStack {
-                Toggle(isOn: $saveAsTemplate.animation(.snappy)) {
-                    Text("Hızlı şablon olarak da kaydet").font(Typography.caption).foregroundStyle(Theme.textSecondary)
+            if showsMore {
+                HStack {
+                    Toggle(isOn: $saveAsTemplate.animation(.snappy)) {
+                        Text("Hızlı şablon olarak da kaydet").font(Typography.caption).foregroundStyle(Theme.textSecondary)
+                    }
+                    .tint(Theme.accent)
+                    .disabled(installments > 1)
                 }
-                .tint(Theme.accent)
-                .disabled(installments > 1)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
             }
-            if !saveAsTemplate {
+            if showsMore, !saveAsTemplate {
                 // NOT: Taksit 1 ise normal harcama; 2+ ise harcama yerine faizsiz borç kaydı açılır ve her ay taksit düşer.
                 Stepper(value: $installments, in: 1...24) {
                     HStack {

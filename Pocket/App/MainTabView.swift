@@ -1,11 +1,11 @@
 import SwiftUI
 
-/// Alt sekmeler: Bugün, Ödemeler, Borçlar, Profil.
+/// Alt sekmeler: Bugün (harcama girişi), Bu ay (plan, zarflar, geçmiş), Ödemeler, Borçlar, Profil.
 ///
 /// NOT: `TabView` + `.tabItem` sistemin kendi sekme çubuğu; erişilebilirlik ve kaydırma davranışı bedava.
 /// Sekme kimliği için `enum Tab` kullanmak, string karşılaştırmasından güvenli.
 struct MainTabView: View {
-    enum Tab: Hashable { case today, payments, debts, profile }
+    enum Tab: Hashable { case today, month, payments, debts, profile }
 
     @State private var selection: Tab = .today
 
@@ -24,6 +24,9 @@ struct MainTabView: View {
             HomeView()
                 .tabItem { Label("Bugün", systemImage: "circle.circle.fill") }
                 .tag(Tab.today)
+            MonthView()
+                .tabItem { Label("Bu ay", systemImage: "chart.pie.fill") }
+                .tag(Tab.month)
             PaymentsView()
                 .tabItem { Label("Ödemeler", systemImage: "calendar.badge.clock") }
                 .tag(Tab.payments)

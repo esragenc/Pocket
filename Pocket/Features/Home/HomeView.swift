@@ -2,30 +2,24 @@ import SwiftUI
 import PocketCore
 
 /// Ana ekran: halka, bugün kalan, ay özeti, hızlı şablonlar, son harcamalar ve "−" butonu.
+/// Plan, zarflar, hedefler ve ileriye bakış "Bu ay" sekmesinde; burası sadece "ne kadar kaldı" ve harcama girişi.
 struct HomeView: View {
     @Environment(AppState.self) private var appState
     @Environment(\.scenePhase) private var scenePhase
 
     @State private var addRequest: AddExpensePrefill?
-    @State private var isPlanning = false
     @State private var isShowingReport = false
-    @State private var isShowingProjection = false
-    @State private var envelopePeriod: EnvelopePeriod = .month
 
     var body: some View {
         ZStack(alignment: .bottom) {
             ScrollView {
                 VStack(spacing: Spacing.xl) {
                     header
-                    if appState.needsPlanConfirmation { planPrompt }
                     ring
-                    if !appState.advice.isEmpty { adviceCards }
-                    outlookCard
+                    // NOT: Sadece kırmızı mod burada; öneriler ve planlama "Bu ay" sekmesinde.
+                    if !criticalAdvice.isEmpty { adviceCards }
                     statsRow
                     templatesRow
-                    envelopes
-                    if !appState.targetStatuses.isEmpty { targets }
-                    if appState.hasSharedCategories { settlement }
                     recentExpenses
                 }
                 .padding(.horizontal, Spacing.l)
@@ -47,14 +41,6 @@ struct HomeView: View {
         .background(Theme.background.ignoresSafeArea())
         .sheet(item: $addRequest) { request in
             AddExpenseView(prefill: request)
-        }
-        .sheet(isPresented: $isPlanning) {
-            PlanView()
-        }
-        .sheet(isPresented: $isShowingProjection) {
-            NavigationStack {
-                ProjectionView().toolbar { ToolbarItem(placement: .confirmationAction) { Button("Kapat") { isShowingProjection = false } } }
-            }
         }
         .sheet(isPresented: $isShowingReport) {
             if let live = appState.liveReport {
@@ -224,69 +210,11 @@ struct HomeView: View {
         }
     }
 
-    private var planPrompt: some View {
-        Button { isPlanning = true } label: {
-            HStack(spacing: Spacing.m) {
-                Image(systemName: "sparkles").font(.title3).foregroundStyle(Theme.accentDeep)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Bu ayın planı hazır değil").font(Typography.headline).foregroundStyle(Theme.textPrimary)
-                    Text("Ek harcamaları gir, zarfları onayla. Bir dakika sürer.").font(Typography.caption).foregroundStyle(Theme.textSecondary)
-                }
-                Spacer()
-                Image(systemName: "chevron.right").foregroundStyle(Theme.textSecondary)
-            }
-            .padding(Spacing.l)
-            .background(Theme.accentSoft, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
-        }
-        .buttonStyle(.plain)
-    }
-
-    /// İleriye bakış kartı: birikim varsa kalan + ay, herkes için 12 aylık nakit sonucu. Dokununca projeksiyon açılır.
-    private var outlookCard: some View {
-        let runway = appState.runway
-        let fund = appState.profile?.savingsFund
-        let projection = appState.projection(startingCash: appState.startingCash, monthlySpending: appState.defaultProjectionSpending, months: 12)
-        let isTrouble = runway?.isExhausted == true || projection?.firstNegative != nil
-        return Button { isShowingProjection = true } label: {
-            Card {
-                HStack(spacing: Spacing.m) {
-                    Image(systemName: fund == nil ? "chart.line.uptrend.xyaxis" : "leaf.fill").font(.title3).foregroundStyle(isTrouble ? Theme.warning : Theme.accent)
-                    VStack(alignment: .leading, spacing: Spacing.xs) {
-                        Text(outlookTitle(runway: runway, fund: fund)).font(Typography.headline).foregroundStyle(Theme.textPrimary)
-                        Text(outlookSubtitle(runway: runway, fund: fund, projection: projection)).font(Typography.caption).foregroundStyle(Theme.textSecondary)
-                    }
-                    Spacer()
-                    Image(systemName: "chevron.right").font(.caption).foregroundStyle(Theme.textSecondary)
-                }
-            }
-        }
-        .buttonStyle(.plain)
-    }
-
-    private func outlookTitle(runway: RunwayStatus?, fund: SavingsFund?) -> String {
-        guard let runway, let fund else { return String(localized: "12 aylık görünüm") }
-        if runway.isExhausted { return String(localized: "Birikim planı bitti") }
-        return String(localized: "Birikimden \(runway.remaining.formatted(currencyCode: fund.currencyCode ?? appState.currencyCode)) kaldı")
-    }
-
-    private func outlookSubtitle(runway: RunwayStatus?, fund: SavingsFund?, projection: CashProjection?) -> String {
-        var parts: [String] = []
-        if let runway, let fund, !runway.isExhausted {
-            parts.append(String(localized: "\(runway.monthsLeft) ay · ayda \(runway.monthlyDraw.formatted(currencyCode: fund.currencyCode ?? appState.currencyCode))"))
-        }
-        if let projection, let last = projection.months.last {
-            if let negative = projection.firstNegative {
-                parts.append(String(localized: "ilk açık \(negative.start.formatted(.dateTime.month(.wide)))"))
-            } else {
-                parts.append(String(localized: "\(last.start.formatted(.dateTime.month(.abbreviated).year())) sonunda \(projection.closingCash.roundedToLira.formatted(currencyCode: appState.currencyCode))"))
-            }
-        }
-        return parts.joined(separator: " · ")
-    }
+    private var criticalAdvice: [BudgetAdvice] { appState.advice.filter { $0.level == .critical } }
 
     private var adviceCards: some View {
         VStack(spacing: Spacing.s) {
-            ForEach(appState.advice) { item in
+            ForEach(criticalAdvice) { item in
                 HStack(alignment: .top, spacing: Spacing.m) {
                     Image(systemName: item.level == .critical ? "exclamationmark.octagon.fill" : (item.level == .warning ? "exclamationmark.triangle.fill" : "lightbulb.fill"))
                         .foregroundStyle(item.level == .critical ? Theme.danger : (item.level == .warning ? Theme.warning : Theme.accentDeep))
@@ -295,66 +223,6 @@ struct HomeView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(Spacing.m)
                 .background(item.level == .critical ? Theme.dangerSoft : (item.level == .warning ? Theme.warningSoft : Theme.accentSoft), in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
-            }
-        }
-    }
-
-    private var envelopes: some View {
-        VStack(alignment: .leading, spacing: Spacing.s) {
-            HStack {
-                Text("Zarflar").font(Typography.label).foregroundStyle(Theme.textSecondary).textCase(.uppercase)
-                Spacer()
-                Picker("Dönem", selection: $envelopePeriod) {
-                    ForEach(EnvelopePeriod.allCases, id: \.self) { Text($0.title).tag($0) }
-                }
-                .pickerStyle(.segmented)
-                .frame(width: 180)
-            }
-            VStack(spacing: Spacing.s) {
-                ForEach(appState.envelopeStatuses) { status in
-                    EnvelopeRow(status: status, period: envelopePeriod, currencyCode: appState.currencyCode)
-                }
-            }
-        }
-    }
-
-    private var targets: some View {
-        VStack(alignment: .leading, spacing: Spacing.s) {
-            Text("Hedefler").font(Typography.label).foregroundStyle(Theme.textSecondary).textCase(.uppercase)
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: Spacing.s) {
-                    ForEach(appState.targetStatuses) { status in
-                        TargetCard(status: status, currencyCode: appState.currencyCode)
-                    }
-                }
-            }
-        }
-    }
-
-    private var settlement: some View {
-        let balance = appState.settlementBalance
-        return Card {
-            HStack(spacing: Spacing.m) {
-                Image(systemName: "person.2.fill").font(.title3).foregroundStyle(Theme.colors(for: .courtBlue).ink)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Ortak bakiye").font(Typography.label).foregroundStyle(Theme.textSecondary).textCase(.uppercase)
-                    if balance.isZero {
-                        Text("Hesap eşit").font(Typography.headline).foregroundStyle(Theme.textPrimary)
-                    } else if balance.isNegative {
-                        Text("Sen ona \(Money(kurus: -balance.kurus).formatted(currencyCode: appState.currencyCode)) borçlusun").font(Typography.headline).foregroundStyle(Theme.textPrimary)
-                    } else {
-                        Text("O sana \(balance.formatted(currencyCode: appState.currencyCode)) borçlu").font(Typography.headline).foregroundStyle(Theme.textPrimary)
-                    }
-                }
-                Spacer()
-                if !balance.isZero {
-                    Button { Task { await appState.settleSharedBalance() } } label: {
-                        Text("Ödendi").font(Typography.caption.weight(.bold))
-                            .padding(.horizontal, Spacing.m).padding(.vertical, Spacing.s)
-                            .background(Theme.accentSoft, in: Capsule()).foregroundStyle(Theme.accentDeep)
-                    }
-                    .buttonStyle(.plain)
-                }
             }
         }
     }

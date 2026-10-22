@@ -1,7 +1,11 @@
 import SwiftUI
 import PocketCore
 
-/// Profil: maaş günü, gelirler, sabit giderler, bildirimler, sıfırlama.
+/// Profil: özet + üç sayfa. "Gelir ve giderler" (gelirler, birikim, sabit giderler), "Plan" (maaş günü, zarflar,
+/// kategoriler, ileriye bakış), "Ayarlar" (para birimi, bildirim, kilit, yedek, sıfırla).
+///
+/// NOT: Bölümler aynı dosyada kaldı; sayfalar sadece hangi bölümleri gösterdiğine karar veriyor. Sheet'ler kökte,
+/// alt sayfalardan tetiklenince de açılır.
 struct ProfileView: View {
     @Environment(AppState.self) private var appState
     @Environment(AppLock.self) private var appLock
@@ -18,18 +22,11 @@ struct ProfileView: View {
             Form {
                 if let profile = appState.profile {
                     overview(profile)
-                    salaryDaySection(profile)
-                    currencySection(profile)
-                    incomesSection(profile)
-                    savingsFundSection(profile)
-                    outlookSection
-                    fixedExpensesSection(profile)
-                    envelopesSection(profile)
-                    categoriesSection
-                    historySection
-                    notificationsSection(profile)
-                    securitySection
-                    dangerSection
+                    Section {
+                        NavigationLink { incomePage(profile) } label: { Label("Gelir ve giderler", systemImage: "arrow.left.arrow.right") }
+                        NavigationLink { planPage(profile) } label: { Label("Plan", systemImage: "calendar") }
+                        NavigationLink { settingsPage(profile) } label: { Label("Ayarlar", systemImage: "gearshape") }
+                    }
                 }
             }
             .scrollContentBackground(.hidden)
@@ -52,6 +49,40 @@ struct ProfileView: View {
                 Text("Ayarlar > Pocket > Bildirimler'den açabilirsin.")
             }
         }
+    }
+
+    // MARK: - Sayfalar
+
+    private func incomePage(_ profile: Profile) -> some View {
+        Form {
+            incomesSection(profile)
+            savingsFundSection(profile)
+            fixedExpensesSection(profile)
+        }
+        .scrollContentBackground(.hidden).background(Theme.background).themedFormRows()
+        .navigationTitle("Gelir ve giderler").navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func planPage(_ profile: Profile) -> some View {
+        Form {
+            salaryDaySection(profile)
+            envelopesSection(profile)
+            categoriesSection
+            outlookSection
+        }
+        .scrollContentBackground(.hidden).background(Theme.background).themedFormRows()
+        .navigationTitle("Plan").navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func settingsPage(_ profile: Profile) -> some View {
+        Form {
+            currencySection(profile)
+            notificationsSection(profile)
+            securitySection
+            dangerSection
+        }
+        .scrollContentBackground(.hidden).background(Theme.background).themedFormRows()
+        .navigationTitle("Ayarlar").navigationBarTitleDisplayMode(.inline)
     }
 
     // MARK: - Bölümler
@@ -219,25 +250,6 @@ struct ProfileView: View {
             }
         } footer: {
             Text("Ad, ikon, renk, aylık hedef ve ortak bölüşme burada.")
-        }
-    }
-
-    private var historySection: some View {
-        Section {
-            if let live = appState.liveReport {
-                NavigationLink {
-                    ReportView(report: live, currencyCode: appState.currencyCode, isLive: true)
-                } label: {
-                    Label("Bu ayın raporu", systemImage: "chart.pie.fill")
-                }
-            }
-            NavigationLink {
-                HistoryView()
-            } label: {
-                Label("Geçmiş aylar", systemImage: "clock.arrow.circlepath")
-            }
-        } header: {
-            Text("Raporlar")
         }
     }
 

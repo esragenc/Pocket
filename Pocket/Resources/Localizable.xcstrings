@@ -541,6 +541,16 @@
         }
       }
     },
+    "Ayarlar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
     "Ayarlar > Pocket > Bildirimler'den açabilirsin.": {
       "localizations": {
         "en": {
@@ -1051,6 +1061,16 @@
         }
       }
     },
+    "Bu ay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This month"
+          }
+        }
+      }
+    },
     "Bu ay harcama yok.": {
       "localizations": {
         "en": {
@@ -1107,6 +1127,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "This month's plan isn't set"
+          }
+        }
+      }
+    },
+    "Bu ayın planı onaylanmadı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This month's plan isn't confirmed"
           }
         }
       }
@@ -1411,6 +1441,16 @@
         }
       }
     },
+    "Diğer seçenekler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More options"
+          }
+        }
+      }
+    },
     "Dosya okunamadı: %@": {
       "localizations": {
         "en": {
@@ -1477,6 +1517,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Extra income"
+          }
+        }
+      }
+    },
+    "Ek harcama yok. Dokunup değiştirebilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No extras. Tap to change."
           }
         }
       }
@@ -1657,6 +1707,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Income type"
+          }
+        }
+      }
+    },
+    "Gelir ve giderler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Income and expenses"
           }
         }
       }
@@ -2831,12 +2891,32 @@
         }
       }
     },
+    "Plan onaylı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan confirmed"
+          }
+        }
+      }
+    },
     "Plan türü": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Plan type"
+          }
+        }
+      }
+    },
+    "Planlı ek harcama %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planned extras %@"
           }
         }
       }
@@ -4057,6 +4137,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Template name, e.g. Coffee"
+          }
+        }
+      }
+    },
+    "Şablonla çalışıyor. Ek harcama varsa gir, zarfları onayla.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running on the template. Add extras if any and confirm the envelopes."
           }
         }
       }
