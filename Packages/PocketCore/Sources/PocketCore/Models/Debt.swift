@@ -1,13 +1,29 @@
 import Foundation
 
+/// Borca yapılan tek ödeme; kart için kullanıcı elle girer ("şu kadar ödedim").
+public struct DebtPayment: Identifiable, Hashable, Codable, Sendable {
+    public var id: UUID
+    public var date: Date
+    public var amount: Money
+
+    public init(id: UUID = UUID(), date: Date = .now, amount: Money) {
+        self.id = id
+        self.date = date
+        self.amount = amount
+    }
+}
+
 /// Borç kaydı: kredi kartı, ihtiyaç kredisi, taksitli alışveriş ya da kişiye borç.
-/// Örnek: Garanti · kredi kartı · 2.000 kalan · kesim 14 · son ödeme 24.
+/// Örnek: Garanti · kredi kartı · 2.000 kalan · son ödeme 24.
+///
+/// NOT: Kredi kartında asgari hesabı yok. Kullanıcı aylık ödeme planını kendisi yazar (bütçeden o düşer),
+/// bakiyeyi "ödeme kaydet" ile elle günceller. Uygulama ekstre yerine geçmeye çalışmaz.
 public struct Debt: Identifiable, Hashable, Codable, Sendable {
     public enum Kind: String, Codable, CaseIterable, Sendable {
         case creditCard, loan, installment, personal
     }
 
-    /// Kredi kartında ay sonunda ne kadar ödeneceği.
+    /// Eski sürümden kalan alan; artık hesapta kullanılmıyor, eski dosyalar okunabilsin diye duruyor.
     public enum CardPayoff: Hashable, Codable, Sendable {
         case minimum
         case fixed(Money)
@@ -19,7 +35,7 @@ public struct Debt: Identifiable, Hashable, Codable, Sendable {
     public var kind: Kind
     /// Şu anki toplam borç; kartta dönem borcu.
     public var remaining: Money
-    /// Sadece kart: asgari oranını belirler.
+    /// Sadece kart, isteğe bağlı bilgi.
     public var limit: Money?
     /// Sadece kart: ekstre kesim günü.
     public var statementDay: Int?
@@ -27,7 +43,7 @@ public struct Debt: Identifiable, Hashable, Codable, Sendable {
     public var dueDay: Int
     /// Aylık faiz, yüzde olarak (3.75 = %3,75). Taksitte 0.
     public var monthlyRatePercent: Decimal
-    /// Kredi ve taksitte sabit taksit; kartta `cardPayoff` belirler.
+    /// Kredi ve taksitte taksit; kartta kullanıcının aylık ödeme planı (0 = plan yok, bütçeden düşmez).
     public var monthlyPayment: Money
     public var remainingInstallments: Int?
     public var cardPayoff: CardPayoff
@@ -38,6 +54,8 @@ public struct Debt: Identifiable, Hashable, Codable, Sendable {
     /// Karta bağlı sabit giderlerin aylık toplamı (Netflix, Spotify). Dosyaya yazılmaz; `Profile.debtsForBudget`
     /// her hesapta doldurur. Dönem borcu = devreden bakiye + bu.
     public var recurringCharges: Money = .zero
+    /// Elle kaydedilen ödemeler, yeniden eskiye.
+    public var payments: [DebtPayment] = []
 
     public init(
         id: UUID = UUID(),
@@ -71,36 +89,29 @@ public struct Debt: Identifiable, Hashable, Codable, Sendable {
         self.currencyCode = currencyCode
     }
 
-    /// BDDK (Ekim 2026): limit 100.000 TL ve altında dönem borcunun %20'si, üstünde %40'ı.
-    public static let minimumPaymentLimitThreshold = Money(lira: 100_000)
-
     /// Bu ay ekstrede görünecek toplam: devreden bakiye + karta bağlı giderler.
     public var statementBalance: Money { remaining + recurringCharges }
 
-    public var minimumPayment: Money {
-        guard kind == .creditCard else { return monthlyPayment }
-        let percent = (limit ?? .zero) <= Self.minimumPaymentLimitThreshold ? 20 : 40
-        return min(statementBalance.percent(percent), statementBalance)
-    }
-
-    /// Bu ay bütçeden düşecek ödeme.
+    /// Bu ay bütçeden düşecek ödeme: kullanıcının planı, borçtan fazla olamaz.
     public var plannedPayment: Money {
         switch kind {
-        case .creditCard:
-            switch cardPayoff {
-            case .minimum: return minimumPayment
-            case .fixed(let amount): return min(max(amount, minimumPayment), statementBalance)
-            case .full: return statementBalance
-            }
-        case .loan, .installment, .personal:
-            return min(monthlyPayment, remaining)
+        case .creditCard: min(monthlyPayment, statementBalance)
+        case .loan, .installment, .personal: min(monthlyPayment, remaining)
         }
+    }
+
+    public var lastPayment: DebtPayment? { payments.max { $0.date < $1.date } }
+
+    /// Elle ödeme: bakiye düşer, kayıt tutulur.
+    public mutating func recordPayment(_ amount: Money, on date: Date = .now) {
+        remaining = max(remaining - amount, .zero)
+        payments.insert(DebtPayment(date: date, amount: amount), at: 0)
     }
 
     // NOT: `recurringCharges` her hesapta yeniden türetilir; dosyaya yazılırsa bayatlar. Bu yüzden Codable elle:
     // anahtar listesinde yok, okurken sıfır kalır.
     private enum CodingKeys: String, CodingKey {
-        case id, institution, kind, remaining, limit, statementDay, dueDay, monthlyRatePercent, monthlyPayment, remainingInstallments, cardPayoff, isActive, note, currencyCode
+        case id, institution, kind, remaining, limit, statementDay, dueDay, monthlyRatePercent, monthlyPayment, remainingInstallments, cardPayoff, isActive, note, currencyCode, payments
     }
 
     public init(from decoder: Decoder) throws {
@@ -121,6 +132,7 @@ public struct Debt: Identifiable, Hashable, Codable, Sendable {
             note: try c.decodeIfPresent(String.self, forKey: .note),
             currencyCode: try c.decodeIfPresent(String.self, forKey: .currencyCode)
         )
+        payments = try c.decodeIfPresent([DebtPayment].self, forKey: .payments) ?? []
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -139,6 +151,7 @@ public struct Debt: Identifiable, Hashable, Codable, Sendable {
         try c.encode(isActive, forKey: .isActive)
         try c.encodeIfPresent(note, forKey: .note)
         try c.encodeIfPresent(currencyCode, forKey: .currencyCode)
+        try c.encode(payments, forKey: .payments)
     }
 
     /// Aylık faiz oranı 0...1 arası.

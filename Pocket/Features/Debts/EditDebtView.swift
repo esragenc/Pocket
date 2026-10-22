@@ -10,13 +10,10 @@ struct EditDebtView: View {
     @State private var institution: String
     @State private var kind: Debt.Kind
     @State private var remainingText: String
-    @State private var limitText: String
-    @State private var statementDay: Int
     @State private var dueDay: Int
     @State private var rateText: String
     @State private var paymentText: String
     @State private var installmentsText: String
-    @State private var payoffChoice: PayoffChoice
     @State private var currencyCode: String
     @State private var confirmDelete = false
     /// Faiz alanına en son bizim yazdığımız değer; kullanıcı değiştirmediyse para birimiyle birlikte güncellenir.
@@ -24,30 +21,16 @@ struct EditDebtView: View {
     /// Yeni kayıt: bu ayın ödemesi zaten yapıldıysa takvimde ödendi görünür, girilen borç düşülmez.
     @State private var alreadyPaidThisMonth = false
 
-    private enum PayoffChoice: Hashable { case minimum, fixed, full }
-
     init(debt: Debt?) {
         existing = debt
         _institution = State(initialValue: debt?.institution ?? "")
         _kind = State(initialValue: debt?.kind ?? .creditCard)
         _remainingText = State(initialValue: debt.map { $0.remaining.formattedPlain() } ?? "")
-        _limitText = State(initialValue: debt?.limit.map { $0.formattedPlain() } ?? "")
-        _statementDay = State(initialValue: debt?.statementDay ?? 14)
         _dueDay = State(initialValue: debt?.dueDay ?? 24)
         _rateText = State(initialValue: debt.map { Self.rateString($0.monthlyRatePercent) } ?? "")
         _installmentsText = State(initialValue: debt?.remainingInstallments.map(String.init) ?? "")
         _currencyCode = State(initialValue: debt?.currencyCode ?? "")
-        switch debt?.cardPayoff {
-        case .fixed(let amount):
-            _payoffChoice = State(initialValue: .fixed)
-            _paymentText = State(initialValue: amount.formattedPlain())
-        case .full:
-            _payoffChoice = State(initialValue: .full)
-            _paymentText = State(initialValue: "")
-        default:
-            _payoffChoice = State(initialValue: .minimum)
-            _paymentText = State(initialValue: debt.map { $0.monthlyPayment.isZero ? "" : $0.monthlyPayment.formattedPlain() } ?? "")
-        }
+        _paymentText = State(initialValue: debt.map { $0.monthlyPayment.isZero ? "" : $0.monthlyPayment.formattedPlain() } ?? "")
     }
 
     private var remaining: Money? { MoneyParser.parse(remainingText) }
@@ -59,7 +42,7 @@ struct EditDebtView: View {
     private var rate: Decimal { Decimal(string: rateText.replacingOccurrences(of: ",", with: "."), locale: Locale(identifier: "en_US_POSIX")) ?? 0 }
     private var canSave: Bool {
         guard !institution.trimmingCharacters(in: .whitespaces).isEmpty, (remaining?.kurus ?? 0) > 0 else { return false }
-        if kind == .creditCard { return payoffChoice != .fixed || MoneyParser.parse(paymentText) != nil }
+        if kind == .creditCard { return true }
         return MoneyParser.parse(paymentText) != nil
     }
 
@@ -79,31 +62,19 @@ struct EditDebtView: View {
                     CurrencyPicker(selection: Binding(get: { effectiveCurrency }, set: { currencyCode = $0 == appState.currencyCode ? "" : $0 }))
                     MoneyField(text: $remainingText, placeholder: "0", symbol: Currency.symbol(for: effectiveCurrency))
                         .listRowInsets(EdgeInsets(top: Spacing.s, leading: Spacing.m, bottom: Spacing.s, trailing: Spacing.m))
-                    if kind == .creditCard {
-                        if !linkedExpenses.isEmpty {
-                            LabeledContent("Karttan çekilen giderler", value: linkedExpenses.map(\.name).joined(separator: ", "))
-                                .font(Typography.caption)
-                        }
-                        LabeledContent("Kart limiti") {
-                            TextField("60.000", text: $limitText).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
-                                .onChange(of: limitText) { _, value in
-                                    let formatted = MoneyInputFormatter.format(value)
-                                    if formatted != value { limitText = formatted }
-                                }
-                        }
+                    if kind == .creditCard, !linkedExpenses.isEmpty {
+                        LabeledContent("Karttan çekilen giderler", value: linkedExpenses.map(\.name).joined(separator: ", "))
+                            .font(Typography.caption)
                     }
                 } header: {
-                    Text(kind == .creditCard ? "Devreden borç" : "Kalan borç")
+                    Text(kind == .creditCard ? "Kart borcu" : "Kalan borç")
                 } footer: {
                     if kind == .creditCard {
-                        Text("Ekstreden bu ay ödemeyeceğin ya da taksitli kısım. Karta bağlı sabit giderler ve uygulamaya girdiğin kart harcamaları bütçeden zaten düşüyor; onları buraya ekleme.")
+                        Text("Ekstredeki güncel borç. Ödeme yaptıkça Borçlar'da \"Ödeme kaydet\" ile düşürürsün; uygulama asgari hesaplamaz.")
                     }
                 }
                 Section("Günler") {
-                    if kind == .creditCard {
-                        Picker("Hesap kesim", selection: $statementDay) { ForEach(1...31, id: \.self) { Text("\($0)").tag($0) } }
-                    }
-                    Picker(kind == .creditCard ? "Son ödeme" : "Taksit günü", selection: $dueDay) { ForEach(1...31, id: \.self) { Text("\($0)").tag($0) } }
+                    Picker(kind == .creditCard ? "Son ödeme günü" : "Taksit günü", selection: $dueDay) { ForEach(1...31, id: \.self) { Text("\($0)").tag($0) } }
                 }
                 Section {
                     if kind != .installment {
@@ -112,16 +83,8 @@ struct EditDebtView: View {
                         }
                     }
                     if kind == .creditCard {
-                        Picker("Ödeme planı", selection: $payoffChoice.animation(.snappy)) {
-                            Text("Asgari").tag(PayoffChoice.minimum)
-                            Text("Sabit tutar").tag(PayoffChoice.fixed)
-                            Text("Tamamı").tag(PayoffChoice.full)
-                        }
-                        .pickerStyle(.segmented)
-                        if payoffChoice == .fixed {
-                            MoneyField(text: $paymentText, placeholder: "Aylık ödeme", symbol: Currency.symbol(for: effectiveCurrency))
-                                .listRowInsets(EdgeInsets(top: Spacing.s, leading: Spacing.m, bottom: Spacing.s, trailing: Spacing.m))
-                        }
+                        MoneyField(text: $paymentText, placeholder: "Aylık ödeme planı", symbol: Currency.symbol(for: effectiveCurrency))
+                            .listRowInsets(EdgeInsets(top: Spacing.s, leading: Spacing.m, bottom: Spacing.s, trailing: Spacing.m))
                     } else {
                         MoneyField(text: $paymentText, placeholder: "Aylık taksit", symbol: Currency.symbol(for: effectiveCurrency))
                             .listRowInsets(EdgeInsets(top: Spacing.s, leading: Spacing.m, bottom: Spacing.s, trailing: Spacing.m))
@@ -133,18 +96,18 @@ struct EditDebtView: View {
                     Text("Ödeme")
                 } footer: {
                     if kind == .creditCard {
-                        Text("Faiz, kartın para birimine göre ülke standardıyla geldi (₺ aylık %3,75; £ %2,1 ≈ %24,9 yıllık). Ekstrende farklı yazıyorsa değiştir. Asgari: limit 100.000 TL ve altında dönem borcunun %20'si, üstünde %40'ı (BDDK, Ekim 2026).")
+                        Text("Aylık ödeme planı: her ay karta ne kadar ödemeyi düşünüyorsun; bütçeden bu düşer ve borçsuz tarih buna göre hesaplanır. Boş bırakırsan bütçeyi etkilemez. Faiz, kartın para birimine göre ülke standardıyla geldi (₺ %3,75; £ %2,1 aylık); ekstrende farklıysa değiştir.")
                     } else {
                         Text("Aylık faiz: borç bir ay beklediğinde yüzde kaç büyüyor. Yıllık (APR) biliyorsan 12'ye böl.")
                     }
                 }
-                if existing == nil {
+                if existing == nil, kind != .creditCard {
                     Section {
-                        Toggle("Bu ayın ödemesi yapıldı", isOn: $alreadyPaidThisMonth)
+                        Toggle("Bu ayın taksiti ödendi", isOn: $alreadyPaidThisMonth)
                     } footer: {
-                        Text("Girdiğin kalan borç ödeme sonrası tutarsa aç; takvimde ödendi görünür, borç tekrar düşmez.")
+                        Text("Girdiğin kalan borç bu ayın taksiti sonrası tutarsa aç; takvimde ödendi görünür, borç tekrar düşmez.")
                     }
-                } else {
+                } else if existing != nil {
                     Section { Button("Sil", role: .destructive) { confirmDelete = true } }
                 }
             }
@@ -183,29 +146,22 @@ struct EditDebtView: View {
     private func save() {
         guard let remaining else { return }
         let payment = MoneyParser.parse(paymentText) ?? .zero
-        let payoff: Debt.CardPayoff = switch payoffChoice {
-        case .minimum: .minimum
-        case .fixed: .fixed(payment)
-        case .full: .full
-        }
-        let debt = Debt(
+        var debt = Debt(
             id: existing?.id ?? UUID(),
             institution: institution.trimmingCharacters(in: .whitespaces),
             kind: kind,
             remaining: remaining,
-            limit: kind == .creditCard ? MoneyParser.parse(limitText) : nil,
-            statementDay: kind == .creditCard ? statementDay : nil,
             dueDay: dueDay,
             monthlyRatePercent: kind == .installment ? 0 : rate,
-            monthlyPayment: kind == .creditCard ? .zero : payment,
+            monthlyPayment: payment,
             remainingInstallments: kind == .creditCard ? nil : Int(installmentsText),
-            cardPayoff: payoff,
             isActive: existing?.isActive ?? true,
             currencyCode: currencyCode.isEmpty ? nil : currencyCode
         )
+        debt.payments = existing?.payments ?? []
         Task {
             await appState.upsert(debt: debt)
-            if existing == nil, alreadyPaidThisMonth { await appState.markCurrentPaymentAlreadyPaid(for: debt.id) }
+            if existing == nil, kind != .creditCard, alreadyPaidThisMonth { await appState.markCurrentPaymentAlreadyPaid(for: debt.id) }
             dismiss()
         }
     }

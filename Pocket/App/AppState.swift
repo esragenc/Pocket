@@ -569,6 +569,15 @@ final class AppState {
         await rescheduleNotifications()
     }
 
+    /// Kart ödemesi elle: bakiye düşer, kayıt tutulur.
+    func recordPayment(debtID: Debt.ID, amount: Money, on date: Date = .now) async {
+        await mutateProfile { profile in
+            guard let index = profile.debts.firstIndex(where: { $0.id == debtID }) else { return }
+            profile.debts[index].recordPayment(amount, on: date)
+        }
+        saveCount += 1
+    }
+
     /// Yeni borçta "bu ayın ödemesini zaten yaptım": takvimde ödendi görünür, borç düşülmez.
     func markCurrentPaymentAlreadyPaid(for debtID: Debt.ID) async {
         guard var month else { return }

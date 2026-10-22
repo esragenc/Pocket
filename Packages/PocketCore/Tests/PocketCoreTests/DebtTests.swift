@@ -12,17 +12,19 @@ final class DebtTests: XCTestCase {
         calendar.date(from: DateComponents(year: year, month: month, day: day, hour: 12))!
     }
 
-    func testCardMinimumFollowsLimitThreshold() {
-        let small = Debt(institution: "Garanti", kind: .creditCard, remaining: Money(lira: 2_000), limit: Money(lira: 60_000), statementDay: 14, dueDay: 24, monthlyRatePercent: 3.75)
-        XCTAssertEqual(small.minimumPayment, Money(lira: 400), "%20")
-        let big = Debt(institution: "Akbank", kind: .creditCard, remaining: Money(lira: 10_000), limit: Money(lira: 150_000), dueDay: 5, monthlyRatePercent: 4.25)
-        XCTAssertEqual(big.minimumPayment, Money(lira: 4_000), "%40")
-        XCTAssertEqual(small.plannedPayment, Money(lira: 400))
-        var fixed = small
-        fixed.cardPayoff = .fixed(Money(lira: 100))
-        XCTAssertEqual(fixed.plannedPayment, Money(lira: 400), "Sabit tutar asgarinin altına inemez")
-        fixed.cardPayoff = .full
-        XCTAssertEqual(fixed.plannedPayment, Money(lira: 2_000))
+    func testCardPlannedPaymentIsTheUserPlan() {
+        var card = Debt(institution: "Garanti", kind: .creditCard, remaining: Money(lira: 2_000), dueDay: 24, monthlyRatePercent: 3.75)
+        XCTAssertEqual(card.plannedPayment, .zero, "Plan yoksa bütçeden düşmez")
+        card.monthlyPayment = Money(lira: 500)
+        XCTAssertEqual(card.plannedPayment, Money(lira: 500))
+        card.monthlyPayment = Money(lira: 5_000)
+        XCTAssertEqual(card.plannedPayment, Money(lira: 2_000), "Borçtan fazlası düşmez")
+        card.recordPayment(Money(lira: 300), on: Date(timeIntervalSince1970: 1_000))
+        XCTAssertEqual(card.remaining, Money(lira: 1_700))
+        XCTAssertEqual(card.lastPayment?.amount, Money(lira: 300))
+        card.recordPayment(Money(lira: 9_999))
+        XCTAssertEqual(card.remaining, .zero, "Fazla ödeme eksiye düşürmez")
+        XCTAssertEqual(card.payments.count, 2)
     }
 
     func testProjectionMatchesRoadmapCalculator() {
@@ -35,12 +37,15 @@ final class DebtTests: XCTestCase {
         XCTAssertFalse(projection.neverEnds)
     }
 
-    func testMinimumOnlyCardEventuallyEnds() {
-        let card = Debt(institution: "Garanti", kind: .creditCard, remaining: Money(lira: 2_000), limit: Money(lira: 60_000), dueDay: 24, monthlyRatePercent: 3.75)
+    func testSmallCardPlanTakesYears() {
+        // 2.000 borç, %3,75, ayda 100: yaklaşık 38 ay.
+        let card = Debt(institution: "Garanti", kind: .creditCard, remaining: Money(lira: 2_000), dueDay: 24, monthlyRatePercent: 3.75, monthlyPayment: Money(lira: 100))
         let projection = DebtSimulator.project(card, from: date(2026, 10, 9), calendar: calendar)
         XCTAssertFalse(projection.neverEnds)
-        XCTAssertGreaterThan(projection.months, 24, "Sadece asgari ile yıllar sürer")
+        XCTAssertGreaterThan(projection.months, 24, "Küçük planla yıllar sürer")
         XCTAssertLessThan(projection.months, 120)
+        let noPlan = Debt(institution: "Garanti", kind: .creditCard, remaining: Money(lira: 2_000), dueDay: 24, monthlyRatePercent: 3.75)
+        XCTAssertTrue(DebtSimulator.project(noPlan, calendar: calendar).neverEnds, "Plan yoksa bitiş tarihi yok")
     }
 
     func testPaymentBelowInterestNeverEnds() {
@@ -57,7 +62,7 @@ final class DebtTests: XCTestCase {
     }
 
     func testExtraPaymentSavingsAndStrategies() {
-        let card = Debt(institution: "Garanti", kind: .creditCard, remaining: Money(lira: 20_000), limit: Money(lira: 60_000), dueDay: 24, monthlyRatePercent: 3.75, cardPayoff: .fixed(Money(lira: 2_500)))
+        let card = Debt(institution: "Garanti", kind: .creditCard, remaining: Money(lira: 20_000), dueDay: 24, monthlyRatePercent: 3.75, monthlyPayment: Money(lira: 2_500))
         let savings = DebtSimulator.savings(for: card, extraMonthly: Money(lira: 1_000), from: date(2026, 10, 9), calendar: calendar)
         XCTAssertNotNil(savings)
         XCTAssertGreaterThan(savings?.monthsSaved ?? 0, 0)
@@ -67,7 +72,7 @@ final class DebtTests: XCTestCase {
         let loan = Debt(institution: "Kredi", kind: .loan, remaining: Money(lira: 50_000), dueDay: 1, monthlyRatePercent: 2.9, monthlyPayment: Money(lira: 3_000))
         XCTAssertEqual(DebtPlanner.order([cheap, loan, card], by: .avalanche).map(\.institution), ["Garanti", "Kredi", "Anne"])
         XCTAssertEqual(DebtPlanner.order([cheap, loan, card], by: .snowball).map(\.institution), ["Anne", "Garanti", "Kredi"])
-        XCTAssertEqual(DebtPlanner.monthlyPayments([cheap, loan, card]), Money(lira: 7_500), "Kartta sabit 2.500 asgari 4.000'in altında kalamaz")
+        XCTAssertEqual(DebtPlanner.monthlyPayments([cheap, loan, card]), Money(lira: 6_000), "500 + 3.000 + kart planı 2.500")
         XCTAssertNotNil(DebtSimulator.debtFreeDate(for: [cheap, loan, card], from: date(2026, 10, 9), calendar: calendar))
     }
 
@@ -80,20 +85,23 @@ final class DebtTests: XCTestCase {
         XCTAssertEqual(advice.first?.kind, .shortfall(gap: Money(lira: 2_000)))
     }
 
-    func testDebtPaymentsAppearInSchedule() {
+    func testInstallmentDebtsAppearInScheduleButCardsDoNot() {
         let cycle = SalaryCycle(salaryDay: 1, calendar: calendar).cycle(containing: date(2026, 10, 9))
         let rent = FixedExpense(name: "Kira", amount: Money(lira: 25_000), dueDay: 5)
-        let card = Debt(institution: "Garanti", kind: .creditCard, remaining: Money(lira: 2_000), limit: Money(lira: 60_000), statementDay: 14, dueDay: 24, monthlyRatePercent: 3.75)
-        let payments = PaymentSchedule.payments(for: [rent], debts: [card], in: cycle, paidIDs: [card.id], calendar: calendar)
-        XCTAssertEqual(payments.map(\.title), ["Kira", "Garanti"])
-        XCTAssertEqual(payments[1].amount, Money(lira: 400))
+        let card = Debt(institution: "Garanti", kind: .creditCard, remaining: Money(lira: 2_000), dueDay: 24, monthlyRatePercent: 3.75, monthlyPayment: Money(lira: 400))
+        let phone = Debt(institution: "Telefon", kind: .installment, remaining: Money(lira: 6_000), dueDay: 9, monthlyPayment: Money(lira: 1_000), remainingInstallments: 6)
+        let payments = PaymentSchedule.payments(for: [rent], debts: [card, phone], in: cycle, paidIDs: [phone.id], calendar: calendar)
+        XCTAssertEqual(payments.map(\.title), ["Kira", "Telefon"], "Kart takvime girmez; Borçlar'da elle ödenir")
+        XCTAssertEqual(payments[1].amount, Money(lira: 1_000))
         XCTAssertTrue(payments[1].isDebt)
         XCTAssertTrue(payments[1].isPaid)
     }
 
     func testProfileWithDebtsRoundTrips() throws {
         var profile = Profile(salaryDay: 1, monthlyIncome: Money(lira: 60_000))
-        profile.debts = [Debt(institution: "Garanti", kind: .creditCard, remaining: Money(lira: 2_000), limit: Money(lira: 60_000), statementDay: 14, dueDay: 24, monthlyRatePercent: 3.75, cardPayoff: .fixed(Money(lira: 1_000)))]
+        var card = Debt(institution: "Garanti", kind: .creditCard, remaining: Money(lira: 2_000), dueDay: 24, monthlyRatePercent: 3.75, monthlyPayment: Money(lira: 1_000))
+        card.recordPayment(Money(lira: 100), on: Date(timeIntervalSince1970: 1_700_000_000))
+        profile.debts = [card]
         profile.payoffStrategy = .snowball
         let decoded = try JSONDecoder().decode(Profile.self, from: JSONEncoder().encode(profile))
         XCTAssertEqual(decoded, profile)

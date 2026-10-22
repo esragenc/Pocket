@@ -389,14 +389,12 @@ struct HomeView: View {
         let currency = appState.currencyCode
         switch item.kind {
         case .shortfall(let gap):
-            return String(localized: "Gelir, sabit giderleri ve borç ödemelerini karşılamıyor. Açık: \(gap.formatted(currencyCode: currency)). Kartlara sadece asgari öde, abonelikleri gözden geçir.")
+            return String(localized: "Gelir, sabit giderleri ve borç ödemelerini karşılamıyor. Açık: \(gap.formatted(currencyCode: currency)). Borç ödeme planlarını küçült, abonelikleri gözden geçir.")
         case .subscriptions(let yearly):
             return String(localized: "Abonelikler yılda \(yearly.formatted(currencyCode: currency)). İptal edilebilecek var mı?")
         case .payDebtBeforeSaving(let institution, let rate):
             let rateText = rate.formatted(.number)
             return String(localized: "\(institution) borcunun faizi aylık %\(rateText). Birikimi %5 tampona indirip farkı bu borca vermek daha kârlı.")
-        case .minimumOnlyCard(let institution):
-            return String(localized: "\(institution) kartına sadece asgari ödüyorsun; borç ay ay büyür. Mümkünse sabit bir tutar belirle.")
         }
     }
 }

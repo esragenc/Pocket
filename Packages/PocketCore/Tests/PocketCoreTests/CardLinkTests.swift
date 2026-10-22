@@ -3,7 +3,7 @@ import XCTest
 
 final class CardLinkTests: XCTestCase {
     private var card: Debt {
-        Debt(id: UUID(uuidString: "11111111-1111-1111-1111-111111111111")!, institution: "Garanti", kind: .creditCard, remaining: Money(lira: 1_000), limit: Money(lira: 50_000), statementDay: 14, dueDay: 24, monthlyRatePercent: 3.75)
+        Debt(id: UUID(uuidString: "11111111-1111-1111-1111-111111111111")!, institution: "Garanti", kind: .creditCard, remaining: Money(lira: 1_000), dueDay: 24, monthlyRatePercent: 3.75, monthlyPayment: Money(lira: 200))
     }
 
     func testPaidThenUnpaidRestoresExactly() {
@@ -45,23 +45,23 @@ final class CardLinkTests: XCTestCase {
         let budgetCard = profile.debtsForBudget[0]
         XCTAssertEqual(budgetCard.recurringCharges, Money(lira: 10))
         XCTAssertEqual(budgetCard.statementBalance, Money(lira: 1_010))
-        XCTAssertEqual(budgetCard.plannedPayment, Money(lira: 202), "Asgari dönem borcunun %20'si")
-        XCTAssertEqual(profile.debtPaymentsTotal, Money(lira: 202))
-        // Tamamını ödeyen kartta Netflix o ay kart ödemesiyle çıkar.
-        profile.debts[0].cardPayoff = .full
+        XCTAssertEqual(budgetCard.plannedPayment, Money(lira: 200), "Kullanıcının planı")
+        XCTAssertEqual(profile.debtPaymentsTotal, Money(lira: 200))
+        // Plan dönem borcunu aşarsa dönem borcu kadar düşer.
+        profile.debts[0].monthlyPayment = Money(lira: 5_000)
         XCTAssertEqual(profile.debtsForBudget[0].plannedPayment, Money(lira: 1_010))
-        // Takvimde Netflix ayrı satır değildir.
+        // Takvimde ne Netflix ne kart ayrı satır değildir; kart Borçlar'da elle ödenir.
         let cycle = SalaryCycle(salaryDay: 1).cycle(containing: .now)
         let payments = PaymentSchedule.payments(for: profile.unlinkedFixedExpenses, debts: profile.debtsForBudget, in: cycle, paidIDs: [])
-        XCTAssertEqual(payments.map(\.title).sorted(), ["Garanti", "Kira"])
+        XCTAssertEqual(payments.map(\.title), ["Kira"])
     }
 
     func testPayingCardWithChargesRollsUnpaidChargesIntoBalance() {
-        var debt = card   // 1.000 devreden, 10 Netflix → ekstre 1.010, asgari 202
+        var debt = card   // 1.000 devreden, 10 Netflix → ekstre 1.010, plan 200
         debt.recurringCharges = Money(lira: 10)
         var month = MonthData(cycleID: "2026-10")
         DebtPaymentLedger.markPaid(&debt, payment: debt.plannedPayment, charges: debt.recurringCharges, in: &month)
-        XCTAssertEqual(debt.remaining, Money(lira: 808), "1.000 + 10 − 202")
+        XCTAssertEqual(debt.remaining, Money(lira: 810), "1.000 + 10 − 200")
         DebtPaymentLedger.markUnpaid(&debt, in: &month)
         XCTAssertEqual(debt.remaining, Money(lira: 1_000))
     }

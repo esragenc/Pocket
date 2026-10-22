@@ -14,7 +14,7 @@ final class ReportTests: XCTestCase {
 
     func testReportSummarisesEnvelopesCategoriesAndComparison() throws {
         var profile = Profile(salaryDay: 1, monthlyIncome: Money(lira: 60_000), fixedExpensesTotal: Money(lira: 25_000))
-        profile.debts = [Debt(institution: "Garanti", kind: .creditCard, remaining: Money(lira: 2_000), limit: Money(lira: 60_000), dueDay: 24, monthlyRatePercent: 3.75)]
+        profile.debts = [Debt(institution: "Garanti", kind: .creditCard, remaining: Money(lira: 2_000), dueDay: 24, monthlyRatePercent: 3.75, monthlyPayment: Money(lira: 400))]
         let categories = SpendingCategory.defaults
         let cycle = SalaryCycle(salaryDay: 1, calendar: calendar).cycle(containing: date(10, 9))
         let market = categories[0].id, coffee = categories[2].id
@@ -32,7 +32,7 @@ final class ReportTests: XCTestCase {
 
         let report = ReportBuilder.build(cycle: cycle, profile: profile, month: month, categories: categories, previousMonth: previous, debtAtStart: month.debtAtStart, calendar: calendar, now: date(11, 1))
 
-        // Harcanabilir: 60.000 − 25.000 − 400 (asgari) = 34.600; − 1.000 hediye = 33.600; − %15 birikim (5.040) = 28.560
+        // Harcanabilir: 60.000 − 25.000 − 400 (kart planı) = 34.600; − 1.000 hediye = 33.600; − %15 birikim (5.040) = 28.560
         XCTAssertEqual(report.available, Money(lira: 28_560))
         XCTAssertEqual(report.spent, Money(lira: 3_160))
         XCTAssertEqual(report.carryOver, Money(lira: 25_400))
@@ -45,7 +45,7 @@ final class ReportTests: XCTestCase {
         XCTAssertEqual(report.changeFromPrevious, Money(lira: -1_840))
         XCTAssertEqual(report.debtAtStart, Money(lira: 2_400))
         XCTAssertEqual(report.debtAtEnd, Money(lira: 2_000))
-        XCTAssertEqual(report.totalPayments, 1)
+        XCTAssertEqual(report.totalPayments, 0, "Kart takvimde değil; sabit gider kalemi de yok")
         XCTAssertEqual(report.paidPayments, 0)
 
         var closed = month

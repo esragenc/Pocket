@@ -121,7 +121,6 @@ public struct BudgetAdvice: Identifiable, Hashable, Sendable {
         case shortfall(gap: Money)
         case subscriptions(yearly: Money)
         case payDebtBeforeSaving(institution: String, monthlyRatePercent: Decimal)
-        case minimumOnlyCard(institution: String)
     }
     public var id: String
     public var level: Level
@@ -147,9 +146,6 @@ extension BudgetEngine {
         } ?? 0
         if let debt = expensiveDebt, savingsPercent > 10 {
             result.append(BudgetAdvice(id: "avalanche", level: .warning, kind: .payDebtBeforeSaving(institution: debt.institution, monthlyRatePercent: debt.monthlyRatePercent)))
-        }
-        if let card = profile.activeDebts.first(where: { $0.kind == .creditCard && $0.cardPayoff == .minimum }) {
-            result.append(BudgetAdvice(id: "minimum", level: .info, kind: .minimumOnlyCard(institution: card.institution)))
         }
         return result
     }

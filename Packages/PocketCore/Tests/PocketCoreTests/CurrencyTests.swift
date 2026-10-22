@@ -36,11 +36,11 @@ final class CurrencyTests: XCTestCase {
             FixedExpense(name: "Rent", amount: Money(lira: 1_200), dueDay: 1),
             FixedExpense(name: "Türk telefon", amount: Money(lira: 500), dueDay: 5, isSubscription: true, currencyCode: "TRY")
         ]
-        profile.debts = [Debt(institution: "Garanti", kind: .creditCard, remaining: Money(lira: 20_000), limit: Money(lira: 60_000), dueDay: 24, monthlyRatePercent: 3.75, currencyCode: "TRY")]
+        profile.debts = [Debt(institution: "Garanti", kind: .creditCard, remaining: Money(lira: 20_000), dueDay: 24, monthlyRatePercent: 3.75, monthlyPayment: Money(lira: 4_000), currencyCode: "TRY")]
 
         XCTAssertEqual(profile.monthlyIncome, Money(lira: 3_200), "3.000 + 10.000/50")
         XCTAssertEqual(profile.fixedExpensesTotal, Money(lira: 1_210), "1.200 + 500/50")
-        XCTAssertEqual(profile.debtPaymentsTotal, Money(lira: 80), "Asgari 4.000 ₺ / 50")
+        XCTAssertEqual(profile.debtPaymentsTotal, Money(lira: 80), "Plan 4.000 ₺ / 50")
         XCTAssertEqual(profile.availableForSpending, Money(lira: 1_910))
         XCTAssertEqual(profile.totalDebtInBase, Money(lira: 400))
         XCTAssertEqual(profile.subscriptionsYearlyTotal, Money(lira: 120))

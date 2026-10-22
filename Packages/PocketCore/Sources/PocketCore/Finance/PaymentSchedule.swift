@@ -76,7 +76,8 @@ public struct PaymentDue: Identifiable, Hashable, Sendable {
     }
 }
 
-/// Sabit giderleri döngünün takvimine yerleştirir.
+/// Sabit giderleri ve taksitli borçları döngünün takvimine yerleştirir. Kredi kartları takvime girmez;
+/// kart ödemesi Borçlar sekmesinde elle kaydedilir.
 public enum PaymentSchedule {
     /// Döngüdeki ödemeler, vade sırasıyla. Yıllık giderler sadece kendi ayında görünür.
     public static func payments(for expenses: [FixedExpense], debts: [Debt] = [], in cycle: Cycle, paidIDs: Set<UUID>, calendar: Calendar = .current) -> [PaymentDue] {
@@ -88,7 +89,7 @@ public enum PaymentSchedule {
                 return PaymentDue(expense: expense, dueDate: dueDate, isPaid: paidIDs.contains(expense.id))
             }
         let debtPayments = debts
-            .filter { $0.isActive && !$0.statementBalance.isZero }
+            .filter { $0.isActive && $0.kind != .creditCard && !$0.remaining.isZero }
             .compactMap { debt -> PaymentDue? in
                 guard let dueDate = dueDate(day: debt.dueDay, onlyMonth: nil, in: cycle, calendar: calendar) else { return nil }
                 return PaymentDue(debt: debt, dueDate: dueDate, isPaid: paidIDs.contains(debt.id))

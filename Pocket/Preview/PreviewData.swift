@@ -17,7 +17,7 @@ enum PreviewData {
             FixedExpense(name: "Spotify", amount: Money(lira: 100), dueDay: 20, isSubscription: true)
         ],
         debts: [
-            Debt(institution: "Garanti", kind: .creditCard, remaining: Money(lira: 2_000), limit: Money(lira: 60_000), statementDay: 14, dueDay: 24, monthlyRatePercent: 3.75, cardPayoff: .fixed(Money(lira: 1_000))),
+            Debt(institution: "Garanti", kind: .creditCard, remaining: Money(lira: 2_000), dueDay: 24, monthlyRatePercent: 3.75, monthlyPayment: Money(lira: 1_000)),
             Debt(institution: "Telefon", kind: .installment, remaining: Money(lira: 6_000), dueDay: 9, monthlyPayment: Money(lira: 1_000), remainingInstallments: 6)
         ]
     )

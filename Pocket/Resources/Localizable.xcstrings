@@ -671,6 +671,16 @@
         }
       }
     },
+    "Aylık plan gir, bütçeden düşsün.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set a monthly plan so the budget deducts it."
+          }
+        }
+      }
+    },
     "Aylık sabit giderler ve borç ödemeleri": {
       "localizations": {
         "en": {
@@ -701,12 +711,42 @@
         }
       }
     },
+    "Aylık ödeme planı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly payment plan"
+          }
+        }
+      }
+    },
+    "Aylık ödeme planı: her ay karta ne kadar ödemeyi düşünüyorsun; bütçeden bu düşer ve borçsuz tarih buna göre hesaplanır. Boş bırakırsan bütçeyi etkilemez. Faiz, kartın para birimine göre ülke standardıyla geldi (₺ %3,75; £ %2,1 aylık); ekstrende farklıysa değiştir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly plan: what you intend to pay the card each month; the budget deducts it and the debt-free date follows it. Leave empty and it won't affect the budget. The rate defaults to the standard for the card's currency (₺ 3.75%; £ 2.1% monthly); change it if your statement differs."
+          }
+        }
+      }
+    },
     "Ayın günü": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Day of month"
+          }
+        }
+      }
+    },
+    "Bakiye bu kadar düşer. Kart ekstrendeki borçla uyuşmazsa borcu düzenleyip elle yazabilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The balance drops by this amount. If it doesn't match your statement, edit the debt and type the balance."
           }
         }
       }
@@ -1081,6 +1121,16 @@
         }
       }
     },
+    "Bu ayın taksiti ödendi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This month's installment is paid"
+          }
+        }
+      }
+    },
     "Bu ayın ödemesi yapıldı": {
       "localizations": {
         "en": {
@@ -1441,6 +1491,16 @@
         }
       }
     },
+    "Ekstredeki güncel borç. Ödeme yaptıkça Borçlar'da \"Ödeme kaydet\" ile düşürürsün; uygulama asgari hesaplamaz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The current balance on your statement. Reduce it with \"Record payment\" in Debts as you pay; the app doesn't compute a minimum."
+          }
+        }
+      }
+    },
     "Ekstreden bu ay ödemeyeceğin ya da taksitli kısım. Karta bağlı sabit giderler ve uygulamaya girdiğin kart harcamaları bütçeden zaten düşüyor; onları buraya ekleme.": {
       "localizations": {
         "en": {
@@ -1611,6 +1671,16 @@
         }
       }
     },
+    "Gelir, sabit giderleri ve borç ödemelerini karşılamıyor. Açık: %@. Borç ödeme planlarını küçült, abonelikleri gözden geçir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Income doesn't cover fixed expenses and debt payments. Gap: %@. Reduce debt payment plans and review subscriptions."
+          }
+        }
+      }
+    },
     "Gelir, sabit giderleri ve borç ödemelerini karşılamıyor. Açık: %@. Kartlara sadece asgari öde, abonelikleri gözden geçir.": {
       "localizations": {
         "en": {
@@ -1677,6 +1747,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Past months"
+          }
+        }
+      }
+    },
+    "Girdiğin kalan borç bu ayın taksiti sonrası tutarsa aç; takvimde ödendi görünür, borç tekrar düşmez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on if the balance you entered is after this month's installment; the calendar shows it paid and nothing is deducted again."
           }
         }
       }
@@ -2111,6 +2191,16 @@
         }
       }
     },
+    "Kart borcu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Card balance"
+          }
+        }
+      }
+    },
     "Kart limiti": {
       "localizations": {
         "en": {
@@ -2537,6 +2627,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cash never goes negative."
+          }
+        }
+      }
+    },
+    "Ne kadar ödedin?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much did you pay?"
           }
         }
       }
@@ -2981,6 +3081,26 @@
         }
       }
     },
+    "Son ödeme %@ · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last payment %1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "Son ödeme günü": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payment due day"
+          }
+        }
+      }
+    },
     "Sonra": {
       "localizations": {
         "en": {
@@ -3107,6 +3227,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "All on me"
+          }
+        }
+      }
+    },
+    "Tarih": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date"
           }
         }
       }
@@ -3737,6 +3867,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Payment"
+          }
+        }
+      }
+    },
+    "Ödeme kaydet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record payment"
           }
         }
       }

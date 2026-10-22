@@ -5,6 +5,7 @@ import PocketCore
 struct DebtsView: View {
     @Environment(AppState.self) private var appState
     @State private var editing: Debt?
+    @State private var paying: Debt?
     @State private var isAdding = false
     @State private var extraPayment: Double = 0
 
@@ -35,6 +36,7 @@ struct DebtsView: View {
             }
             .sheet(isPresented: $isAdding) { EditDebtView(debt: nil) }
             .sheet(item: $editing) { EditDebtView(debt: $0) }
+            .sheet(item: $paying) { RecordPaymentView(debt: $0) }
         }
     }
 
@@ -127,7 +129,8 @@ struct DebtsView: View {
                     currencyCode: debt.currencyCode ?? currency,
                     baseEquivalent: debt.currencyCode == nil ? nil : appState.converter.toBase(debt.remaining, from: debt.currencyCode),
                     linkedExpenses: appState.profile?.fixedExpenses(chargedTo: debt.id) ?? [],
-                    cardExpensesThisCycle: debt.kind == .creditCard ? appState.cardExpensesThisCycle(for: debt.id) : .zero
+                    cardExpensesThisCycle: debt.kind == .creditCard ? appState.cardExpensesThisCycle(for: debt.id) : .zero,
+                    onRecordPayment: debt.kind == .creditCard ? { paying = debt } : nil
                 )
                 .onTapGesture { editing = debt }
             }
@@ -143,6 +146,8 @@ struct DebtCard: View {
     var baseEquivalent: Money? = nil
     var linkedExpenses: [FixedExpense] = []
     var cardExpensesThisCycle: Money = .zero
+    /// Kartlarda: "Ödeme kaydet" düğmesi. nil ise düğme yok (taksitli borçlar takvimden ödenir).
+    var onRecordPayment: (() -> Void)? = nil
 
     private var projection: DebtProjection { DebtSimulator.project(debt) }
     @Environment(AppState.self) private var appState
@@ -189,8 +194,8 @@ struct DebtCard: View {
                 }
             }
             HStack(spacing: Spacing.s) {
-                StatTile(title: "Aylık", value: debt.plannedPayment.formatted(currencyCode: currencyCode))
-                StatTile(title: "Vade", value: debt.kind == .creditCard && debt.statementDay != nil ? "\(debt.statementDay ?? 0) → \(debt.dueDay)" : "\(debt.dueDay)")
+                StatTile(title: debt.kind == .creditCard ? "Plan" : "Aylık", value: debt.plannedPayment.isZero ? "—" : debt.plannedPayment.formatted(currencyCode: currencyCode))
+                StatTile(title: "Vade", value: "\(debt.dueDay)")
                 StatTile(
                     title: "Bitiş",
                     value: projection.neverEnds ? "∞" : (projection.payoffDate?.formatted(.dateTime.month(.abbreviated).year(.twoDigits)) ?? "—"),
@@ -209,8 +214,20 @@ struct DebtCard: View {
                 Text("Bu ay kartla harcanan \(cardExpensesThisCycle.formatted(currencyCode: appStateBase)); bütçeden düştü, ekstrede göreceksin.")
                     .font(Typography.caption).foregroundStyle(Theme.textSecondary)
             }
-            if debt.kind == .creditCard, debt.cardPayoff == .minimum, !debt.remaining.isZero {
-                Text("Sadece asgari: borç her ay büyür.").font(Typography.caption).foregroundStyle(Theme.warning)
+            if let onRecordPayment {
+                HStack {
+                    if let last = debt.lastPayment {
+                        Text("Son ödeme \(last.date.formatted(.dateTime.day().month(.abbreviated))) · \(last.amount.formatted(currencyCode: currencyCode))")
+                            .font(Typography.caption).foregroundStyle(Theme.textSecondary)
+                    } else if debt.plannedPayment.isZero, !debt.remaining.isZero {
+                        Text("Aylık plan gir, bütçeden düşsün.").font(Typography.caption).foregroundStyle(Theme.warning)
+                    }
+                    Spacer()
+                    Button(action: onRecordPayment) {
+                        Label("Ödeme kaydet", systemImage: "checkmark.circle")
+                    }
+                    .buttonStyle(.bordered).tint(Theme.accent).font(Typography.caption.weight(.semibold))
+                }
             }
         }
         .padding(Spacing.l)
