@@ -10,6 +10,10 @@ public struct MonthData: Hashable, Codable, Sendable {
     /// Borç "ödendi" denince kalan borçtan ne düşüldü (anahtar: borç id). Geri alınınca aynı tutar geri eklenir;
     /// böylece asgari tutar küçülse de borç erimez.
     public var paidDebtDeltas: [String: Money]
+    /// Takvimden "ödendi" denince oluşan ödeme kaydının kimliği (anahtar: borç id); geri alınca silinir.
+    public var paidDebtPaymentIDs: [String: String]
+    /// Döngü açılırken her borcun bakiyesi (anahtar: borç id); "ay başından beri ne kadar eridi" için.
+    public var debtBalancesAtStart: [String: Money]
     /// Bu döngünün zarf planı. Yoksa profildeki şablon onaysız kullanılır.
     public var plan: SpendingPlan?
     /// Ortak bakiyeden "ödendi" ile kapatılan kısım; kalan bakiye = toplam etki − bu.
@@ -19,12 +23,14 @@ public struct MonthData: Hashable, Codable, Sendable {
     /// Döngü kapanınca üretilen rapor; geçmiş aylar için saklanır.
     public var report: MonthlyReport?
 
-    public init(schemaVersion: Int = 1, cycleID: String, expenses: [Expense] = [], paidFixedExpenseIDs: Set<FixedExpense.ID> = [], paidDebtDeltas: [String: Money] = [:], plan: SpendingPlan? = nil, settledBalance: Money = .zero, debtAtStart: Money? = nil, report: MonthlyReport? = nil) {
+    public init(schemaVersion: Int = 1, cycleID: String, expenses: [Expense] = [], paidFixedExpenseIDs: Set<FixedExpense.ID> = [], paidDebtDeltas: [String: Money] = [:], paidDebtPaymentIDs: [String: String] = [:], debtBalancesAtStart: [String: Money] = [:], plan: SpendingPlan? = nil, settledBalance: Money = .zero, debtAtStart: Money? = nil, report: MonthlyReport? = nil) {
         self.schemaVersion = schemaVersion
         self.cycleID = cycleID
         self.expenses = expenses
         self.paidFixedExpenseIDs = paidFixedExpenseIDs
         self.paidDebtDeltas = paidDebtDeltas
+        self.paidDebtPaymentIDs = paidDebtPaymentIDs
+        self.debtBalancesAtStart = debtBalancesAtStart
         self.plan = plan
         self.settledBalance = settledBalance
         self.debtAtStart = debtAtStart
@@ -32,7 +38,7 @@ public struct MonthData: Hashable, Codable, Sendable {
     }
 
     // NOT: Yeni alan eski dosyada yoksa `decodeIfPresent` ile boş kabul edilir; dosya formatı geriye uyumlu kalır.
-    private enum CodingKeys: String, CodingKey { case schemaVersion, cycleID, expenses, paidFixedExpenseIDs, paidDebtDeltas, plan, settledBalance, debtAtStart, report }
+    private enum CodingKeys: String, CodingKey { case schemaVersion, cycleID, expenses, paidFixedExpenseIDs, paidDebtDeltas, paidDebtPaymentIDs, debtBalancesAtStart, plan, settledBalance, debtAtStart, report }
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -42,6 +48,8 @@ public struct MonthData: Hashable, Codable, Sendable {
             expenses: try container.decodeIfPresent([Expense].self, forKey: .expenses) ?? [],
             paidFixedExpenseIDs: try container.decodeIfPresent(Set<FixedExpense.ID>.self, forKey: .paidFixedExpenseIDs) ?? [],
             paidDebtDeltas: try container.decodeIfPresent([String: Money].self, forKey: .paidDebtDeltas) ?? [:],
+            paidDebtPaymentIDs: try container.decodeIfPresent([String: String].self, forKey: .paidDebtPaymentIDs) ?? [:],
+            debtBalancesAtStart: try container.decodeIfPresent([String: Money].self, forKey: .debtBalancesAtStart) ?? [:],
             plan: try container.decodeIfPresent(SpendingPlan.self, forKey: .plan),
             settledBalance: try container.decodeIfPresent(Money.self, forKey: .settledBalance) ?? .zero,
             debtAtStart: try container.decodeIfPresent(Money.self, forKey: .debtAtStart),

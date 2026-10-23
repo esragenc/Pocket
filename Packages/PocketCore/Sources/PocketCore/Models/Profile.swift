@@ -99,10 +99,16 @@ public struct Profile: Hashable, Codable, Sendable {
     ///
     /// NOT: Profile bir struct; kopyalayıp filtrelemek ucuz ve orijinali değiştirmez.
     /// Tüm hesap property'leri değişmeden kalır, sadece girdi daralır.
-    public func active(in cycleID: String) -> Profile {
+    public func active(in cycleID: String, calendar: Calendar = .current) -> Profile {
         var copy = self
         copy.incomes = incomes.filter { $0.period.contains(cycleID) }
         copy.fixedExpenses = fixedExpenses.filter { $0.period.contains(cycleID) }
+        let salary = SalaryCycle(salaryDay: salaryDay, calendar: calendar)
+        copy.debts = debts.map { debt in
+            var copy = debt
+            copy.paidThisCycle = debt.payments.filter { salary.cycle(containing: $0.date).id == cycleID }.map(\.amount).sum()
+            return copy
+        }
         return copy
     }
 
@@ -181,10 +187,16 @@ public struct Profile: Hashable, Codable, Sendable {
         }
     }
 
-    /// Bu ay bütçeden düşecek borç ödemeleri (asgari ya da taksit), ana birimde.
+    /// Bu ay bütçeden düşen borç ödemeleri (ödenen ya da plan), ana birimde.
     public var debtPaymentsTotal: Money {
         let converter = converter
-        return debtsForBudget.filter(\.isActive).map { converter.toBase($0.plannedPayment, from: $0.currencyCode) }.sum()
+        return debtsForBudget.filter(\.isActive).map { converter.toBase($0.budgetDeduction, from: $0.currencyCode) }.sum()
+    }
+
+    /// Bu döngüde borçlara ödenen toplam, ana birimde. `active(in:)` ile doldurulmuş profilde anlamlı.
+    public var debtPaidThisCycle: Money {
+        let converter = converter
+        return debts.map { converter.toBase($0.paidThisCycle, from: $0.currencyCode) }.sum()
     }
 
     /// Sabit giderler ve borç ödemeleri çıkınca harcanabilir tutar. Negatifse "kırmızı mod".

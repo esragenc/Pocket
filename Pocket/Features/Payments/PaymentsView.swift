@@ -8,6 +8,7 @@ struct PaymentsView: View {
     @State private var editingDebt: Debt?
     @State private var isAddingExpense = false
     @State private var showsCalendar = false
+    @State private var payingCard: Debt?
 
     var body: some View {
         NavigationStack {
@@ -29,6 +30,7 @@ struct PaymentsView: View {
                         }
                     }
                     subscriptionsCard
+                    cardsSection
                 }
                 .padding(Spacing.l)
             }
@@ -42,6 +44,7 @@ struct PaymentsView: View {
             .sheet(isPresented: $isAddingExpense) { EditFixedExpenseView(expense: nil) }
             .sheet(item: $editingExpense) { expense in EditFixedExpenseView(expense: expense) }
             .sheet(item: $editingDebt) { debt in EditDebtView(debt: debt) }
+            .sheet(item: $payingCard) { RecordPaymentView(debt: $0) }
         }
     }
 
@@ -106,6 +109,47 @@ struct PaymentsView: View {
         guard case .debt(let debt) = payment.source, let profile = appState.profile else { return nil }
         let names = profile.fixedExpenses(chargedTo: debt.id).map(\.name)
         return names.isEmpty ? nil : String(localized: "\(names.joined(separator: ", ")) dahil")
+    }
+
+    /// Kartlar takvimde tik olarak değil, kısayol olarak durur: son ödeme günü ve "Ödeme kaydet".
+    @ViewBuilder
+    private var cardsSection: some View {
+        let cards = appState.listedDebts.filter { $0.kind == .creditCard }
+        if !cards.isEmpty {
+            VStack(alignment: .leading, spacing: Spacing.s) {
+                Text("Kartlar").font(Typography.label).foregroundStyle(Theme.textSecondary).textCase(.uppercase)
+                VStack(spacing: 0) {
+                    ForEach(cards) { card in
+                        HStack(spacing: Spacing.m) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(card.institution).font(Typography.headline).foregroundStyle(Theme.textPrimary)
+                                Text(cardCaption(card)).font(Typography.caption).foregroundStyle(Theme.textSecondary)
+                            }
+                            Spacer()
+                            Button { payingCard = card } label: { Text("Ödeme kaydet").font(Typography.caption.weight(.semibold)) }
+                                .buttonStyle(.bordered).tint(Theme.accent)
+                        }
+                        .padding(.horizontal, Spacing.l).padding(.vertical, Spacing.m)
+                        if card.id != cards.last?.id { Divider().overlay(Theme.line) }
+                    }
+                }
+                .background(Theme.surface)
+                .clipShape(RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
+                Text("Kart ödemesi takvimde tik değil; ödediğin tutarı kaydedersin, bakiye ve bütçe ona göre düşer.")
+                    .font(Typography.caption).foregroundStyle(Theme.textSecondary)
+            }
+        }
+    }
+
+    private func cardCaption(_ card: Debt) -> String {
+        let code = card.currencyCode ?? appState.currencyCode
+        var parts = [String(localized: "son ödeme ayın \(card.dueDay). günü")]
+        if !card.paidThisCycle.isZero {
+            parts.append(String(localized: "bu ay \(card.paidThisCycle.formatted(currencyCode: code)) ödendi"))
+        } else if !card.plannedPayment.isZero {
+            parts.append(String(localized: "plan \(card.plannedPayment.formatted(currencyCode: code))"))
+        }
+        return parts.joined(separator: " · ")
     }
 
     private var subscriptionsCard: some View {

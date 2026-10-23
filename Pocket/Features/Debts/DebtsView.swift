@@ -1,13 +1,16 @@
 import SwiftUI
 import PocketCore
 
-/// Borçlar sekmesi: toplam borç, borçsuz tarih, strateji, borç kartları ve ek ödeme simülasyonu.
+/// Borçlar sekmesi: aylık borç takibi. Toplam borç, bu ay ödenen, ay başından beri erime; borç başına
+/// bakiye, ay başı bakiyesi, son ödeme. Ödeme buradan kaydedilir, bakiye dokunup düzenlenir.
+///
+/// NOT: Faiz simülasyonu, strateji ve ek ödeme kaydırıcısı kaldırıldı; çekirdekte duruyor ama ekran
+/// "borcum azalıyor mu" sorusundan fazlasını sormuyor.
 struct DebtsView: View {
     @Environment(AppState.self) private var appState
     @State private var editing: Debt?
     @State private var paying: Debt?
     @State private var isAdding = false
-    @State private var extraPayment: Double = 0
 
     private var debts: [Debt] { appState.listedDebts }
     private var currency: String { appState.currencyCode }
@@ -20,8 +23,6 @@ struct DebtsView: View {
                         emptyState
                     } else {
                         hero
-                        strategyPicker
-                        extraPaymentCard
                         debtList
                     }
                 }
@@ -44,7 +45,7 @@ struct DebtsView: View {
         Card {
             VStack(alignment: .leading, spacing: Spacing.s) {
                 Text("Borç yok").font(Typography.headline).foregroundStyle(Theme.textPrimary)
-                Text("Kredi kartı, kredi, taksit ya da kişiye borç ekle. Borçsuz olacağın tarihi ve ek ödemenin kazandırdığını göstereyim.")
+                Text("Kredi kartı, kredi, taksit ya da kişiye borç ekle. Her ay bakiyeyi güncelle, ödediğin tutar bütçeden düşsün.")
                     .font(Typography.callout).foregroundStyle(Theme.textSecondary)
                 Button { isAdding = true } label: { Text("Borç ekle") }.buttonStyle(PrimaryButtonStyle())
             }
@@ -52,104 +53,60 @@ struct DebtsView: View {
     }
 
     private var hero: some View {
-        let total = appState.profile?.totalDebtInBase ?? .zero
-        let payments = appState.profile?.debtPaymentsTotal ?? .zero
+        let profile = appState.activeProfile
+        let total = profile?.totalDebtInBase ?? .zero
+        let paid = profile?.debtPaidThisCycle ?? .zero
+        let startTotal = appState.debtTotalAtCycleStart
         return Card {
             VStack(alignment: .leading, spacing: Spacing.m) {
-                HStack(alignment: .firstTextBaseline) {
-                    VStack(alignment: .leading, spacing: Spacing.xs) {
-                        Text("Toplam borç").font(Typography.label).foregroundStyle(Theme.textSecondary).textCase(.uppercase)
-                        AmountText(amount: total, currencyCode: currency, font: Typography.hero, color: Theme.textPrimary)
-                    }
-                    Spacer()
+                VStack(alignment: .leading, spacing: Spacing.xs) {
+                    Text("Toplam borç").font(Typography.label).foregroundStyle(Theme.textSecondary).textCase(.uppercase)
+                    AmountText(amount: total, currencyCode: currency, font: Typography.hero, color: Theme.textPrimary)
                 }
                 HStack(spacing: Spacing.s) {
-                    StatTile(title: "Aylık ödeme", value: payments.formatted(currencyCode: currency))
-                    StatTile(title: "Borçsuz", value: appState.debtFreeDate.map { $0.formatted(.dateTime.month(.abbreviated).year()) } ?? "∞", tint: appState.debtFreeDate == nil ? Theme.danger : Theme.accentDeep)
-                }
-                if appState.debtFreeDate == nil {
-                    Text("En az bir borçta ödeme faizi karşılamıyor; borç hiç bitmez. Ödemeyi artır.")
-                        .font(Typography.caption).foregroundStyle(Theme.danger)
+                    StatTile(title: "Bu ay ödenen", value: paid.formatted(currencyCode: currency), tint: Theme.accentDeep)
+                    StatTile(title: "Ay başından beri", value: changeLabel(from: startTotal, to: total), tint: total < startTotal ? Theme.accentDeep : (total > startTotal ? Theme.danger : Theme.textPrimary))
                 }
             }
         }
     }
 
-    private var strategyPicker: some View {
-        VStack(alignment: .leading, spacing: Spacing.s) {
-            Picker("Strateji", selection: Binding(
-                get: { appState.profile?.payoffStrategy ?? .avalanche },
-                set: { strategy in Task { await appState.setPayoffStrategy(strategy) } }
-            )) {
-                Text("Çığ · önce pahalı").tag(PayoffStrategy.avalanche)
-                Text("Kartopu · önce küçük").tag(PayoffStrategy.snowball)
-            }
-            .pickerStyle(.segmented)
-            Text(appState.profile?.payoffStrategy == .snowball
-                 ? "En küçük borç önce biter; hızlı zafer motivasyon verir."
-                 : "En yüksek faizli borç önce; toplam faiz en az olur.")
-                .font(Typography.caption).foregroundStyle(Theme.textSecondary)
-        }
-    }
-
-    private var extraPaymentCard: some View {
-        let first = debts.first
-        let extra = Money(lira: Int(extraPayment))
-        let extraCurrency = first?.currencyCode ?? currency
-        let savings = first.flatMap { DebtSimulator.savings(for: $0, extraMonthly: extra) }
-        return Card {
-            VStack(alignment: .leading, spacing: Spacing.s) {
-                Text("Ayda fazladan").font(Typography.label).foregroundStyle(Theme.textSecondary).textCase(.uppercase)
-                HStack(alignment: .firstTextBaseline) {
-                    AmountText(amount: extra, currencyCode: extraCurrency, font: Typography.title, color: Theme.accentDeep)
-                    Spacer()
-                    if let first { Text("→ \(first.institution)").font(Typography.caption).foregroundStyle(Theme.textSecondary) }
-                }
-                // NOT: Slider Double ister; Money'ye çevirip simülasyonu her kaydırmada yeniden çalıştırıyoruz.
-                // Hesap saf ve hızlı olduğu için canlı güncelleme sorun değil.
-                Slider(value: $extraPayment, in: 0...(extraCurrency == "TRY" ? 10_000 : 500), step: extraCurrency == "TRY" ? 250 : 10).tint(Theme.accent)
-                if extra.isZero {
-                    Text("Kaydır: ilk sıradaki borca ek ödeme ne kazandırır?").font(Typography.caption).foregroundStyle(Theme.textSecondary)
-                } else if let savings {
-                    Text("\(savings.monthsSaved) ay erken biter, \(savings.interestSaved.formatted(currencyCode: extraCurrency)) daha az faiz.")
-                        .font(Typography.callout).foregroundStyle(Theme.textPrimary)
-                        .contentTransition(.numericText())
-                }
-            }
-        }
+    private func changeLabel(from start: Money, to now: Money) -> String {
+        let delta = now - start
+        if delta.isZero { return String(localized: "değişmedi") }
+        let sign = delta.isNegative ? "−" : "+"
+        return "\(sign)\(Money(kurus: abs(delta.kurus)).formatted(currencyCode: currency))"
     }
 
     private var debtList: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
-            Text("Sıra").font(Typography.label).foregroundStyle(Theme.textSecondary).textCase(.uppercase)
-            ForEach(Array(debts.enumerated()), id: \.element.id) { index, debt in
+            Text("Borçlar").font(Typography.label).foregroundStyle(Theme.textSecondary).textCase(.uppercase)
+            ForEach(debts) { debt in
                 DebtCard(
                     debt: debt,
-                    rank: index + 1,
                     currencyCode: debt.currencyCode ?? currency,
                     baseEquivalent: debt.currencyCode == nil ? nil : appState.converter.toBase(debt.remaining, from: debt.currencyCode),
+                    balanceAtStart: appState.debtBalanceAtCycleStart(for: debt.id),
                     linkedExpenses: appState.profile?.fixedExpenses(chargedTo: debt.id) ?? [],
-                    cardExpensesThisCycle: debt.kind == .creditCard ? appState.cardExpensesThisCycle(for: debt.id) : .zero,
-                    onRecordPayment: debt.kind == .creditCard ? { paying = debt } : nil
+                    onRecordPayment: { paying = debt }
                 )
                 .onTapGesture { editing = debt }
             }
+            Text("Karta dokunup bakiyeyi ekstreye göre güncelle. Ödediğin tutar bu ayın bütçesinden düşer.")
+                .font(Typography.caption).foregroundStyle(Theme.textSecondary)
         }
     }
 }
 
-/// Tek borç kartı: kurum, tür, kalan, aylık ödeme, vade, kapanış tarihi ve ilerleme.
+/// Tek borç kartı: kurum, tür, bakiye, ay başı bakiyesi, bu ay ödenen, son ödeme ve "Ödeme kaydet".
 struct DebtCard: View {
     var debt: Debt
-    var rank: Int
     var currencyCode: String
     var baseEquivalent: Money? = nil
+    var balanceAtStart: Money? = nil
     var linkedExpenses: [FixedExpense] = []
-    var cardExpensesThisCycle: Money = .zero
-    /// Kartlarda: "Ödeme kaydet" düğmesi. nil ise düğme yok (taksitli borçlar takvimden ödenir).
-    var onRecordPayment: (() -> Void)? = nil
+    var onRecordPayment: () -> Void
 
-    private var projection: DebtProjection { DebtSimulator.project(debt) }
     @Environment(AppState.self) private var appState
     private var appStateBase: String { appState.currencyCode }
 
@@ -174,14 +131,15 @@ struct DebtCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
             HStack(spacing: Spacing.m) {
-                Text("\(rank)").font(Typography.caption.weight(.bold)).frame(width: 24, height: 24)
+                Image(systemName: debt.kind == .creditCard ? "creditcard.fill" : "banknote.fill")
+                    .font(.callout.weight(.semibold)).frame(width: 36, height: 36)
                     .background(colors.fill, in: Circle()).foregroundStyle(colors.ink)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(debt.institution).font(Typography.headline).foregroundStyle(Theme.textPrimary)
                     HStack(spacing: Spacing.xs) {
                         Text(kindTitle)
-                        if debt.monthlyRatePercent > 0 { Text("· %\(debt.monthlyRatePercent.formatted()) / ay") }
                         if let count = debt.remainingInstallments { Text("· \(count) taksit") }
+                        if !debt.plannedPayment.isZero { Text("· plan \(debt.plannedPayment.formatted(currencyCode: currencyCode))") }
                     }
                     .font(Typography.caption).foregroundStyle(Theme.textSecondary)
                 }
@@ -194,40 +152,23 @@ struct DebtCard: View {
                 }
             }
             HStack(spacing: Spacing.s) {
-                StatTile(title: debt.kind == .creditCard ? "Plan" : "Aylık", value: debt.plannedPayment.isZero ? "—" : debt.plannedPayment.formatted(currencyCode: currencyCode))
-                StatTile(title: "Vade", value: "\(debt.dueDay)")
-                StatTile(
-                    title: "Bitiş",
-                    value: projection.neverEnds ? "∞" : (projection.payoffDate?.formatted(.dateTime.month(.abbreviated).year(.twoDigits)) ?? "—"),
-                    tint: projection.neverEnds ? Theme.danger : Theme.accentDeep
-                )
-            }
-            if !projection.neverEnds, projection.totalInterest.kurus > 0 {
-                Text("Toplam faiz \(projection.totalInterest.formatted(currencyCode: currencyCode)) · \(projection.months) ay")
-                    .font(Typography.caption).foregroundStyle(Theme.textSecondary)
+                StatTile(title: "Ay başı", value: (balanceAtStart ?? debt.remaining).formatted(currencyCode: currencyCode))
+                StatTile(title: "Bu ay ödenen", value: debt.paidThisCycle.formatted(currencyCode: currencyCode), tint: debt.paidThisCycle.isZero ? Theme.textPrimary : Theme.accentDeep)
             }
             if !linkedExpenses.isEmpty {
-                Text("Karttan çekilen: \(linkedExpenses.map(\.name).joined(separator: ", ")) · ayda \(debt.recurringCharges.formatted(currencyCode: currencyCode)) · dönem borcu \(debt.statementBalance.formatted(currencyCode: currencyCode))")
+                Text("Karttan çekilen: \(linkedExpenses.map(\.name).joined(separator: ", ")) · ayda \(debt.recurringCharges.formatted(currencyCode: currencyCode))")
                     .font(Typography.caption).foregroundStyle(Theme.textSecondary)
             }
-            if !cardExpensesThisCycle.isZero {
-                Text("Bu ay kartla harcanan \(cardExpensesThisCycle.formatted(currencyCode: appStateBase)); bütçeden düştü, ekstrede göreceksin.")
-                    .font(Typography.caption).foregroundStyle(Theme.textSecondary)
-            }
-            if let onRecordPayment {
-                HStack {
-                    if let last = debt.lastPayment {
-                        Text("Son ödeme \(last.date.formatted(.dateTime.day().month(.abbreviated))) · \(last.amount.formatted(currencyCode: currencyCode))")
-                            .font(Typography.caption).foregroundStyle(Theme.textSecondary)
-                    } else if debt.plannedPayment.isZero, !debt.remaining.isZero {
-                        Text("Aylık plan gir, bütçeden düşsün.").font(Typography.caption).foregroundStyle(Theme.warning)
-                    }
-                    Spacer()
-                    Button(action: onRecordPayment) {
-                        Label("Ödeme kaydet", systemImage: "checkmark.circle")
-                    }
-                    .buttonStyle(.bordered).tint(Theme.accent).font(Typography.caption.weight(.semibold))
+            HStack {
+                if let last = debt.lastPayment {
+                    Text("Son ödeme \(last.date.formatted(.dateTime.day().month(.abbreviated))) · \(last.amount.formatted(currencyCode: currencyCode))")
+                        .font(Typography.caption).foregroundStyle(Theme.textSecondary)
                 }
+                Spacer()
+                Button(action: onRecordPayment) {
+                    Label("Ödeme kaydet", systemImage: "checkmark.circle")
+                }
+                .buttonStyle(.bordered).tint(Theme.accent).font(Typography.caption.weight(.semibold))
             }
         }
         .padding(Spacing.l)

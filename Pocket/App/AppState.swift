@@ -49,7 +49,17 @@ final class AppState {
     /// `profile` ise düzenleme ekranları için tam liste.
     var activeProfile: Profile? {
         guard let profile, let cycle else { return profile }
-        return profile.active(in: cycle.id)
+        return profile.active(in: cycle.id, calendar: calendar)
+    }
+
+    /// Döngü başındaki borç bakiyesi; yoksa (eski ay dosyası) şimdiki bakiye.
+    func debtBalanceAtCycleStart(for debtID: Debt.ID) -> Money? {
+        month?.debtBalancesAtStart[debtID.uuidString]
+    }
+
+    /// Döngü başındaki toplam borç, ana birimde.
+    var debtTotalAtCycleStart: Money {
+        month?.debtAtStart ?? (activeProfile?.totalDebtInBase ?? .zero)
     }
 
     var summary: BudgetSummary? {
@@ -279,8 +289,9 @@ final class AppState {
         cycle = current
         var opened = try await repository.loadMonth(cycleID: current.id) ?? MonthData(cycleID: current.id)
         // NOT: Döngü ilk açıldığında borç toplamını not ederiz; rapor "borçta ne kadar yol alındı" der.
-        if opened.debtAtStart == nil {
-            opened.debtAtStart = profile.activeDebts.map(\.remaining).sum()
+        if opened.debtAtStart == nil || opened.debtBalancesAtStart.isEmpty {
+            opened.debtAtStart = profile.totalDebtInBase
+            opened.debtBalancesAtStart = Dictionary(uniqueKeysWithValues: profile.activeDebts.map { ($0.id.uuidString, $0.remaining) })
             try await repository.save(month: opened)
         }
         month = opened

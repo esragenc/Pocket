@@ -54,8 +54,10 @@ public struct Debt: Identifiable, Hashable, Codable, Sendable {
     /// Karta bağlı sabit giderlerin aylık toplamı (Netflix, Spotify). Dosyaya yazılmaz; `Profile.debtsForBudget`
     /// her hesapta doldurur. Dönem borcu = devreden bakiye + bu.
     public var recurringCharges: Money = .zero
-    /// Elle kaydedilen ödemeler, yeniden eskiye.
+    /// Kaydedilen ödemeler, yeniden eskiye.
     public var payments: [DebtPayment] = []
+    /// Bu döngüde yapılan ödemelerin toplamı. Dosyaya yazılmaz; `Profile.active(in:)` doldurur.
+    public var paidThisCycle: Money = .zero
 
     public init(
         id: UUID = UUID(),
@@ -101,6 +103,11 @@ public struct Debt: Identifiable, Hashable, Codable, Sendable {
     }
 
     public var lastPayment: DebtPayment? { payments.max { $0.date < $1.date } }
+
+    /// Bu ay bütçeden düşen: ödeme yapıldıysa ödenen tutar, yapılmadıysa plan (varsa). Hangisi büyükse.
+    ///
+    /// NOT: Plan, ödeme gününe kadar parayı ayırmak için; ödeme kaydedilince gerçek tutar geçer.
+    public var budgetDeduction: Money { max(plannedPayment, paidThisCycle) }
 
     /// Elle ödeme: bakiye düşer, kayıt tutulur.
     public mutating func recordPayment(_ amount: Money, on date: Date = .now) {

@@ -531,6 +531,26 @@
         }
       }
     },
+    "Ay başı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Month start"
+          }
+        }
+      }
+    },
+    "Ay başından beri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Since month start"
+          }
+        }
+      }
+    },
     "Ay sonu": {
       "localizations": {
         "en": {
@@ -727,6 +747,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Monthly payment plan"
+          }
+        }
+      }
+    },
+    "Aylık ödeme planı (isteğe bağlı)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly payment plan (optional)"
           }
         }
       }
@@ -1097,6 +1127,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Due this month"
+          }
+        }
+      }
+    },
+    "Bu ay ödenen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paid this month"
           }
         }
       }
@@ -1537,6 +1577,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add one-off costs, confirm envelopes. Takes a minute."
+          }
+        }
+      }
+    },
+    "Ekstredeki güncel borç. Her ay buraya gelip güncelle; ödediğini \"Ödeme kaydet\" ile düş.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The current balance on your statement. Update it monthly; reduce it with \"Record payment\"."
           }
         }
       }
@@ -2271,6 +2321,36 @@
         }
       }
     },
+    "Kart ödemesi takvimde tik değil; ödediğin tutarı kaydedersin, bakiye ve bütçe ona göre düşer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Card payments aren't a tick in the calendar; record what you paid and the balance and budget follow."
+          }
+        }
+      }
+    },
+    "Karta dokunup bakiyeyi ekstreye göre güncelle. Ödediğin tutar bu ayın bütçesinden düşer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a card to update the balance from your statement. What you pay comes off this month's budget."
+          }
+        }
+      }
+    },
+    "Kartlar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cards"
+          }
+        }
+      }
+    },
     "Kartopu · önce küçük": {
       "localizations": {
         "en": {
@@ -2301,12 +2381,32 @@
         }
       }
     },
+    "Karttan çekilen: %@ · ayda %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Charged to card: %1$@ · %2$@ per month"
+          }
+        }
+      }
+    },
     "Karttan çekilen: %@ · ayda %@ · dönem borcu %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Charged to card: %1$@ · %2$@ per month · statement %3$@"
+          }
+        }
+      }
+    },
+    "Karttan çekiliyorsa maaştan ayrıca düşmez; kart ödemesini kaydettiğinde düşer. Hesaptan ödeniyorsa her ay bütçeden çıkar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If it's charged to a card it isn't deducted from income separately; it comes off when you record the card payment. If paid from your account it leaves the budget monthly."
           }
         }
       }
@@ -2477,6 +2577,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add a credit card, loan, instalment or personal debt. I'll show your debt-free date and what extra payments buy you."
+          }
+        }
+      }
+    },
+    "Kredi kartı, kredi, taksit ya da kişiye borç ekle. Her ay bakiyeyi güncelle, ödediğin tutar bütçeden düşsün.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a credit card, loan, installment or personal debt. Update the balance monthly; what you pay comes off the budget."
           }
         }
       }
@@ -2891,6 +3001,16 @@
         }
       }
     },
+    "Plan girersen ödeme gününe kadar bütçeden o kadar ayrılır; ödeme kaydedince gerçek tutar geçer. Faiz sadece ileriye bakış tahmini için.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With a plan, that amount is set aside until payday; once you record a payment the real amount takes over. The rate is only for the outlook estimate."
+          }
+        }
+      }
+    },
     "Plan onaylı": {
       "localizations": {
         "en": {
@@ -3257,6 +3377,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Instalment day"
+          }
+        }
+      }
+    },
+    "Taksit, Ödemeler takviminde görünür; tik atınca borçtan düşer ve bütçeden çıkar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installments appear in the Payments calendar; ticking one reduces the debt and leaves the budget."
           }
         }
       }
@@ -3781,6 +3911,16 @@
         }
       }
     },
+    "bu ay %@ ödendi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ paid this month"
+          }
+        }
+      }
+    },
     "bu ay kalan": {
       "localizations": {
         "en": {
@@ -3807,6 +3947,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "today"
+          }
+        }
+      }
+    },
+    "değişmedi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unchanged"
           }
         }
       }
@@ -3881,12 +4031,32 @@
         }
       }
     },
+    "plan %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "plan %@"
+          }
+        }
+      }
+    },
     "sabit": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "fixed"
+          }
+        }
+      }
+    },
+    "son ödeme ayın %lld. günü": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "due on day %lld"
           }
         }
       }
@@ -3907,6 +4077,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "· %lld instalments"
+          }
+        }
+      }
+    },
+    "· plan %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· plan %@"
           }
         }
       }

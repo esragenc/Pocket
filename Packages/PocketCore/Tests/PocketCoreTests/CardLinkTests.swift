@@ -12,12 +12,14 @@ final class CardLinkTests: XCTestCase {
         let minimum = debt.plannedPayment  // 200
         DebtPaymentLedger.markPaid(&debt, payment: minimum, charges: .zero, in: &month)
         XCTAssertEqual(debt.remaining, Money(lira: 800))
+        XCTAssertEqual(debt.payments.count, 1, "Takvim tiki ödeme kaydı da düşer")
         // İkinci "ödendi" bir şey değiştirmez.
         DebtPaymentLedger.markPaid(&debt, payment: debt.plannedPayment, charges: .zero, in: &month)
         XCTAssertEqual(debt.remaining, Money(lira: 800))
         DebtPaymentLedger.markUnpaid(&debt, in: &month)
         XCTAssertEqual(debt.remaining, Money(lira: 1_000), "Küçülmüş asgari değil, düşülen tutar iade edilir")
         XCTAssertTrue(month.paidDebtDeltas.isEmpty)
+        XCTAssertTrue(debt.payments.isEmpty, "Geri alınca ödeme kaydı da silinir")
         for _ in 0..<5 {
             DebtPaymentLedger.markPaid(&debt, payment: debt.plannedPayment, charges: .zero, in: &month)
             DebtPaymentLedger.markUnpaid(&debt, in: &month)
@@ -64,6 +66,24 @@ final class CardLinkTests: XCTestCase {
         XCTAssertEqual(debt.remaining, Money(lira: 810), "1.000 + 10 − 200")
         DebtPaymentLedger.markUnpaid(&debt, in: &month)
         XCTAssertEqual(debt.remaining, Money(lira: 1_000))
+    }
+
+    func testPaidThisCycleDrivesBudgetDeduction() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/London")!
+        var profile = Profile(salaryDay: 1, incomes: [IncomeSource(name: "Maaş", amount: Money(lira: 2_000))], currencyCode: "GBP")
+        var cardDebt = card   // plan 200
+        cardDebt.recordPayment(Money(lira: 350), on: calendar.date(from: DateComponents(year: 2026, month: 10, day: 20))!)
+        cardDebt.recordPayment(Money(lira: 50), on: calendar.date(from: DateComponents(year: 2026, month: 9, day: 20))!)
+        profile.debts = [cardDebt]
+        let october = profile.active(in: "2026-10", calendar: calendar)
+        XCTAssertEqual(october.debts[0].paidThisCycle, Money(lira: 350), "Sadece bu döngünün ödemeleri")
+        XCTAssertEqual(october.debtPaymentsTotal, Money(lira: 350), "Ödenen plandan büyükse ödenen düşer")
+        XCTAssertEqual(october.debtPaidThisCycle, Money(lira: 350))
+        let november = profile.active(in: "2026-11", calendar: calendar)
+        XCTAssertEqual(november.debts[0].paidThisCycle, .zero)
+        XCTAssertEqual(november.debtPaymentsTotal, Money(lira: 200), "Ödeme yoksa plan ayrılır")
+        XCTAssertEqual(november.availableForSpending, Money(lira: 1_800))
     }
 
     func testDebtCodableIgnoresTransientCharges() throws {

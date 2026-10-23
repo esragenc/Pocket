@@ -64,7 +64,7 @@ struct EditFixedExpenseView: View {
                             }
                         }
                     } footer: {
-                        Text("Karttan çekilen gider bütçeden ayrıca düşmez; kartın dönem borcuna eklenir ve kart ödemesiyle birlikte çıkar.")
+                        Text("Karttan çekiliyorsa maaştan ayrıca düşmez; kart ödemesini kaydettiğinde düşer. Hesaptan ödeniyorsa her ay bütçeden çıkar.")
                     }
                 }
                 Section("Vade") {
