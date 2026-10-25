@@ -1,13 +1,18 @@
 import SwiftUI
 import PocketCore
 
-/// Ana para birimi ve kurlar. Kur "1 ana birim = X yabancı" olarak girilir, örn. 1 £ = 55 ₺.
+/// Ana para birimi ve kurlar. Kur okunur yönde gösterilip girilir: 1 £ = 66,49 ₺ (ana birim lira olsa da).
 ///
-/// NOT: Kur elle girilir; uygulama internete çıkmaz. Ana birim değişince eski kurlar anlamsızlaşır,
-/// bu yüzden sıfırlanır ve kullanıcıya söylenir.
+/// NOT: Kurlar Frankfurter'dan gelir, elle de düzeltilebilir. Ana birim değişince kurlar yeni birime göre
+/// yeniden çekilir ve kullanıcıya söylenir.
 struct CurrencySettingsView: View {
     @Environment(AppState.self) private var appState
     @State private var rateTexts: [String: String] = [:]
+    /// Her satırın yönü ("1 £ = X ₺" mı "1 £ = X $" mı) ve yüklendiği andaki metni.
+    /// NOT: Yalnızca metni değişen kur kaydedilir. Önceden "kaydet" ekranda yuvarlanmış kuru (0,0150)
+    /// geri yazıyor, internetten gelen 0,01504'ü bozuyordu; 1.280 £ yaklaşık 200 ₺ fazla çıkıyordu.
+    @State private var directions: [String: ReadableRate] = [:]
+    @State private var loadedTexts: [String: String] = [:]
     @State private var confirmBaseChange: String?
 
     private var base: String { appState.currencyCode }
@@ -54,8 +59,9 @@ struct CurrencySettingsView: View {
             }
             Section {
                 ForEach(foreign, id: \.self) { code in
+                    let direction = direction(for: code)
                     HStack {
-                        Text("1 \(Currency.symbol(for: base)) =").foregroundStyle(Theme.textSecondary)
+                        Text("1 \(Currency.symbol(for: direction.unitCode)) =").foregroundStyle(Theme.textSecondary)
                         TextField("0", text: Binding(
                             get: { rateTexts[code] ?? "" },
                             set: { rateTexts[code] = $0 }
@@ -64,7 +70,7 @@ struct CurrencySettingsView: View {
                         .multilineTextAlignment(.trailing)
                         .monospacedDigit()
                         .onSubmit { save(code) }
-                        Text(Currency.symbol(for: code)).foregroundStyle(Theme.textSecondary)
+                        Text(Currency.symbol(for: direction.quoteCode)).foregroundStyle(Theme.textSecondary)
                     }
                 }
             } header: {
@@ -88,6 +94,8 @@ struct CurrencySettingsView: View {
                 guard let code = confirmBaseChange else { return }
                 Task { await appState.setBaseCurrency(code) }
                 rateTexts = [:]
+                directions = [:]
+                loadedTexts = [:]
                 confirmBaseChange = nil
             }
         } message: {
@@ -95,18 +103,27 @@ struct CurrencySettingsView: View {
         }
     }
 
+    private func direction(for code: String) -> ReadableRate {
+        directions[code] ?? ReadableRate(unitCode: base, quoteCode: code, value: 0)
+    }
+
     private func loadRateTexts() {
         for code in foreign {
-            if let rate = appState.profile?.exchangeRates[code] {
-                rateTexts[code] = rate.formatted(.number.locale(Locale(identifier: "tr_TR")).grouping(.never).precision(.fractionLength(0...4)))
-            }
+            guard let rate = appState.converter.readableRate(for: code) else { continue }
+            let text = RateFormatting.value(rate.value)
+            directions[code] = rate
+            rateTexts[code] = text
+            loadedTexts[code] = text
         }
     }
 
     private func save(_ code: String) {
-        let text = (rateTexts[code] ?? "").replacingOccurrences(of: ",", with: ".")
-        let rate = Decimal(string: text, locale: Locale(identifier: "en_US_POSIX"))
-        Task { await appState.setExchangeRate(code, rate: rate) }
+        let text = rateTexts[code] ?? ""
+        guard text != (loadedTexts[code] ?? "") else { return }
+        var rate = direction(for: code)
+        rate.value = Decimal(string: text.replacingOccurrences(of: ",", with: "."), locale: Locale(identifier: "en_US_POSIX")) ?? 0
+        loadedTexts[code] = text
+        Task { await appState.setExchangeRate(code, rate: rate.storedRate(baseCode: base)) }
     }
 }
 

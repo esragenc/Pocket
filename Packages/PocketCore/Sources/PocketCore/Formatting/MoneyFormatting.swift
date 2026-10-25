@@ -26,6 +26,17 @@ extension Money {
                 .precision(.fractionLength(hasFraction ? 2 : 0))
         )
     }
+
+    /// Binlik ayırıcısız ham metin ("1280,5"); harcama ekranındaki tuş takımı bu metni düzenler.
+    public func inputText(locale: Locale = .current) -> String {
+        let hasFraction = kurus % 100 != 0
+        return decimalValue.formatted(
+            .number
+                .locale(locale)
+                .grouping(.never)
+                .precision(.fractionLength(hasFraction ? 2 : 0))
+        )
+    }
 }
 
 /// Para birimi sembolleri. Küçük bir tablo; bilinmeyen kodlar olduğu gibi gösterilir.
@@ -68,13 +79,16 @@ public enum MoneyParser {
 
 /// Yazarken canlı biçimlendirme: "12000" → "12.000", "12000,5" → "12.000,5". Ondalık kısım olduğu gibi kalır,
 /// böylece kullanıcı "12.000," yazmanın ortasındayken virgülü kaybetmez.
+///
+/// NOT: Alandaki metni biz biçimlediğimiz için içindeki binlik ayırıcılar her zaman bizimdir. Önceden İngilizce
+/// dilde "12,345" sondan silinince kalan "12,34" ondalık sanılıyor ve "12.34"e dönüp kilitleniyordu.
+/// Artık diğer ayırıcı yalnızca az önce yazılmışsa (metnin sonundaysa) ve henüz ondalık yoksa ondalık sayılır.
 public enum MoneyInputFormatter {
     public static func format(_ raw: String, locale: Locale = .current) -> String {
         let grouping = locale.groupingSeparator ?? "."
         let decimal = locale.decimalSeparator ?? ","
-        var text = MoneyParser.commaAsDecimalIfObvious(raw, grouping: grouping, decimal: decimal)
+        var text = justTypedDecimal(raw, grouping: grouping, decimal: decimal)
         text = text.replacingOccurrences(of: grouping, with: "")
-        if decimal != "," { text = text.replacingOccurrences(of: ",", with: decimal) }
         let isNegative = text.hasPrefix("-")
         if isNegative { text.removeFirst() }
         let parts = text.split(separator: Character(decimal), maxSplits: 1, omittingEmptySubsequences: false)
@@ -83,6 +97,14 @@ public enum MoneyInputFormatter {
         let grouped = groupThousands(String(digits), separator: grouping)
         let fraction = parts.count > 1 ? decimal + String(parts[1].filter(\.isNumber).prefix(2)) : ""
         return (isNegative ? "-" : "") + grouped + fraction
+    }
+
+    /// Klavye cihaz dilinden farklıysa ondalık tuşu "." ya da "," olabilir. Metnin sonundaki bu tuş,
+    /// binlik ayırıcıyla aynı karakter olsa bile ondalığa çevrilir: "1.234." → "1.234,".
+    static func justTypedDecimal(_ text: String, grouping: String, decimal: String) -> String {
+        let alternate = decimal == "," ? "." : ","
+        guard text.hasSuffix(alternate), !text.contains(decimal) else { return text }
+        return String(text.dropLast(alternate.count)) + decimal
     }
 
     private static func groupThousands(_ digits: String, separator: String) -> String {
@@ -94,5 +116,17 @@ public enum MoneyInputFormatter {
             result.append(character)
         }
         return String(result.reversed())
+    }
+}
+
+/// Kur metni: "1 £ = 66,49 ₺". Büyük kurda iki, küçükte dört ondalık; "1,1943 $" gibi kurlar da okunur kalır.
+public enum RateFormatting {
+    public static func label(_ rate: ReadableRate, locale: Locale = .current) -> String {
+        "1 \(CurrencySymbol.symbol(for: rate.unitCode)) = \(value(rate.value, locale: locale)) \(CurrencySymbol.symbol(for: rate.quoteCode))"
+    }
+
+    /// Sadece sayı, binlik ayırıcısız; elle kur girilen alanda da bu kullanılır.
+    public static func value(_ value: Decimal, locale: Locale = .current) -> String {
+        value.formatted(.number.locale(locale).grouping(.never).precision(.fractionLength(0...(value >= 10 ? 2 : 4))))
     }
 }

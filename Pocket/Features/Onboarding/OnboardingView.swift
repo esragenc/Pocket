@@ -15,13 +15,16 @@ struct OnboardingView: View {
     @State private var incomeText = ""
     @State private var fundText = ""
     @State private var fixedText = ""
-    /// nil ise sabit giderler ana birimde; "TRY" gibi bir kod seçilirse kurla çevrilir.
-    @State private var fixedCurrency: String?
+    /// Sabit giderlerin birimi; ana birimden farklıysa kurla çevrilir.
+    /// NOT: Önceden "nil = ana birim" diye tutuluyordu. Önce sterlinle gider girip sonra maaşı liraya
+    /// çevirince gider de sessizce liraya dönüyordu (1.280 £ → 1.280 ₺). Artık birim açıkça saklanır.
+    @State private var fixedCurrencyCode = Currency.defaultCode()
     @State private var planMode: PlanMode = .months
     @State private var months = 6
     @State private var spendingText = ""
     @State private var rates: [String: Decimal] = [:]
     @State private var isSaving = false
+    @State private var isLoadingRates = false
 
     // NOT: Ekrana özgü küçük enum'lar view içinde tanımlanır; dışarıdan kimse kullanmaz, isim alanı kirlenmez.
     private enum IncomeMode: Hashable { case salary, savings }
@@ -51,7 +54,16 @@ struct OnboardingView: View {
         // Kur sadece sabit giderler başka birimdeyse çekilir; aksi halde onboarding internete çıkmaz.
         .task(id: "\(baseCurrency)-\(fixedCurrency ?? "")") {
             guard fixedCurrency != nil else { return }
-            rates = await appState.previewRates(base: baseCurrency)
+            isLoadingRates = true
+            defer { isLoadingRates = false }
+            let fetched = await appState.previewRates(base: baseCurrency)
+            // İptal edilen eski istek boş sonuçla yenisinin kurlarını ezmesin.
+            guard !Task.isCancelled else { return }
+            rates = fetched
+        }
+        // Gider tutarı girilmemişken birimi maaşı takip eder; tutar girildiyse yanında görünen birim korunur.
+        .onChange(of: baseCurrency) { _, newValue in
+            if fixed.isZero { fixedCurrencyCode = newValue }
         }
     }
 
@@ -60,6 +72,8 @@ struct OnboardingView: View {
     private var income: Money? { MoneyParser.parse(incomeText) }
     private var fund: Money? { MoneyParser.parse(fundText) }
     private var fixed: Money { MoneyParser.parse(fixedText) ?? .zero }
+    /// nil ise sabit giderler ana birimde; kayıtta da bu biçimde saklanır.
+    private var fixedCurrency: String? { fixedCurrencyCode == baseCurrency ? nil : fixedCurrencyCode }
     private var converter: CurrencyConverter { CurrencyConverter(baseCode: baseCurrency, rates: rates) }
     private var fixedInBase: Money { converter.toBase(fixed, from: fixedCurrency) }
     private var isMissingRate: Bool { fixedCurrency != nil && !fixed.isZero && converter.rate(for: fixedCurrency ?? "") == nil }
@@ -78,8 +92,10 @@ struct OnboardingView: View {
         }
     }
 
+    /// Kur gelmeden yabancı gider ana birimde sayılırdı (1.280 £ = 1.280 ₺); yanlış rakam yerine hiç gösterilmez.
     private var spendable: Money? {
-        switch mode {
+        guard !isMissingRate else { return nil }
+        return switch mode {
         case .salary: income.map { $0 - fixedInBase }
         case .savings: runwayPlan?.monthlySpendable
         }
@@ -175,16 +191,15 @@ struct OnboardingView: View {
                 Text("Aylık sabit giderler ve borç ödemeleri").font(Typography.headline).foregroundStyle(Theme.textPrimary)
                 Text("Kira, faturalar, abonelikler, taksitler. Şimdilik tek toplam; sonra kalem kalem gireceğiz.")
                     .font(Typography.caption).foregroundStyle(Theme.textSecondary)
-                CurrencyPicker(selection: Binding(
-                    get: { fixedCurrency ?? baseCurrency },
-                    set: { fixedCurrency = $0 == baseCurrency ? nil : $0 }
-                ))
-                MoneyField(text: $fixedText, placeholder: "0", symbol: Currency.symbol(for: fixedCurrency ?? baseCurrency))
-                if let code = fixedCurrency {
-                    Text(isMissingRate
+                CurrencyPicker(selection: $fixedCurrencyCode)
+                MoneyField(text: $fixedText, placeholder: "0", symbol: Currency.symbol(for: fixedCurrencyCode))
+                if fixedCurrency != nil {
+                    Text(isLoadingRates && isMissingRate
+                         ? "Kur alınıyor…"
+                         : isMissingRate
                          ? "Kur alınamadı; giderler ana birime açılışta çevrilecek."
-                         : "1 \(Currency.symbol(for: baseCurrency)) = \(rateLabel(for: code)) \(Currency.symbol(for: code)) · \(fixedInBase.formatted(currencyCode: baseCurrency))")
-                        .font(Typography.caption).foregroundStyle(isMissingRate ? Theme.danger : Theme.textSecondary)
+                         : "\(rateLabel) · \(fixedInBase.formatted(currencyCode: baseCurrency))")
+                        .font(Typography.caption).foregroundStyle(isMissingRate && !isLoadingRates ? Theme.danger : Theme.textSecondary)
                 }
             }
         }
@@ -253,8 +268,10 @@ struct OnboardingView: View {
         .opacity(canContinue ? 1 : 0.5)
     }
 
-    private func rateLabel(for code: String) -> String {
-        (rates[code] ?? 0).formatted(.number.precision(.fractionLength(0...2)))
+    /// "1 £ = 66,49 ₺". Önceden hep "1 ₺ = 0,02 £" yazıyordu; iki haneye yuvarlanan kur hesabı yanlış gösteriyordu.
+    private var rateLabel: String {
+        guard let code = fixedCurrency, let rate = converter.readableRate(for: code) else { return "" }
+        return RateFormatting.label(rate)
     }
 
     private func endLabel(afterMonths count: Int) -> String {

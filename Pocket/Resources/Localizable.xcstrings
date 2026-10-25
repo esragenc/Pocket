@@ -2611,6 +2611,16 @@
         }
       }
     },
+    "Kur alınıyor…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fetching the rate…"
+          }
+        }
+      }
+    },
     "Kurlar": {
       "localizations": {
         "en": {

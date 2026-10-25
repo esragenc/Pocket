@@ -34,7 +34,7 @@ struct AddExpenseView: View {
     init(prefill: AddExpensePrefill? = nil) {
         // NOT: @State'e ilk değer `_amountText = State(initialValue:)` ile verilir; dışarıdan
         // gelen prefill sadece ilk açılışta kullanılır, sonrası view'ın kendi durumudur.
-        _amountText = State(initialValue: prefill?.amount.map { $0.formattedPlain() } ?? "")
+        _amountText = State(initialValue: prefill?.amount.map { $0.inputText() } ?? "")
         _selectedCategoryID = State(initialValue: prefill?.categoryID)
         _saveAsTemplate = State(initialValue: prefill?.saveAsTemplate ?? false)
         _showsMore = State(initialValue: prefill?.saveAsTemplate ?? false)
@@ -309,11 +309,13 @@ struct PayerChip: View {
     }
 }
 
-/// 3×4 tuş takımı: 1-9, virgül, 0, sil. Metni düzenler, parse işi `MoneyParser`'da.
+/// 3×4 tuş takımı: 1-9, ondalık ayırıcı, 0, sil. Metni düzenler, parse işi `MoneyParser`'da.
+/// Ondalık tuşu cihaz diline uyar (Türkçe ",", İngilizce "."); metni biçimleyen ve okuyan taraf da aynı kuralı kullanır.
 struct NumpadView: View {
     @Binding var text: String
 
-    private let keys: [[String]] = [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], [",", "0", "⌫"]]
+    private let decimal = Locale.current.decimalSeparator ?? ","
+    private var keys: [[String]] { [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], [decimal, "0", "⌫"]] }
 
     var body: some View {
         VStack(spacing: Spacing.s) {
@@ -342,11 +344,11 @@ struct NumpadView: View {
         switch key {
         case "⌫":
             if !text.isEmpty { text.removeLast() }
-        case ",":
-            if !text.contains(",") { text += text.isEmpty ? "0," : "," }
+        case decimal:
+            if !text.contains(decimal) { text += text.isEmpty ? "0" + decimal : decimal }
         default:
             // En fazla iki ondalık basamak, başta gereksiz sıfır yok.
-            if let comma = text.firstIndex(of: ","), text.distance(from: comma, to: text.endIndex) > 2 { return }
+            if let separator = text.range(of: decimal), text.distance(from: separator.upperBound, to: text.endIndex) >= 2 { return }
             if text == "0" { text = key } else { text += key }
         }
     }

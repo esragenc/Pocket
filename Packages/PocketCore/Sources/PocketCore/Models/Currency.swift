@@ -40,7 +40,7 @@ public enum Currency {
 
 /// Kur tablosu ve çevirici. Kur "1 ana birim = X yabancı" olarak saklanır (1 GBP = 55 TRY → rates["TRY"] = 55).
 ///
-/// NOT: Kurlar kullanıcı tarafından girilir; uygulama internete çıkmaz. Yabancı tutar ana birime
+/// NOT: Kurlar Frankfurter'dan çekilir ya da elle girilir. Yabancı tutar ana birime
 /// bölerek çevrilir, kuruş hassasiyetinde yuvarlanır.
 public struct CurrencyConverter: Hashable, Codable, Sendable {
     public var baseCode: String
@@ -69,5 +69,32 @@ public struct CurrencyConverter: Hashable, Codable, Sendable {
 
     public var hasForeignRates: Bool {
         rates.contains { $0.key != baseCode && $0.value > 0 }
+    }
+
+    /// Kuru okunur yönde verir: 1'den küçük kur ters çevrilir. "1 ₺ = 0,015 £" yerine "1 £ = 66,49 ₺".
+    /// Kur yoksa nil.
+    public func readableRate(for code: String) -> ReadableRate? {
+        guard code != baseCode, let rate = rates[code], rate > 0 else { return nil }
+        if rate >= 1 { return ReadableRate(unitCode: baseCode, quoteCode: code, value: rate) }
+        return ReadableRate(unitCode: code, quoteCode: baseCode, value: 1 / rate)
+    }
+}
+
+/// "1 `unitCode` = `value` `quoteCode`". Kur ekranda böyle gösterilir ve elle böyle girilir.
+public struct ReadableRate: Hashable, Sendable {
+    public var unitCode: String
+    public var quoteCode: String
+    public var value: Decimal
+
+    public init(unitCode: String, quoteCode: String, value: Decimal) {
+        self.unitCode = unitCode
+        self.quoteCode = quoteCode
+        self.value = value
+    }
+
+    /// Saklanan biçime ("1 ana birim = X yabancı") çevirir; değer sıfır ya da eksiyse nil.
+    public func storedRate(baseCode: String) -> Decimal? {
+        guard value > 0 else { return nil }
+        return unitCode == baseCode ? value : 1 / value
     }
 }

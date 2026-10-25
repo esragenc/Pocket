@@ -99,4 +99,72 @@ final class CurrencyTests: XCTestCase {
         XCTAssertEqual(MoneyInputFormatter.format("0", locale: turkish), "0")
         XCTAssertEqual(MoneyParser.parse(MoneyInputFormatter.format("987654", locale: turkish), locale: turkish), Money(lira: 987_654))
     }
+
+    /// Alana yazma ve silmeyi taklit eder: her adımda metin biçimlenir, tıpkı `MoneyField.onChange` gibi.
+    private func type(_ keys: [String], locale: Locale) -> String {
+        keys.reduce("") { text, key in
+            let raw = key == "⌫" ? String(text.dropLast()) : text + key
+            return MoneyInputFormatter.format(raw, locale: locale)
+        }
+    }
+
+    func testDeletingFromGroupedNumberKeepsItWhole() {
+        let british = Locale(identifier: "en_GB")
+        let turkish = Locale(identifier: "tr_TR")
+        XCTAssertEqual(MoneyInputFormatter.format("12,34", locale: british), "1,234", "Sondan silinen binlik ayırıcı ondalık sayılmaz")
+        XCTAssertEqual(MoneyInputFormatter.format("1,23", locale: british), "123")
+        XCTAssertEqual(MoneyInputFormatter.format("12.34", locale: turkish), "1.234")
+
+        let retyped = type(["1", "2", "8", "0", "0", "⌫", "⌫", "5", "0"], locale: british)
+        XCTAssertEqual(retyped, "12,850", "Sil ve yeniden yaz: kilitlenmeden devam eder")
+        XCTAssertEqual(MoneyParser.parse(retyped, locale: british), Money(lira: 12_850))
+        XCTAssertEqual(type(["9", "0", "0", "0", "0", "⌫", "0"], locale: turkish), "90.000")
+    }
+
+    func testJustTypedOtherSeparatorBecomesDecimal() {
+        let british = Locale(identifier: "en_GB")
+        let turkish = Locale(identifier: "tr_TR")
+        XCTAssertEqual(MoneyInputFormatter.format("1,234,", locale: british), "1,234.", "Türk klavyesinin virgülü ondalık olur")
+        XCTAssertEqual(type(["8", "0", ",", "5"], locale: british), "80.5")
+        XCTAssertEqual(MoneyInputFormatter.format("1.234.", locale: turkish), "1.234,", "İngiliz klavyesinin noktası ondalık olur")
+        XCTAssertEqual(type(["8", "0", ".", "5", "0"], locale: turkish), "80,50")
+        XCTAssertEqual(type(["1", "2", ",", "5", "6", "7"], locale: turkish), "12,56", "En fazla iki ondalık")
+    }
+
+    func testCrossRatesFromEuroKeepPrecision() throws {
+        let euro: [String: Decimal] = ["GBP": Decimal(string: "0.83728")!, "TRY": Decimal(string: "55.6715")!, "USD": Decimal(string: "1.1193")!]
+        let rates = try FrankfurterRateProvider.crossRates(fromEuro: euro, base: "TRY", targets: ["GBP", "EUR", "USD"])
+        XCTAssertEqual(rates.count, 3)
+        let converter = CurrencyConverter(baseCode: "TRY", rates: rates)
+        XCTAssertEqual(converter.toBase(Money(lira: 1_280), from: "GBP"), Money(kurus: 8_510_835), "1.280 £ × 66,4909 = 85.108,35 ₺")
+        XCTAssertEqual(converter.toBase(Money(lira: 100), from: "EUR"), Money(kurus: 556_715))
+        XCTAssertThrowsError(try FrankfurterRateProvider.crossRates(fromEuro: [:], base: "TRY", targets: ["GBP"]))
+    }
+
+    func testSalaryInLiraWithFixedCostsInPounds() {
+        let converter = CurrencyConverter(baseCode: "TRY", rates: ["GBP": Decimal(1) / Decimal(string: "66.49")!])
+        let fixed = converter.toBase(Money(lira: 1_280), from: "GBP")
+        XCTAssertEqual(fixed, Money(kurus: 8_510_720))
+        XCTAssertEqual(Money(lira: 90_000) - fixed, Money(kurus: 489_280), "Harcanabilir: 90.000 ₺ − 85.107,20 ₺")
+    }
+
+    func testReadableRateFlipsSmallRates() throws {
+        let lira = CurrencyConverter(baseCode: "TRY", rates: ["GBP": Decimal(string: "0.015")!])
+        let rate = try XCTUnwrap(lira.readableRate(for: "GBP"))
+        XCTAssertEqual(rate.unitCode, "GBP")
+        XCTAssertEqual(rate.quoteCode, "TRY")
+        XCTAssertEqual(RateFormatting.value(rate.value, locale: Locale(identifier: "tr_TR")), "66,67")
+        XCTAssertEqual(RateFormatting.label(rate, locale: Locale(identifier: "tr_TR")), "1 £ = 66,67 ₺")
+
+        let pound = CurrencyConverter(baseCode: "GBP", rates: ["USD": Decimal(string: "1.3368")!])
+        let usd = try XCTUnwrap(pound.readableRate(for: "USD"))
+        XCTAssertEqual(usd.unitCode, "GBP")
+        XCTAssertEqual(RateFormatting.value(usd.value, locale: Locale(identifier: "en_GB")), "1.3368")
+
+        let typed = ReadableRate(unitCode: "GBP", quoteCode: "TRY", value: 50)
+        XCTAssertEqual(typed.storedRate(baseCode: "TRY"), Decimal(1) / 50, "Elle girilen 1 £ = 50 ₺, 1 ₺ = 0,02 £ olarak saklanır")
+        XCTAssertEqual(typed.storedRate(baseCode: "GBP"), 50)
+        XCTAssertNil(ReadableRate(unitCode: "GBP", quoteCode: "TRY", value: 0).storedRate(baseCode: "TRY"))
+        XCTAssertNil(CurrencyConverter(baseCode: "TRY").readableRate(for: "GBP"))
+    }
 }
