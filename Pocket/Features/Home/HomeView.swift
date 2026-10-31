@@ -18,6 +18,7 @@ struct HomeView: View {
                     ring
                     // NOT: Sadece kırmızı mod burada; öneriler ve planlama "Bu ay" sekmesinde.
                     if !criticalAdvice.isEmpty { adviceCards }
+                    if !missingRates.isEmpty { missingRateCard }
                     statsRow
                     templatesRow
                     recentExpenses
@@ -211,6 +212,23 @@ struct HomeView: View {
     }
 
     private var criticalAdvice: [BudgetAdvice] { appState.advice.filter { $0.level == .critical } }
+    private var missingRates: [String] { appState.profile?.missingRateCurrencies ?? [] }
+
+    /// Kuru olmayan yabancı kayıt varsa bütçe o kalemleri 1:1 sayıyor; sessizce yanlış rakam göstermek yerine söyler.
+    private var missingRateCard: some View {
+        let symbols = missingRates.map(Currency.symbol(for:)).joined(separator: ", ")
+        return HStack(alignment: .top, spacing: Spacing.m) {
+            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(Theme.warning)
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                Text("\(symbols) kuru yok").font(Typography.headline).foregroundStyle(Theme.textPrimary)
+                Text("Bu birimdeki gelir, gider ve borçlar çevrilmeden sayılıyor; rakamlar yanlış. Profil › Para birimi ve kur'dan güncelle ya da elle gir.")
+                    .font(Typography.caption).foregroundStyle(Theme.textSecondary)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Spacing.m)
+        .background(Theme.warningSoft, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
+    }
 
     private var adviceCards: some View {
         VStack(spacing: Spacing.s) {

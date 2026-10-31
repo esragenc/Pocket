@@ -115,7 +115,7 @@ struct EditDebtView: View {
     private var paymentSection: some View {
         Section {
             if kind == .creditCard {
-                MoneyField(text: $paymentText, placeholder: "Aylık ödeme planı (isteğe bağlı)", symbol: Currency.symbol(for: effectiveCurrency))
+                MoneyField(text: $paymentText, placeholder: "Aylık plan (isteğe bağlı)", symbol: Currency.symbol(for: effectiveCurrency))
                     .listRowInsets(EdgeInsets(top: Spacing.s, leading: Spacing.m, bottom: Spacing.s, trailing: Spacing.m))
             } else {
                 MoneyField(text: $paymentText, placeholder: "Aylık taksit", symbol: Currency.symbol(for: effectiveCurrency))

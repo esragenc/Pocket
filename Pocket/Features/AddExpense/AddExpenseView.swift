@@ -28,6 +28,9 @@ struct AddExpenseView: View {
     @State private var isShared = true
     @State private var installments = 1
     @State private var entryCurrency: String = ""
+    /// Son kullanılan giriş birimi; harcamalar hep sterlinle yapılıyorsa her açılışta ₺'den £'a geçmek gerekmez.
+    /// NOT: `@AppStorage` UserDefaults'a bağlı @State; bütçe verisi değil, arayüz tercihi olduğu için profile girmez.
+    @AppStorage("lastExpenseCurrency") private var lastExpenseCurrency = ""
     /// Kartla ödendiyse kart; varsayılan nakit/hesap. Tek dokunuşla değişir.
     @State private var chargedToDebtID: Debt.ID?
 
@@ -47,6 +50,10 @@ struct AddExpenseView: View {
     /// Ana para birimine çevrilmiş tutar; bütçeye bu düşer.
     private var amount: Money? { enteredAmount.map { appState.converter.toBase($0, from: effectiveCurrency) } }
     private var canSave: Bool { (amount?.kurus ?? 0) > 0 && selectedCategoryID != nil }
+    /// Ana birim + kuru bilinen yabancı birimler. Kuru olmayan birimle giriş yapılamaz; 1:1 sayılırdı.
+    private var selectableCurrencies: [String] {
+        [appState.currencyCode] + Currency.supported.filter { $0 != appState.currencyCode && appState.converter.rate(for: $0) != nil }
+    }
     private var installmentAmount: Money {
         guard let amount, installments > 1 else { return .zero }
         return Money(kurus: Int((Double(amount.kurus) / Double(installments)).rounded(.up)))
@@ -60,7 +67,7 @@ struct AddExpenseView: View {
 
             if appState.converter.hasForeignRates {
                 HStack(spacing: Spacing.s) {
-                    CurrencyPicker(selection: Binding(get: { effectiveCurrency }, set: { entryCurrency = $0 }), codes: [appState.currencyCode] + Currency.supported.filter { $0 != appState.currencyCode && appState.converter.rate(for: $0) != nil })
+                    CurrencyPicker(selection: Binding(get: { effectiveCurrency }, set: { entryCurrency = $0; lastExpenseCurrency = $0 }), codes: selectableCurrencies)
                         .frame(maxWidth: 220)
                     if isForeign, let amount {
                         Text("= \(amount.formatted(currencyCode: appState.currencyCode))").font(Typography.caption).monospacedDigit().foregroundStyle(Theme.textSecondary)
@@ -150,6 +157,10 @@ struct AddExpenseView: View {
         // NOT: Sheet'in kendi zemini `presentationBackground` ile boyanır; `.background` sadece içeriği kaplar.
         .presentationBackground(Theme.background)
         .presentationDetents([.large])
+        .onAppear {
+            // Hatırlanan birim yalnızca kuru hâlâ biliniyorsa uygulanır; yoksa ana birimde kalır.
+            if entryCurrency.isEmpty, selectableCurrencies.contains(lastExpenseCurrency) { entryCurrency = lastExpenseCurrency }
+        }
         .presentationDragIndicator(.hidden)
         .presentationCornerRadius(Radius.sheet)
     }

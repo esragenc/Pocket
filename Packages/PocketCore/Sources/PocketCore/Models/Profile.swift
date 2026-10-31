@@ -89,10 +89,36 @@ public struct Profile: Hashable, Codable, Sendable {
         copy.fixedExpensesEstimateCurrency = fixedExpensesEstimate.isZero ? nil : pinned(fixedExpensesEstimateCurrency)
         if var fund = savingsFund { fund.currencyCode = pinned(fund.currencyCode); copy.savingsFund = fund }
         copy.currencyCode = newCode
-        copy.exchangeRates = [:]
+        copy.exchangeRates = Self.rebasedRates(exchangeRates, from: oldCode, to: newCode)
         copy.ratesUpdatedAt = nil
         return copy
     }
+
+    /// Kur tablosunu yeni ana birime göre yeniden türetir: 1 yeni = (1 eski = X yeni) ise eski için 1/X,
+    /// diğer birimler için X_diğer / X_yeni. Yeni birimin kuru eski tabloda yoksa tablo boşalır.
+    ///
+    /// NOT: Önceden tablo siliniyordu; internet yoksa kur gelene kadar 1.200 £ bütçeye 1.200 ₺ olarak
+    /// düşüyordu. Elimizdeki kurlardan türetmek, taze kur gelene kadar doğru sayıyı korur.
+    static func rebasedRates(_ rates: [String: Decimal], from oldCode: String, to newCode: String) -> [String: Decimal] {
+        guard oldCode != newCode else { return rates }
+        guard let pivot = rates[newCode], pivot > 0 else { return [:] }
+        var result: [String: Decimal] = [oldCode: 1 / pivot]
+        for (code, rate) in rates where code != newCode && rate > 0 {
+            result[code] = rate / pivot
+        }
+        return result
+    }
+
+    /// Kaydı olup kuru olmayan yabancı para birimleri. Boş değilse bütçe bu kalemleri 1:1 sayıyor demektir;
+    /// arayüz uyarı gösterir.
+    public var missingRateCurrencies: [String] {
+        let codes = incomes.map(\.currencyCode) + fixedExpenses.map(\.currencyCode) + debts.map(\.currencyCode)
+            + [fixedExpensesEstimateCurrency, savingsFund?.currencyCode]
+        let foreign = Set(codes.compactMap { $0 }).subtracting([currencyCode])
+        return foreign.filter { (exchangeRates[$0] ?? 0) <= 0 }.sorted()
+    }
+
+    public var hasAllRates: Bool { missingRateCurrencies.isEmpty }
 
     /// Bu döngüde geçerli gelir ve giderlerle sınırlı kopya. Ekranlar ve bütçe motoru bu kopya üzerinden
     /// çalışır; böylece "okul Şubat'a kadar" gibi süreli kayıtlar doğru ayda düşer.

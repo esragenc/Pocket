@@ -72,7 +72,8 @@ final class CurrencyTests: XCTestCase {
         XCTAssertNil(rebased.fixedExpenses[0].currencyCode, "Zaten TL olan kira yeni ana birimde: nil'e sadeleşir")
         XCTAssertEqual(rebased.debts[0].currencyCode, "GBP")
         XCTAssertEqual(rebased.savingsFund?.currencyCode, "GBP")
-        XCTAssertTrue(rebased.exchangeRates.isEmpty)
+        XCTAssertEqual(rebased.exchangeRates, ["GBP": Decimal(1) / 50], "Kur silinmez, ters çevrilir: 1 ₺ = 0,02 £")
+        XCTAssertNil(rebased.ratesUpdatedAt, "Türetilmiş kur taze sayılmaz; ilk fırsatta yeniden çekilir")
         XCTAssertTrue(rebased.usesForeignCurrency)
     }
 

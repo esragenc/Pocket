@@ -121,9 +121,14 @@ struct ProfileView: View {
                 CurrencySettingsView()
             } label: {
                 LabeledContent("Para birimi ve kur") {
-                    Text(profile.exchangeRates.isEmpty
-                         ? Currency.symbol(for: profile.currencyCode)
-                         : "\(Currency.symbol(for: profile.currencyCode)) · \(profile.exchangeRates.count) kur \(profile.autoUpdateRates ? String(localized: "otomatik") : String(localized: "elle"))")
+                    if !profile.hasAllRates {
+                        Text("Kur eksik: \(profile.missingRateCurrencies.map(Currency.symbol(for:)).joined(separator: ", "))")
+                            .foregroundStyle(Theme.danger)
+                    } else {
+                        Text(profile.exchangeRates.isEmpty
+                             ? Currency.symbol(for: profile.currencyCode)
+                             : "\(Currency.symbol(for: profile.currencyCode)) · \(profile.exchangeRates.count) kur \(profile.autoUpdateRates ? String(localized: "otomatik") : String(localized: "elle"))")
+                    }
                 }
             }
         }

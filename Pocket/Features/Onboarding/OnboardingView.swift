@@ -320,7 +320,7 @@ struct OnboardingView: View {
     }
 }
 
-/// Para girişi alanı: sayısal klavye, sağda para birimi.
+/// Para girişi alanı: sayısal klavye, sağda para birimi. Yazım ve biçimleme `MoneyTextField`'da.
 struct MoneyField: View {
     @Binding var text: String
     var placeholder: String
@@ -331,21 +331,11 @@ struct MoneyField: View {
 
     var body: some View {
         HStack {
-            TextField(placeholder, text: $text)
-                .keyboardType(.decimalPad)
-                .font(Typography.title)
-                .monospacedDigit()
-                .foregroundStyle(Theme.textPrimary)
+            MoneyTextField(text: $text, placeholder: placeholder)
             Text(symbol).font(Typography.title).foregroundStyle(Theme.textSecondary)
         }
         .padding(Spacing.m)
         .background(Theme.surfaceRaised, in: RoundedRectangle(cornerRadius: Radius.key, style: .continuous))
-        // NOT: Her tuşta metin yeniden biçimlenir ("12000" → "12.000"). Biçimli metin tekrar biçimlenince
-        // değişmediği için onChange ikinci kez tetiklenmez; döngü yok. İmleç sona gider, sayı girişinde sorun değil.
-        .onChange(of: text) { _, newValue in
-            let formatted = MoneyInputFormatter.format(newValue)
-            if formatted != newValue { text = formatted }
-        }
     }
 }
 
