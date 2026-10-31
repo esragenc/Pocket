@@ -138,6 +138,17 @@ public struct Profile: Hashable, Codable, Sendable {
         return copy
     }
 
+    /// Borcu siler. Karta bağlı sabit giderlerin bağı kopar, hesaptan ödenir sayılır.
+    ///
+    /// NOT: Önceden yalnızca borç siliniyordu; karta bağlı Netflix gibi giderler ne kartın içinde ne de
+    /// hesapta sayılıyor, bütçeden sessizce kayboluyordu.
+    public mutating func removeDebt(id: Debt.ID) {
+        debts.removeAll { $0.id == id }
+        for index in fixedExpenses.indices where fixedExpenses[index].chargedToDebtID == id {
+            fixedExpenses[index].chargedToDebtID = nil
+        }
+    }
+
     /// Yabancı para birimi kullanılan bir kayıt var mı; yoksa kur çekmeye gerek yok.
     public var usesForeignCurrency: Bool {
         let codes = incomes.map(\.currencyCode) + fixedExpenses.map(\.currencyCode) + debts.map(\.currencyCode)

@@ -50,8 +50,10 @@ Her tutar alanında (ilk açılış maaş, sabit gider, borç, harcama tuş tak�
 
 - [ ] Yeni borç: kredi kartı, Garanti, 25000 ₺, plan 5000 ₺, son ödeme 24. Faiz alanı ₺ seçilince 3,75 ile dolar; kullanıcı değiştirdiyse birim değişince üzerine yazılmaz.
 - [ ] Yeni borç: kredi, 60000 ₺, taksit 4000 ₺, 15 taksit, gün 10.
+- [ ] Borçlar sekmesi toplam 85.000 ₺; her kartta "Ay başı" girilen bakiyeyle aynı (ay ortasında eklense de).
 - [ ] Borçlar sekmesi toplam 85.000 ₺. Ana ekran Kalan: (10.212 − 9.000) × 0,85 = **1.030,20 ₺** (harcanabilir 1.212 ₺, %15 birikim düşüldü).
 - [ ] Ödemeler › kart planını "ödendi" işaretle → kart 20.000 ₺; geri al → 25.000 ₺ (gidip gelince erimez).
+- [ ] Ödeme kaydet ekranı plan tutarıyla (5.000) açılır; hepsini silip yeniden yaz, önizleme "Kart borcu" her tuşta güncellenir. 75000 yazarsan kırmızı "Kayıtlı borçtan 50.000 ₺ fazla" uyarısı çıkar.
 - [ ] Borçlar › Garanti › Ödeme kaydet 7500 → kart 17.500 ₺; "Bu ay ödenen" 7.500; harcanabilir 1.212 − 2.500 = **−1.288 ₺**, Ana ekran Kalan bunun %85'i, eksi gösterir (ödenen plandan büyükse ödenen düşer).
 - [ ] Borcu düzenle: tutar alanında 17.500 görünür, bir rakam sil geri yaz, kaydet → değişmez.
 
@@ -67,7 +69,7 @@ Her tutar alanında (ilk açılış maaş, sabit gider, borç, harcama tuş tak�
 
 ## 5. Ana para birimi değişimi
 
-- [ ] Profil › Para birimi ve kur › £ seç, onayla.
+- [ ] Profil › Para birimi ve kur › £ seç › "Değiştir" → seçici hemen "£ İngiliz Sterlini" olur (önceden onay hiçbir şey yapmıyordu).
 - [ ] Maaş satırı "90.000 ₺ · £1.353,59" (tutar değişmedi, birim etiketi ₺ kaldı).
 - [ ] Sabit gider "£1.200" (artık ana birim). Borçlar "₺" etiketli, yanında ≈ £ karşılığı.
 - [ ] Kur ekranı: "1 £ = 66,49 ₺" (internet kapalı olsa bile eldeki kurdan türetilir, boş kalmaz).
@@ -82,7 +84,17 @@ Her tutar alanında (ilk açılış maaş, sabit gider, borç, harcama tuş tak�
 - [ ] Kur ekranından elle "1 £ = 66" yaz, kaydet → uyarı kalkar, harcanabilir 90.000 − 79.200 = 10.800 ₺ (Kalan bunun %85'i).
 - [ ] İnterneti aç, "Şimdi güncelle" → gerçek kur gelir, elle girilen üzerine yazılır (otomatik açıkken); Kalan güncellenir.
 
-## 7. Kalıcılık
+## 7. Silme
+
+- [ ] Ana ekranda harcamayı sola kaydır › Sil → listeden kalkar, Harcanan ve Kalan harcama kadar geri gelir.
+- [ ] Borçlar › karta dokun › Sil › onayla → kart listeden kalkar; "Ay başından beri" hayalet eksi göstermez.
+- [ ] Bakiyesi 0 olan kartı düzenle (ad ya da plan değiştir) → "Kaydet" açık; kredi/taksitte ise kalan borç 0 olamaz.
+- [ ] Karta bağlı sabit gider (ör. Netflix "Garanti'den ödenir") varken kartı sil → gider Profil'de durur, "Hesaptan" olur, bütçeden düşmeye devam eder.
+- [ ] Profil › sabit gideri düzenle › Sil → Kalan gider kadar artar.
+- [ ] Profil › geliri sil → Kalan gelir kadar düşer, eksiyse "Aylık açık" görünür.
+- [ ] Profil › Sıfırla › Hepsini sil → ilk açılış ekranı; uygulamayı kapat-aç, yine ilk açılış (dosya kalmadı). Widget da sıfırlanır.
+
+## 8. Kalıcılık
 
 - [ ] Uygulamayı kapat-aç: tüm tutarlar ve birim etiketleri aynı.
 - [ ] Widget: Ana ekrandaki "bugün kalan" ile aynı sayı ve aynı sembol.

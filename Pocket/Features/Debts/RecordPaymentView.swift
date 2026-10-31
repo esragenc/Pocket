@@ -29,6 +29,13 @@ struct RecordPaymentView: View {
                 if let amount {
                     Section {
                         LabeledContent("Kart borcu", value: max(debt.remaining - amount, .zero).formatted(currencyCode: currency))
+                    } footer: {
+                        // NOT: Fazla ödeme engellenmez (ekstre kayıtlı borçtan büyük olabilir) ama söylenir;
+                        // yanlışlıkla bir sıfır fazla yazmak bütçeyi on binlerce lira eksiye düşürür.
+                        if amount > debt.remaining {
+                            Text("Kayıtlı borçtan \((amount - debt.remaining).formatted(currencyCode: currency)) fazla. Tamamı bu ayın bütçesinden düşer; yanlışsa düzelt.")
+                                .foregroundStyle(Theme.danger)
+                        }
                     }
                 }
             }

@@ -89,16 +89,17 @@ struct CurrencySettingsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { loadRateTexts() }
         .onChange(of: appState.profile?.ratesUpdatedAt) { _, _ in loadRateTexts() }
-        .confirmationDialog("Ana para birimi değişsin mi?", isPresented: Binding(get: { confirmBaseChange != nil }, set: { if !$0 { confirmBaseChange = nil } }), titleVisibility: .visible) {
+        // NOT: `presenting:` seçilen kodu butona parametre olarak verir. Önceden `confirmBaseChange` state'inden
+        // okunuyordu; SwiftUI diyaloğu kapatırken önce o state'i nil yapıyor, buton kodu sonra çalışıyor ve
+        // `guard let` boş bulup çıkıyordu. "Değiştir"e basınca hiçbir şey olmuyordu.
+        .confirmationDialog("Ana para birimi değişsin mi?", isPresented: Binding(get: { confirmBaseChange != nil }, set: { if !$0 { confirmBaseChange = nil } }), titleVisibility: .visible, presenting: confirmBaseChange) { code in
             Button("Değiştir") {
-                guard let code = confirmBaseChange else { return }
                 Task { await appState.setBaseCurrency(code) }
                 rateTexts = [:]
                 directions = [:]
                 loadedTexts = [:]
-                confirmBaseChange = nil
             }
-        } message: {
+        } message: { _ in
             Text("Gelir, gider, borç ve birikim kayıtları kendi para biriminde kalır; yeni ana birime kurla çevrilir. Bu ayın harcamaları ise eski birimde girildi, yeni birime etiketlenir.")
         }
     }

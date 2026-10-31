@@ -187,3 +187,86 @@ final class MixedCurrencyScenarioTests: XCTestCase {
         XCTAssertEqual(parts.map(\.kurus), [33_334, 33_333, 33_333])
     }
 }
+
+final class MidCycleDebtTests: XCTestCase {
+    private let converter = CurrencyConverter(baseCode: "TRY", rates: ["GBP": Decimal(1) / Decimal(string: "66.49")!])
+
+    func testDebtAddedMidCycleGetsStartBalance() {
+        var month = MonthData(cycleID: "2026-10", debtAtStart: .zero)
+        let card = Debt(institution: "Garanti", kind: .creditCard, remaining: Money(lira: 25_000), dueDay: 24)
+        month.registerNewDebt(card, converter: converter)
+        XCTAssertEqual(month.debtBalancesAtStart[card.id.uuidString], Money(lira: 25_000))
+        XCTAssertEqual(month.debtAtStart, Money(lira: 25_000))
+        month.registerNewDebt(card, converter: converter)
+        XCTAssertEqual(month.debtAtStart, Money(lira: 25_000), "İkinci kayıt toplamı şişirmez")
+    }
+
+    func testForeignDebtAddedMidCycleIsConvertedToBase() {
+        var month = MonthData(cycleID: "2026-10", debtAtStart: Money(lira: 10_000))
+        let loan = Debt(institution: "Monzo", kind: .loan, remaining: Money(lira: 100), dueDay: 5, currencyCode: "GBP")
+        month.registerNewDebt(loan, converter: converter)
+        XCTAssertEqual(month.debtBalancesAtStart[loan.id.uuidString], Money(lira: 100), "Kendi biriminde saklanır")
+        XCTAssertEqual(month.debtAtStart, Money(lira: 10_000) + Money(kurus: 664_900), "Toplama ₺ karşılığı eklenir")
+    }
+
+    func testDeletingDebtRemovesItsShareFromStart() {
+        var month = MonthData(cycleID: "2026-10")
+        let card = Debt(institution: "Garanti", kind: .creditCard, remaining: Money(lira: 25_000), dueDay: 24)
+        month.registerNewDebt(card, converter: converter)
+        month.unregisterDebt(card, converter: converter)
+        XCTAssertNil(month.debtBalancesAtStart[card.id.uuidString])
+        XCTAssertEqual(month.debtAtStart, .zero)
+        month.unregisterDebt(card, converter: converter)
+        XCTAssertEqual(month.debtAtStart, .zero, "Bilinmeyen borç için değişmez")
+    }
+}
+
+final class DeletionTests: XCTestCase {
+    func testDeletingCardKeepsLinkedFixedExpensesInBudget() {
+        let card = Debt(institution: "Garanti", kind: .creditCard, remaining: Money(lira: 25_000), dueDay: 24, monthlyPayment: Money(lira: 5_000))
+        var profile = Profile(
+            salaryDay: 1,
+            incomes: [IncomeSource(name: "Maaş", amount: Money(lira: 90_000))],
+            fixedExpenses: [
+                FixedExpense(name: "Kira", amount: Money(lira: 30_000), dueDay: 1),
+                FixedExpense(name: "Netflix", amount: Money(lira: 300), dueDay: 10, isSubscription: true, chargedToDebtID: card.id)
+            ],
+            debts: [card]
+        )
+        XCTAssertEqual(profile.fixedExpensesTotal, Money(lira: 30_000), "Karta bağlı gider kartın ödemesi içinde")
+        XCTAssertEqual(profile.recurringCharges(for: card), Money(lira: 300))
+
+        profile.removeDebt(id: card.id)
+        XCTAssertTrue(profile.debts.isEmpty)
+        XCTAssertNil(profile.fixedExpenses[1].chargedToDebtID, "Bağ kopar")
+        XCTAssertEqual(profile.fixedExpensesTotal, Money(lira: 30_300), "Netflix bütçeden kaybolmaz")
+        XCTAssertEqual(profile.availableForSpending, Money(lira: 59_700))
+    }
+
+    func testDeletingExpenseRestoresBudget() {
+        let profile = Profile(salaryDay: 1, incomes: [IncomeSource(name: "Maaş", amount: Money(lira: 90_000))])
+        let cycle = SalaryCycle(salaryDay: 1).cycle(containing: .now)
+        var expenses = [Expense(amount: Money(lira: 500), categoryID: .fixed(1)), Expense(amount: Money(lira: 250), categoryID: .fixed(2))]
+        let before = BudgetEngine.summary(profile: profile, expenses: expenses, cycle: cycle, today: .now)
+        XCTAssertEqual(before.spent, Money(lira: 750))
+        expenses.removeFirst()
+        let after = BudgetEngine.summary(profile: profile, expenses: expenses, cycle: cycle, today: .now)
+        XCTAssertEqual(after.spent, Money(lira: 250))
+        XCTAssertEqual(after.remaining - before.remaining, Money(lira: 500))
+    }
+
+    func testEraseAllRemovesEveryFile() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("pocket-erase-\(UUID().uuidString)")
+        let repository = LocalJSONRepository(root: root)
+        try await repository.save(profile: Profile(salaryDay: 1, incomes: []))
+        try await repository.save(month: MonthData(cycleID: "2026-10", expenses: [Expense(amount: Money(lira: 10), categoryID: .fixed(1))]))
+        let saved = try await repository.loadProfile()
+        XCTAssertNotNil(saved)
+        try await repository.eraseAll()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: root.path))
+        let reloaded = try await repository.loadProfile()
+        XCTAssertNil(reloaded, "Silinince ilk açılışa döner")
+        let month = try await repository.loadMonth(cycleID: "2026-10")
+        XCTAssertNil(month)
+    }
+}

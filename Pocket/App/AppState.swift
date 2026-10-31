@@ -435,6 +435,7 @@ final class AppState {
     }
 
     func upsert(debt: Debt) async {
+        let isNew = profile?.debts.contains { $0.id == debt.id } == false
         await mutateProfile { profile in
             if let index = profile.debts.firstIndex(where: { $0.id == debt.id }) {
                 profile.debts[index] = debt
@@ -442,10 +443,18 @@ final class AppState {
                 profile.debts.append(debt)
             }
         }
+        if isNew, var month {
+            month.registerNewDebt(debt, converter: converter)
+            await persist(month)
+        }
     }
 
     func delete(debt: Debt) async {
-        await mutateProfile { $0.debts.removeAll { $0.id == debt.id } }
+        if var month {
+            month.unregisterDebt(debt, converter: converter)
+            await persist(month)
+        }
+        await mutateProfile { $0.removeDebt(id: debt.id) }
     }
 
     /// Birikim planını kurar, yeniler ya da kaldırır (nil).
@@ -474,6 +483,8 @@ final class AppState {
         templates = []
         categories = SpendingCategory.defaults
         phase = .onboarding
+        // Widget eski bakiyeyi göstermesin.
+        SharedStorage.reloadWidgets()
     }
 
     // MARK: - Harcamalar

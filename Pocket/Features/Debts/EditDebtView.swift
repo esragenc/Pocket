@@ -41,9 +41,12 @@ struct EditDebtView: View {
     }
     private var effectiveCurrency: String { currencyCode.isEmpty ? appState.currencyCode : currencyCode }
     private var rate: Decimal { Decimal(string: rateText.replacingOccurrences(of: ",", with: "."), locale: Locale(identifier: "en_US_POSIX")) ?? 0 }
+    /// Kart borcu sıfır olabilir (ekstre kapanmış, kart duruyor); kredi ve taksitte kalan borç ve taksit tutarı şart.
+    /// NOT: Önceden sıfır bakiyeli kart düzenlenince "Kaydet" hiç açılmıyordu; plan ya da adı değiştirmek imkânsızdı.
     private var canSave: Bool {
-        guard !institution.trimmingCharacters(in: .whitespaces).isEmpty, (remaining?.kurus ?? 0) > 0 else { return false }
-        return kind == .creditCard || MoneyParser.parse(paymentText) != nil
+        guard !institution.trimmingCharacters(in: .whitespaces).isEmpty, let remaining, !remaining.isNegative else { return false }
+        if kind == .creditCard { return true }
+        return remaining.kurus > 0 && MoneyParser.parse(paymentText) != nil
     }
 
     var body: some View {

@@ -37,6 +37,24 @@ public struct MonthData: Hashable, Codable, Sendable {
         self.report = report
     }
 
+    /// Ay ortasında eklenen borcun başlangıç bakiyesi; "ay başı" ve "ay başından beri" bu borç için de anlamlı olsun.
+    ///
+    /// NOT: Önceden başlangıç bakiyeleri yalnızca döngü açılırken yazılıyordu. Sonradan eklenen borç için
+    /// "Ay başı" o anki bakiye (ödeme sonrası 0 bile) görünüyor, toplam "değişmedi" diyordu.
+    public mutating func registerNewDebt(_ debt: Debt, converter: CurrencyConverter) {
+        let key = debt.id.uuidString
+        guard debtBalancesAtStart[key] == nil else { return }
+        debtBalancesAtStart[key] = debt.remaining
+        debtAtStart = (debtAtStart ?? .zero) + converter.toBase(debt.remaining, from: debt.currencyCode)
+    }
+
+    /// Silinen borcun payı başlangıç toplamından düşer; yoksa "ay başından beri −25.000" gibi hayalet azalma görünür.
+    public mutating func unregisterDebt(_ debt: Debt, converter: CurrencyConverter) {
+        let key = debt.id.uuidString
+        guard let start = debtBalancesAtStart.removeValue(forKey: key) else { return }
+        debtAtStart = max((debtAtStart ?? .zero) - converter.toBase(start, from: debt.currencyCode), .zero)
+    }
+
     // NOT: Yeni alan eski dosyada yoksa `decodeIfPresent` ile boş kabul edilir; dosya formatı geriye uyumlu kalır.
     private enum CodingKeys: String, CodingKey { case schemaVersion, cycleID, expenses, paidFixedExpenseIDs, paidDebtDeltas, paidDebtPaymentIDs, debtBalancesAtStart, plan, settledBalance, debtAtStart, report }
 
