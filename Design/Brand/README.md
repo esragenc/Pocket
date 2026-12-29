@@ -1,31 +1,31 @@
-# Pocket logo görselleri
+# Pocket logo assets
 
-Seçilen yön: para taşıyan cep + P. Slogan: **What's in my Pocket**.
+Chosen direction: a pocket holding a coin + P. Slogan: **What's in my Pocket**.
 
-## Dosyalar
+## Files
 
-| Dosya | Kullanım |
+| File | Use |
 |---|---|
-| symbol-light.png | Açık zemin üzerinde şeffaf sembol; web, profil ve küçük marka alanları |
-| logo-light.png | Şeffaf, sloganlı logo; karşılama ve tanıtım görsellerinde açık zeminde |
-| logo-dark.png | Lacivert zeminli sloganlı logo; koyu tanıtım ve karşılama görselleri |
-| icon-light.png | Açık kare ikon; ana ekran veya sosyal medya avatarı için kaynak |
-| icon-dark.png | Koyu kare ikon; ana ekran veya sosyal medya avatarı için kaynak |
-| approved-concept.png | Kullanıcının seçtiği ilk tasarım referansı |
+| symbol-light.png | Transparent symbol for light backgrounds; web, profile and small brand areas |
+| logo-light.png | Transparent logo with slogan; for light backgrounds in welcome and promotional visuals |
+| logo-dark.png | Logo with slogan on navy; for dark promotional and welcome visuals |
+| icon-light.png | Light square icon; source for the Home Screen or social media avatar |
+| icon-dark.png | Dark square icon; source for the Home Screen or social media avatar |
+| approved-concept.png | The initial design reference that was selected |
 
-## Kullanım
+## Usage
 
-- Light dosyaları açık zemin, dark dosyaları koyu zemin içindir.
-- Sembolü ve logoyu orantılı ölçekleyin; esnetmeyin.
-- Sloganı yalnızca okunabilecek büyüklükte kullanın.
-- Şeffaf açık logo için önerilen zemin #EEF1F6 veya #F7F7FA.
-- Gece paleti #1A2140, #B4BE7A, #C9D49A, #EFE6D3.
-- Açık palet #3B4A7A, #F1F6B8, #DDE6F0, #202124.
+- Light files are for light backgrounds, dark files for dark backgrounds.
+- Scale the symbol and logo proportionally; do not stretch them.
+- Use the slogan only at sizes where it is readable.
+- Recommended background for the transparent light logo: #EEF1F6 or #F7F7FA.
+- Night palette: #1A2140, #B4BE7A, #C9D49A, #EFE6D3.
+- Light palette: #3B4A7A, #F1F6B8, #DDE6F0, #202124.
 
-## Üretim ve durum
+## Production and status
 
-Yerleşik imagegen aracıyla PNG olarak üretildi. Bunlar raster görsellerdir; düzenlenebilir vektör ana dosyası değildir. Üretimde renk ve geometri küçük farklılıklar gösterebilir. Şeffaf koyu sürümlerde kenar artıkları görüldüğünden pakete alınmadı; koyu logo temiz lacivert zeminle sunuldu.
+Generated as PNG with the built-in imagegen tool. These are raster images, not an editable vector master. Colors and geometry may vary slightly between generated files. The transparent dark versions showed edge artifacts, so they were left out; the dark logo is supplied on a clean navy background.
 
-İkon kaynakları 1254×1254 pikseldir. App Store tesliminden önce 1024×1024 çıktı ve Xcode AppIcon bağlantısı hazırlanmalıdır. Mevcut Assets.xcassets/AppIcon değiştirilmedi. Bu klasör tasarım kaynaklarını tutar; uygulama davranışı değiştirilmedi.
+The icon sources are 1254×1254 pixels. The 1024×1024 app icons exported from them are in `Pocket/Resources/Assets.xcassets/AppIcon.appiconset`. This folder holds design sources only and does not affect app behavior.
 
-Boyutlar manifest.json içinde, ilk üretim tarifleri generation-prompts.json içindedir. Koyu sloganlı logo son aşamada açık logonun geometrisini koruyarak lacivert zemin, adaçayı sembol ve krem yazıyla yeniden üretildi.
+Dimensions are in manifest.json and the original generation prompts are in generation-prompts.json. The dark logo with slogan was regenerated at the last stage with a navy background, sage symbol and cream text, keeping the geometry of the light logo.

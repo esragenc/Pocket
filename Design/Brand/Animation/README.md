@@ -1,15 +1,17 @@
-# Pocket açılış animasyonu
+# Pocket launch animation
 
-preview.html dosyasını tarayıcıda açın. İki tema birlikte oynar; Tekrar oynat düğmesi animasyonu yeniden başlatır.
-pocket-launch-light.svg ve pocket-launch-dark.svg ayrı, bağımsız oynatılabilir vektör animasyonlarıdır.
+Open preview.html in a browser. Both themes play together; the replay button restarts the animation.
+pocket-launch-light.svg and pocket-launch-dark.svg are separate vector animations that play on their own.
 
-Süre: 1,8 saniye. Bir kez oynar ve logo üzerinde durur.
-0–1062 ms: para yukarıdan düşer ve cebin içinde tamamen kaybolur.
-1062–1188 ms: para kısa süre tamamen içeride kalır.
-1188–1674 ms: geri sekerek yarısı dışarıda kalacak konuma yerleşir.
-990–1530 ms: cep darbe ile esner ve toparlanır.
-1260–1800 ms: marka ve slogan belirir.
-Hareketi azalt tercihi etkinse sabit son kare gösterilir.
+Duration: 1.8 seconds. Plays once and holds on the logo.
 
-Seçilen cep + P tasarımı animasyon için vektör olarak yeniden çizildi; PNG'nin birebir piksel kopyası değildir.
-Web/SVG önizlemesidir. SwiftUI açılış akışına henüz bağlanmadı. iOS uygulamasına alınırken aynı hareket SwiftUI ile uygulanmalıdır.
+- 0–1062 ms: the coin falls from above and disappears completely into the pocket.
+- 1062–1188 ms: the coin briefly stays fully inside.
+- 1188–1674 ms: it bounces back and settles half visible.
+- 990–1530 ms: the pocket stretches on impact and recovers.
+- 1260–1800 ms: the brand name and slogan appear.
+
+If Reduce Motion is on, the static final frame is shown.
+
+The chosen pocket + P design was redrawn as vectors for the animation; it is not a pixel-exact copy of the PNG.
+These files are the web/SVG preview. The app implements the same motion in SwiftUI under `Pocket/Features/Launch`.

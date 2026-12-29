@@ -1,108 +1,109 @@
-# Pocket · Elle test listesi
+# Pocket · Manual test plan
 
-Her sürümden önce (TestFlight'a yüklemeden) bu liste baştan sona geçilir. Rakamlar Örnek senaryo:
-**maaş 90.000 ₺, sabit giderler 1.200 £, borçlar ₺, harcamalar £.** Kur örneği 1 £ = 66,49 ₺
-(gerçek kur farklıysa beklenen sayılar aynı formülle yeniden hesaplanır).
+Go through this list from start to finish before every release (before uploading to TestFlight). The numbers use one sample scenario:
+**salary 90,000 ₺, fixed expenses £1,200, debts in ₺, spending in £.** Example rate: £1 = 66.49 ₺
+(if the live rate differs, recompute the expected numbers with the same formula).
 
-Otomatik karşılığı: `cd Packages/PocketCore && swift test` → `MixedCurrencyScenarioTests` ve `CurrencyTests`.
-Elle test, otomatik testin göremediği klavye, ekran ve kayıt akışını kapsar.
+Automated counterpart: `cd Packages/PocketCore && swift test` → `MixedCurrencyScenarioTests` and `CurrencyTests`.
+Manual testing covers what automated tests cannot see: the keyboard, the screens and the save flow.
 
-## 0. Hazırlık
+Amounts below are written in English number format; a Turkish-region device shows 90.000 and 66,49.
 
-- [ ] Profil › Sıfırla ile temiz başla (ya da simülatörde uygulamayı sil).
-- [ ] Cihaz dili ve bölgesi: bir tur **Türkçe / Türkiye** (virgül ondalık), bir tur **İngilizce / Birleşik Krallık** (nokta ondalık). İki turda da aynı sonuç çıkmalı.
-- [ ] İnternet açık (kur çekilecek). Ayrıca bir tur uçak modunda (bkz. bölüm 6).
+## 0. Setup
 
-## 1. Tutar alanı: yaz, sil, tekrar yaz
+- [ ] Start clean with Profile › Reset (or delete the app in the simulator).
+- [ ] Device language and region: one pass in **Turkish / Turkey** (comma decimal), one pass in **English / United Kingdom** (dot decimal). Both passes must give the same results.
+- [ ] Internet on (rates will be fetched). Also do one pass in airplane mode (see section 6).
 
-Her tutar alanında (ilk açılış maaş, sabit gider, borç, harcama tuş takımı, ödeme kaydet):
+## 1. Amount field: type, delete, retype
 
-| Adım | Tuşlar | Beklenen (TR) | Beklenen (UK) |
+In every amount field (onboarding salary, fixed expense, debt, expense keypad, record payment):
+
+| Step | Keys | Expected (TR) | Expected (UK) |
 |---|---|---|---|
 | 1 | `9 0 0 0 0` | 90.000 | 90,000 |
 | 2 | `⌫` | 9.000 | 9,000 |
 | 3 | `⌫` | 900 | 900 |
 | 4 | `0 0` | 90.000 | 90,000 |
 | 5 | `⌫ 5` | 90.005 | 90,005 |
-| 6 | Hepsini sil | boş, alan kilitlenmez | boş |
+| 6 | Delete everything | empty, the field does not lock up | empty |
 | 7 | `1 2 5 0 , 7 5` (TR) / `1 2 5 0 . 7 5` (UK) | 1.250,75 | 1,250.75 |
 | 8 | `⌫ ⌫` | 1.250, | 1,250. |
 | 9 | `⌫` | 1.250 | 1,250 |
-| 10 | Üçüncü ondalık basamak yazmaya çalış | yazılmaz | yazılmaz |
-| 11 | UK bölgede Türk klavyesiyle `8 0 , 5` | — | 80.5 |
+| 10 | Try to type a third decimal digit | not entered | not entered |
+| 11 | `8 0 , 5` on a Turkish keyboard in the UK region | — | 80.5 |
 
-- [ ] Hiçbir adımda tuş yutulmaz: her rakam tuşu tam bir rakam ekler, her silme tam bir rakam siler.
-- [ ] Hızlı yazarken de (saniyede 4-5 tuş) aynı.
-- [ ] Alanı kaydettikten sonra tekrar düzenlemeye açınca aynı sayı görünür; bir rakam silip geri yazınca kayıt aynı kalır.
+- [ ] No key is swallowed at any step: each digit key adds exactly one digit, each delete removes exactly one.
+- [ ] The same holds when typing fast (4-5 keys per second).
+- [ ] After saving, reopening the field for editing shows the same number; deleting a digit and typing it back leaves the record unchanged.
 
-## 2. İlk açılış (onboarding)
+## 2. First launch (onboarding)
 
-- [ ] Para birimi segmentinde **₺** seç; maaş alanına 90000 yaz → "90.000 ₺".
-- [ ] Sabit giderler segmentinde **£** seç; 1200 yaz → altında "1 £ = 66,49 ₺ · 79.788 ₺" görünür (kur gelince).
-- [ ] "Aylık harcanabilir" = 90.000 − 79.788 = **10.212 ₺**.
-- [ ] Sıra değiştir: önce gideri £ ile gir, sonra maaş birimini değiştir → gider birimi **£ kalır**, 1.280 ₺'ye dönmez.
-- [ ] Gider boşken maaş birimini değiştir → gider birimi maaşı takip eder (tek birim kullanan kişi için doğru varsayılan).
-- [ ] "Başla" → Ana ekran: Kalan **8.680,20 ₺**, kur uyarısı **yok**.
-  Ana ekrandaki Kalan = harcanabilir − Birikim zarfı (varsayılan %15): 10.212 × 0,85. Onboarding'deki 10.212 ile farkı bu; hata değil, birikim payı.
-- [ ] Profil › Sabit giderler: "1.200 £ · 79.788 ₺" satırı var; düzenlemeye açınca birim £, tutar 1.200.
+- [ ] Select **₺** in the currency segment; type 90000 in the salary field → "90,000 ₺".
+- [ ] Select **£** in the fixed expenses segment; type 1200 → "£1 = 66.49 ₺ · 79,788 ₺" appears below (once the rate arrives).
+- [ ] "Monthly spendable" = 90,000 − 79,788 = **10,212 ₺**.
+- [ ] Swap the order: enter the expense in £ first, then change the salary currency → the expense currency **stays £** and does not turn into 1,280 ₺.
+- [ ] Change the salary currency while the expense is empty → the expense currency follows the salary (the right default for someone using one currency).
+- [ ] "Start" → Home: Left **8,680.20 ₺**, **no** rate warning.
+  Left on Home = spendable − Savings envelope (15% by default): 10,212 × 0.85. That explains the difference from the 10,212 in onboarding; it is the savings share, not a bug.
+- [ ] Profile › Fixed expenses: there is a "£1,200 · 79,788 ₺" row; opening it for editing shows currency £, amount 1,200.
 
-## 3. Borçlar (₺)
+## 3. Debts (₺)
 
-- [ ] Yeni borç: kredi kartı, Garanti, 25000 ₺, plan 5000 ₺, son ödeme 24. Faiz alanı ₺ seçilince 3,75 ile dolar; kullanıcı değiştirdiyse birim değişince üzerine yazılmaz.
-- [ ] Yeni borç: kredi, 60000 ₺, taksit 4000 ₺, 15 taksit, gün 10.
-- [ ] Borçlar sekmesi toplam 85.000 ₺; her kartta "Ay başı" girilen bakiyeyle aynı (ay ortasında eklense de).
-- [ ] Borçlar sekmesi toplam 85.000 ₺. Ana ekran Kalan: (10.212 − 9.000) × 0,85 = **1.030,20 ₺** (harcanabilir 1.212 ₺, %15 birikim düşüldü).
-- [ ] Ödemeler › kart planını "ödendi" işaretle → kart 20.000 ₺; geri al → 25.000 ₺ (gidip gelince erimez).
-- [ ] Ödeme kaydet ekranı plan tutarıyla (5.000) açılır; hepsini silip yeniden yaz, önizleme "Kart borcu" her tuşta güncellenir. 75000 yazarsan kırmızı "Kayıtlı borçtan 50.000 ₺ fazla" uyarısı çıkar.
-- [ ] Borçlar › Garanti › Ödeme kaydet 7500 → kart 17.500 ₺; "Bu ay ödenen" 7.500; harcanabilir 1.212 − 2.500 = **−1.288 ₺**, Ana ekran Kalan bunun %85'i, eksi gösterir (ödenen plandan büyükse ödenen düşer).
-- [ ] Borcu düzenle: tutar alanında 17.500 görünür, bir rakam sil geri yaz, kaydet → değişmez.
+- [ ] New debt: credit card, Garanti, 25000 ₺, plan 5000 ₺, due day 24. Selecting ₺ fills the interest field with 3.75; if the user changed it, switching currency does not overwrite it.
+- [ ] New debt: loan, 60000 ₺, instalment 4000 ₺, 15 instalments, day 10.
+- [ ] The Debts tab totals 85,000 ₺; on every card "Month start" equals the balance entered (even when added mid-month).
+- [ ] The Debts tab totals 85,000 ₺. Home, Left: (10,212 − 9,000) × 0.85 = **1,030.20 ₺** (1,212 ₺ spendable, minus 15% savings).
+- [ ] Payments › mark the card plan as paid → card 20,000 ₺; undo → 25,000 ₺ (the balance does not erode going back and forth).
+- [ ] The Record payment screen opens with the planned amount (5,000); delete it all and retype, and the "Card balance" preview updates on every key. Typing 75000 shows a red warning that it is 50,000 ₺ more than the recorded debt.
+- [ ] Debts › Garanti › Record payment 7500 → card 17,500 ₺; "Paid this month" 7,500; spendable 1,212 − 2,500 = **−1,288 ₺**, Left on Home is 85% of that and shows as negative (when the payment exceeds the plan, the payment is what gets deducted).
+- [ ] Edit the debt: the amount field shows 17,500; delete a digit, type it back, save → unchanged.
 
-## 4. Harcama (£)
+## 4. Spending (£)
 
-- [ ] Ana ekran + → tuş takımı üstünde para birimi segmenti **var** (kur bilindiği için). £ seç.
-- [ ] 4,50 yaz → altında "= 299,21 ₺". Kategori seç, kaydet.
-- [ ] Listede satır: "−299,21 ₺" ve altında "£4,50". Fişteki tutar korunur.
-- [ ] + tekrar → birim **£ hatırlanır**; ₺'ye geçmek tek dokunuş.
-- [ ] 62 £ kaydet → 4.122,38 ₺. Harcanan toplam 4.421,59 ₺; Kalan buna göre düşer, eksiye geçince eksi gösterir, sıfırda durmaz.
-- [ ] Hızlı şablon olarak kaydedip şablondan ekle → aynı ₺ tutar.
-- [ ] Taksit 3 → üç eşit parça, toplam kuruşu kuruşuna aynı.
+- [ ] Home + → the currency segment **is shown** above the keypad (because the rate is known). Select £.
+- [ ] Type 4.50 → "= 299.21 ₺" below. Pick a category and save.
+- [ ] Row in the list: "−299.21 ₺" with "£4.50" below. The receipt amount is preserved.
+- [ ] + again → **£ is remembered**; switching to ₺ takes one tap.
+- [ ] Save £62 → 4,122.38 ₺. Total spent 4,421.59 ₺; Left drops accordingly and goes negative rather than stopping at zero.
+- [ ] Save it as a quick template and add from the template → same ₺ amount.
+- [ ] 3 instalments → three equal parts, total identical to the last kuruş.
 
-## 5. Ana para birimi değişimi
+## 5. Changing the base currency
 
-- [ ] Profil › Para birimi ve kur › £ seç › "Değiştir" → seçici hemen "£ İngiliz Sterlini" olur (önceden onay hiçbir şey yapmıyordu).
-- [ ] Maaş satırı "90.000 ₺ · £1.353,59" (tutar değişmedi, birim etiketi ₺ kaldı).
-- [ ] Sabit gider "£1.200" (artık ana birim). Borçlar "₺" etiketli, yanında ≈ £ karşılığı.
-- [ ] Kur ekranı: "1 £ = 66,49 ₺" (internet kapalı olsa bile eldeki kurdan türetilir, boş kalmaz).
-- [ ] Harcanabilir: 1.353,59 − 1.200 − 135,36 = **£18,23** (yuvarlama ±0,01); Ana ekran Kalan bunun %85'i.
-- [ ] Geri ₺'ye dön → bütün sayılar bölüm 3'teki haline döner.
+- [ ] Profile › Currency & rates › select £ › "Change" → the picker switches to "£ British Pound" immediately (the confirmation used to do nothing).
+- [ ] Salary row "90,000 ₺ · £1,353.59" (the amount is unchanged and still labelled ₺).
+- [ ] Fixed expense "£1,200" (now the base currency). Debts are labelled "₺" with the approximate £ value alongside.
+- [ ] Rates screen: "£1 = 66.49 ₺" (derived from the known rate even when offline; never blank).
+- [ ] Spendable: 1,353.59 − 1,200 − 135.36 = **£18.23** (rounding ±0.01); Left on Home is 85% of that.
+- [ ] Switch back to ₺ → every number returns to its section 3 value.
 
-## 6. Kur yokken (uçak modu)
+## 6. No exchange rate (airplane mode)
 
-- [ ] Sıfırla, uçak modu, onboarding'de maaş ₺ + gider £ → "Kur alınamadı" uyarısı, harcanabilir **gösterilmez** (yanlış sayı yerine boş).
-- [ ] Başla → Ana ekranda sarı kart: **"£ kuru yok"**. Profil satırında "Kur eksik: £" kırmızı.
-- [ ] Harcama ekranında para birimi segmenti **yok** (kuru olmayan birimle giriş yapılamaz).
-- [ ] Kur ekranından elle "1 £ = 66" yaz, kaydet → uyarı kalkar, harcanabilir 90.000 − 79.200 = 10.800 ₺ (Kalan bunun %85'i).
-- [ ] İnterneti aç, "Şimdi güncelle" → gerçek kur gelir, elle girilen üzerine yazılır (otomatik açıkken); Kalan güncellenir.
+- [ ] Reset, airplane mode, onboarding with salary ₺ + expenses £ → "Couldn't fetch the rate" warning, and spendable is **not shown** (blank instead of a wrong number).
+- [ ] Start → a yellow card on Home saying the **£ rate is missing**. The Profile row shows the missing £ rate in red.
+- [ ] The expense screen has **no** currency segment (you cannot enter a currency without a rate).
+- [ ] On the rates screen type "£1 = 66 ₺" by hand and save → the warning disappears, spendable 90,000 − 79,200 = 10,800 ₺ (Left is 85% of that).
+- [ ] Turn the internet on, "Update now" → the live rate arrives and overwrites the manual one (when automatic is on); Left updates.
 
-## 7. Silme
+## 7. Deleting
 
-- [ ] Ana ekranda harcamayı sola kaydır › Sil → listeden kalkar, Harcanan ve Kalan harcama kadar geri gelir.
-- [ ] Borçlar › karta dokun › Sil › onayla → kart listeden kalkar; "Ay başından beri" hayalet eksi göstermez.
-- [ ] Bakiyesi 0 olan kartı düzenle (ad ya da plan değiştir) → "Kaydet" açık; kredi/taksitte ise kalan borç 0 olamaz.
-- [ ] Karta bağlı sabit gider (ör. Netflix "Garanti'den ödenir") varken kartı sil → gider Profil'de durur, "Hesaptan" olur, bütçeden düşmeye devam eder.
-- [ ] Profil › sabit gideri düzenle › Sil → Kalan gider kadar artar.
-- [ ] Profil › geliri sil → Kalan gelir kadar düşer, eksiyse "Aylık açık" görünür.
-- [ ] Profil › Sıfırla › Hepsini sil → ilk açılış ekranı; uygulamayı kapat-aç, yine ilk açılış (dosya kalmadı). Widget da sıfırlanır.
+- [ ] Swipe an expense left on Home › Delete → it leaves the list; Spent and Left move back by its amount.
+- [ ] Debts › tap a card › Delete › confirm → the card leaves the list; "Since month start" shows no phantom decrease.
+- [ ] Edit a card with a zero balance (change the name or plan) → "Save" is enabled; for a loan or instalment debt the remaining balance cannot be 0.
+- [ ] Delete a card that has a linked fixed expense (e.g. Netflix paid from Garanti) → the expense stays in Profile, becomes "Bank account", and still counts against the budget.
+- [ ] Profile › edit a fixed expense › Delete → Left rises by the expense.
+- [ ] Profile › delete an income → Left drops by the income; if negative, "Monthly shortfall" appears.
+- [ ] Profile › Reset › Delete everything → first launch screen; close and reopen the app, still the first launch screen (no files left). The widget resets too.
 
-## 8. Kalıcılık
+## 8. Persistence
 
-- [ ] Uygulamayı kapat-aç: tüm tutarlar ve birim etiketleri aynı.
-- [ ] Widget: Ana ekrandaki "bugün kalan" ile aynı sayı ve aynı sembol.
-- [ ] Yedek al › Sıfırla › Yedekten dön → bölüm 3-4 sayıları aynı.
+- [ ] Close and reopen the app: all amounts and currency labels are the same.
+- [ ] Widget: same number and symbol as "Left today" on Home.
+- [ ] Back up › Reset › Restore from backup → the numbers from sections 3-4 are the same.
 
-## Bilinen tasarım kararları (hata değil)
+## Known design decisions (not bugs)
 
-- Ana ekrandaki "Kalan", harcanabilirden Birikim zarfı payı (varsayılan %15) düşülmüş haldir. Profil › Zarflar'dan Birikim %0 yapılırsa ikisi eşitlenir.
-
-- Kur güncellenince £ cinsinden sabit giderin ₺ karşılığı ve dolayısıyla "Kalan" değişir; harcamalar ise girildiği günün kuruyla sabitlenmiştir.
-- Yuvarlama kuruş hassasiyetinde; ₺→£→₺ gidiş dönüşte en fazla 1 kuruş sapma normal.
+- "Left" on Home is spendable minus the Savings envelope share (15% by default). Setting Savings to 0% in Profile › Envelopes makes the two equal.
+- When the rate updates, the ₺ value of a £ fixed expense changes, and so does "Left"; expenses are locked to the rate of the day they were entered.
+- Rounding is to the kuruş; a drift of at most 1 kuruş on a ₺→£→₺ round trip is normal.

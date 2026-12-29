@@ -14,14 +14,17 @@ packages:
   PocketCore:
     path: Packages/PocketCore
 
+# DEVELOPMENT_TEAM buradan gelir; kimlik Config/Local.xcconfig içinde, git dışında durur.
+configFiles:
+  Debug: Config/Signing.xcconfig
+  Release: Config/Signing.xcconfig
+
 settings:
   base:
     SWIFT_VERSION: "5.0"
     SWIFT_STRICT_CONCURRENCY: minimal
     TARGETED_DEVICE_FAMILY: "1"
     CODE_SIGN_STYLE: Automatic
-    # Kendi takım kimliğin
-    DEVELOPMENT_TEAM: YOUR_TEAM_ID
     CURRENT_PROJECT_VERSION: 6
     MARKETING_VERSION: "1.0"
     SWIFT_EMIT_LOC_STRINGS: YES

@@ -1,0 +1,2 @@
+// Takım kimliği repoya girmez: Config/Local.xcconfig içine DEVELOPMENT_TEAM = <kimlik> yazılır (gitignore'da).
+#include? "Local.xcconfig"
